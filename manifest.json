@@ -1,0 +1,37 @@
+{
+ "name": "Ôn thi Toán",
+ "short_name": "Ôn thi Toán",
+ "lang": "vi",
+ "start_url": "./?vao=1",
+ "scope": "./",
+ "display": "browser",
+ "background_color": "#5b1230",
+ "theme_color": "#5b1230",
+ "icons": [
+  {
+   "src": "logo-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "logo-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "./?vao=1"
+}
