@@ -4,7 +4,7 @@
  "lang": "vi",
  "start_url": "./giaovien.html?vao=1",
  "scope": "./",
- "display": "browser",
+ "display": "standalone",
  "background_color": "#5b1230",
  "theme_color": "#5b1230",
  "icons": [
