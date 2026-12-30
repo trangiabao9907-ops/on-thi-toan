@@ -25,6 +25,9 @@ let da=false;const vaoTrong=()=>{if(da)return;da=true;const u=$('vao').href,k=$(
 $('cho').innerHTML=document.querySelector('.lg').innerHTML+'<span>Đang mở...</span>';f.title=document.title;f.allow='fullscreen; clipboard-write';f.onload=()=>{clearTimeout(hen);hen=setTimeout(thang,8000)};hen=setTimeout(thang,25000);
 addEventListener('message',e=>{if(!e.data||e.data.gb!==1||!/^https:\/\/([\w-]+\.)*(googleusercontent|google)\.com$/.test(e.origin))return;clearTimeout(hen);k.classList.add('ro');document.querySelector('main').inert=true;if(/^rgba?\([\d.,\s]+\)$/.test(e.data.mau)){document.body.style.background=e.data.mau;$('khung').style.setProperty('--mau',e.data.mau)}});
 f.src=u;k.insertBefore(f,$('day'));k.hidden=false;chinhCao()};
+/* Giữ đăng nhập: cất mã phiên có hạn ở địa chỉ này, chỉ đưa lại cho đúng trang đang nằm trong khung của trang này */
+const cuaMinh=e=>{try{return/^https:\/\/([\w-]+\.)*(googleusercontent|google)\.com$/.test(e.origin)&&window.top===window&&e.source!==window&&e.source.top===window}catch{return false}};
+addEventListener('message',e=>{const d=e.data,K='toan.giu.gv';if(!d||d.gb!==3||d.vai!=='gv'||!cuaMinh(e))return;try{if(d.viec==='cat'&&d.o&&typeof d.o.t==='string'&&d.o.t.length<900)localStorage.setItem(K,JSON.stringify(d.o));if(d.viec==='xoa')localStorage.removeItem(K)}catch{}if(d.viec==='lay'){let o=null;try{o=JSON.parse(localStorage.getItem(K))}catch{}e.source.postMessage({gb:3,o},e.origin)}});
 const loi=t=>{$('l').textContent=t;$('l').hidden=false};
 /* mở từ biểu tượng trên màn hình chính thì vào thẳng trang làm bài */
 fetch('lien-ket.txt',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const m=/https:\/\/script\.google\.com\/[\w\-.~\/]+\/exec/.exec(t);if(!m)return loi('Trang chưa có liên kết. Thầy mở tệp lien-ket.txt và dán liên kết /exec vào.');
