@@ -26,7 +26,7 @@
 /* hiện từng bước */
 [data-b]{transition:opacity .38s,transform .5s var(--em),clip-path .7s var(--em)}[data-b].an{opacity:0;transform:translateY(.8em);pointer-events:none}[data-b].an.viet{transform:none;clip-path:inset(0 100% 0 0)}.viet{clip-path:inset(-20% -5% -20% 0)}[data-b].moi{animation:moi 1.1s}@keyframes moi{0%{filter:none}35%{filter:drop-shadow(0 0 .5em #e2b85caa)}100%{filter:none}}
 /* bìa */
-.bia{color:#fff;background:radial-gradient(60em circle at 92% 8%,#a5456e,transparent 62%),var(--wine);justify-content:center;padding:0 5em 2em}.bia .so{font:600 1.05em/1 var(--chu);color:var(--gold)}.bia h1{font:500 4.1em/1.08 var(--tua);margin:.25em 0 .35em;max-width:11em}.bia p{max-width:24em;font-size:1.15em;color:#f3dbe4}.bia canvas{position:absolute;right:-4em;bottom:-5.5em;width:31em;height:24em;cursor:grab}.bia>:not(canvas){position:relative;z-index:1;pointer-events:none}.bia>.logo,.bia>.hd{position:absolute}.bia .logo{position:absolute;left:5em;top:2.2em;width:3em;height:3em}.bia .hd{position:absolute;left:5.9em;bottom:1.8em;font-size:.85em;color:#d9b3c2}
+.bia{color:#fff;background:radial-gradient(60em circle at 92% 8%,#a5456e,transparent 62%),var(--wine);justify-content:center;padding:0 5em 2em}.bia .so{font:600 1.05em/1 var(--chu);color:var(--gold)}.bia h1{font:500 4.1em/1.08 var(--tua);margin:.25em 0 .35em;max-width:11em}.bia p{max-width:19em;font-size:1.15em;color:#f3dbe4}.bia canvas{position:absolute;right:-4em;bottom:-5.5em;width:31em;height:24em;cursor:grab}.bia>:not(canvas){position:relative;z-index:1;pointer-events:none}.bia>.logo,.bia>.hd{position:absolute}.bia .logo{position:absolute;left:5em;top:1.6em;width:2.6em;height:2.6em}.bia .hd{position:absolute;left:5.9em;bottom:1.8em;font-size:.85em;color:#d9b3c2}
 /* hình và mô hình */
 .hinh{align-self:stretch;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:center}.hinh>svg{width:100%;height:100%;max-height:22em}.mh{align-self:stretch;display:flex;flex-direction:column;gap:.5em;min-height:0;min-width:0}.mh>.ve{flex:1;min-height:0;position:relative;border:1px solid var(--line);border-radius:.8em;overflow:hidden;background:#fff}.mh canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.mh .dk{display:flex;flex-wrap:wrap;gap:.3em 1.2em;align-items:center;min-height:2.4em}.mh .dk label{display:flex;gap:.55em;align-items:center;flex:1 1 11em;font-weight:600;font-size:.86em}.mh input[type=range]{flex:1;min-width:5em;height:2.2em;accent-color:var(--act)}.mh .dk output{min-width:3.1em;text-align:right;font-variant-numeric:tabular-nums}.mh .dk button,.nut{font-size:.84em;min-height:2.5em;padding:.35em 1em;border-radius:.6em}.mh .dk button[aria-pressed=true]{background:var(--act);color:#fff;border-color:var(--act)}.mh .so{display:flex;gap:1.4em;justify-content:center;font-size:.98em;min-height:1.9em;align-items:center;white-space:nowrap}
 /* công cụ đồ thị nhúng trong trang chiếu */
@@ -45,6 +45,9 @@ table.bg{border-collapse:separate;border-spacing:0;width:100%;font-size:1.02em}.
 #luoi{position:absolute;inset:0;z-index:8;background:#170a10f5;overflow:auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;align-content:start}#luoi button{text-align:left;background:#fff;min-height:84px;padding:12px 14px;border-radius:12px;display:block}#luoi button b{display:block;color:var(--act);font-size:13px}#luoi [aria-current=true]{outline:3px solid var(--gold)}#gy{position:absolute;left:0;right:0;bottom:0;padding-left:70px!important;z-index:5;background:#2a0615f2;color:#fff;padding:14px 20px 18px;font-size:16px;line-height:1.5}#gy b{color:var(--gold)}
 #toast{position:fixed;left:50%;top:16px;translate:-50% 0;background:#2a0615;color:#fff;padding:10px 18px;border-radius:12px;z-index:30}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.hoida{display:grid;gap:.65em}.hoida>div{display:grid;grid-template-columns:2.2em minmax(0,1.25fr) minmax(0,1fr);gap:1em;align-items:center;min-height:3em;padding-bottom:.6em;border-bottom:1px solid var(--line)}.hoida>div:last-child{border:0}.hoida i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--act);color:#fff;font-style:normal;font-weight:600}.hoida .da{background:#e9f6f0;color:#12503c;border-radius:.6em;padding:.5em .8em;font-weight:500}.hoida p{font-size:1.04em;min-width:0}
+.sosanh{display:grid;grid-template-columns:1fr 1fr;gap:1.3em;align-items:start}.sosanh>div{border-radius:.9em;padding:1.1em 1.2em;min-width:0}.sosanh>div>b{font-size:.95em}.xau{background:#fdeeed;border:2px solid #efc4c0}.xau>b{color:var(--bad)}.tot{background:#e9f6f0;border:2px solid #b5dccb}.tot>b{color:var(--ok)}
+.cot.don{font-size:1.08em;gap:.85em}.cot.to{font-size:1.28em;gap:1.1em}
 </style></head><body><header class="dau" id="hd"></header><main class="tv" id="tv"></main><div id="toast" role="status" hidden></div>
 <script>{
 const BH={10:[['Mệnh đề và tập hợp',10,['Mệnh đề','Tập hợp và các phép toán trên tập hợp']],['Bất phương trình và hệ bất phương trình bậc nhất hai ẩn',11,['Bất phương trình bậc nhất hai ẩn','Hệ bất phương trình bậc nhất hai ẩn']],['Hệ thức lượng trong tam giác',13,['Giá trị lượng giác của một góc từ 0° đến 180°','Hệ thức lượng trong tam giác']],['Vectơ',14,['Các khái niệm mở đầu','Tổng và hiệu của hai vectơ','Tích của một vectơ với một số','Vectơ trong mặt phẳng tọa độ','Tích vô hướng của hai vectơ']],['Các số đặc trưng của mẫu số liệu không ghép nhóm',3,['Số gần đúng và sai số','Các số đặc trưng đo xu thế trung tâm','Các số đặc trưng đo độ phân tán']],['Hàm số, đồ thị và ứng dụng',12,['Hàm số','Hàm số bậc hai','Dấu của tam thức bậc hai','Phương trình quy về phương trình bậc hai']],['Phương pháp tọa độ trong mặt phẳng',15,['Phương trình đường thẳng','Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách','Đường tròn trong mặt phẳng tọa độ','Ba đường conic']],['Đại số tổ hợp',16,['Quy tắc đếm','Hoán vị, chỉnh hợp và tổ hợp','Nhị thức Newton']],['Tính xác suất theo định nghĩa cổ điển',4,['Biến cố và định nghĩa cổ điển của xác suất','Thực hành tính xác suất theo định nghĩa cổ điển']]],
@@ -55,7 +58,7 @@ const LOGO='<path d="M29 22.500C25 18.200 20.500 16.400 17 16.600C9.600 17 6.800
 const logo=(c,nen=1)=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true">${nen?'<rect width="64" height="64" rx="15" fill="#5b1230"/>':''}${LOGO}</svg>`;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R=String.raw,itDong=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tHen=0;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tHen);tHen=setTimeout(()=>t.hidden=true,2600)};
-const tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+const tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,macros:{'\\f':'\\dfrac{#1}{#2}','\\I':'\\displaystyle\\int','\\dx':'\\,\\mathrm dx','\\vt':'\\overrightarrow{#1}','\\R':'\\mathbb R','\\N':'\\mathbb N','\\Z':'\\mathbb Z','\\he':'\\begin{cases}#1\\end{cases}','\\ho':'\\left[\\begin{aligned}#1\\end{aligned}\\right.','\\Lim':'\\displaystyle\\lim_{#1}','\\C':'\\mathrm C','\\A':'\\mathrm A','\\ov':'\\overline{#1}'}});
 const BAI={},MH={},kho=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('bg.'+k));localStorage.setItem('bg.'+k,JSON.stringify(v))}catch{return null}};
 /* ---- khung vẽ: trục tọa độ, đường cong, miền tô; cỡ chữ theo bề rộng khung ---- */
 const MAU={act:'#7a1a42',gold:'#e2b85c',xanh:'#1f5fa8',ink:'#241019',mute:'#6d5560',line:'#eadde2',ok:'#17664b',bad:'#b3261e'};
@@ -80,27 +83,29 @@ const keoX=(api,k,a,b,F)=>{const cv=api.cv;let on=0;const d=e=>{const q=cv.getBo
 /* ---- dựng nội dung trang: dấu + ở đầu là một bước bấm, & là hiện cùng lúc với dòng trước ---- */
 const khoi=(L,B)=>L.map(t=>{let b='';if(t[0]==='+'){B.n++;b=` data-b="${B.n}"`;t=t.slice(1)}else if(t[0]==='&'){b=` data-b="${B.n}"`;t=t.slice(1)}const m=/^(!!|!|\?|-|#|=|%|<)\s?/.exec(t),k=m?m[1]:'';if(k==='<')return`<div${b}>${t}</div>`;t=m?t.slice(m[0].length):t;const c={'!!':'hop chot','!':'hop','?':'hoi','-':'gach','#':'sub','%':'cy','=':'viet'}[k]||'';return`<div class="${c}"${b}>${c&&k!=='='?t:k==='='?'$$'+t+'$$':`<p>${t}</p>`}</div>`}).join('');
 const trang=(s,bai)=>{const B={n:0},h=s.t?`<h2>${s.n?`<small>${s.n}</small>`:''}<span>${s.t}</span></h2>`:'',p=s.mh||s.gd?`<div data-mh></div>`:s.h?`<div class="hinh"${s.hb?` data-b="${s.hb}"`:''}>${s.h}</div>`:'';let t='';
-if(s.k==='bia')t=`<div class="tr bia">${logo('logo')}<div class="so">${esc(bai.ch)}</div><h1>${esc(bai.t)}</h1><p>${s.p}</p><canvas id="mcong"></canvas><div class="hd">Bấm phím → hoặc chạm vào trang để tiếp tục</div></div>`;
+if(s.k==='bia')t=`<div class="tr bia">${logo('logo')}<div class="so">${esc(bai.ch)}</div><h1${bai.t.length>34?` style="font-size:${bai.t.length>60?2.7:3.3}em;max-width:15em"`:''}>${esc(bai.t)}</h1><p>${s.p}</p><canvas id="mcong"></canvas><div class="hd">Bấm phím → hoặc chạm vào trang để tiếp tục</div></div>`;
 else if(s.k==='tn'){B.n=1;t=`<div class="tr">${h}<div class="cot"><p style="font-size:1.16em">${s.q}</p><div class="pa">${s.pa.map((a,i)=>`<button type="button" data-pa="${i}"><b>${'ABCD'[i]}</b><span>${a}</span></button>`).join('')}</div><div class="hop chot gt an" data-b="1">${s.gt}</div></div></div>`}
 else if(s.k==='ds'){B.n=s.y.length;t=`<div class="tr">${h}<div class="cot"><p>${s.q}</p><div class="ds4">${s.y.map(([a,d,g],i)=>`<div data-ds="${i}"><p>${a}</p><span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></span><em hidden>${g}</em></div>`).join('')}</div></div></div>`}
 else if(s.k==='ghep'){const P=s.c.map((_,i)=>i).sort((a,b)=>(a*7+3)%s.c.length-(b*7+3)%s.c.length);t=`<div class="tr">${h}<p class="mute" style="margin-bottom:.8em">${s.q}</p><div class="ghep"><svg></svg>${s.c.map((c,i)=>`<button type="button" data-g="a${i}">${c[0]}</button><button type="button" data-g="b${P[i]}">${s.c[P[i]][1]}</button>`).join('')}</div></div>`}
 else if(s.k==='ba')t=`<div class="tr">${h}<div class="than"><div class="ba">${s.o.map(([a,l],i)=>{B.n++;return`<div data-b="${B.n}"><b>${a}</b>${l.map(x=>`<p>${x}</p>`).join('')}</div>`}).join('')}</div></div></div>`;
 else if(s.k==='bt')t=`<div class="tr">${h}<div class="than"><div class="bt">${s.o.map((x,i)=>`<div><i>${i+1}</i><p>${x}</p></div>`).join('')}</div></div></div>`;
+else if(s.k==='hd')t=`<div class="tr">${h}<div class="than"><div class="hoida">${s.y.map(([q,a],i)=>{B.n++;return`<div><i>${i+1}</i><p>${q}</p><p class="da" data-b="${B.n}">${a}</p></div>`}).join('')}</div></div></div>`;
+else if(s.k==='sl')t=`<div class="tr">${h}<div class="than"><div class="sosanh"><div class="cot xau"><b>Lời giải của một bạn</b>${khoi(s.a,B)}</div><div class="cot tot" data-b="${B.n+1}"><b>Sửa lại</b>${(B.n++,khoi(s.b,B))}</div></div></div></div>`;
 else if(s.nhom){const G=[];s.l.forEach(x=>x[0]==='#'?G.push([x]):G[G.length-1].push(x));t=`<div class="tr">${h}<div class="than"><div class="nhom" style="--n:${G.length}">${G.map(g=>`<div>${khoi(g,B)}</div>`).join('')}</div></div></div>`}
-else t=`<div class="tr">${h}<div class="than ${p?s.c||'hai':''}">${s.l?`<div class="cot">${khoi(s.l,B)}</div>`:''}${p}</div></div>`;return{t,n:B.n}};
+else t=`<div class="tr">${h}<div class="than ${p?s.c||'hai':''}">${s.l?`<div class="cot${p?'':' don'}${s.to?' to':''}">${khoi(s.l,B)}</div>`:''}${p}</div></div>`;return{t,n:B.n}};
 /* ---- trình chiếu ---- */
 let D=null;const IC={lui:'M15 5l-7 7 7 7',toi:'M9 5l7 7-7 7',but:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',tia:'M12 3v4M12 17v4M3 12h4M17 12h4M12 12h.01',dem:'M12 8v5l3 2M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 1.500h6',luoi:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',gy:'M5 4h14v12H9l-4 4zM9 8.500h6M9 12h4',den:'M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z',to:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',ra:'M6 6l12 12M18 6 6 18',dt:'M4 3v17h17M6 17c3 0 4-10 7-10s3 6 7 6'};
 const moBai=(k,i=0)=>{const bai=BAI[k];if(!bai)return;D={k,bai,i:-1,b:0,n:0,huy:null,net:{},but:0,tia:0,mau:'#e11d48'};const o=document.createElement('div');o.id='chieu';o.innerHTML=`<div class="san" id="san"></div><div id="tay">${[['lui','Lùi'],['so'],['toi','Tới'],['but','Bút (B)'],['tia','Tia chỉ (L)'],['dem','Đếm giờ (T)'],['dt','Vẽ đồ thị (G)'],['luoi','Mọi trang (M)'],['gy','Gợi ý dạy (N)'],['den','Tắt màn hình (.)'],['to','Toàn màn hình (F)'],['ra','Thoát (Esc)']].map(([a,t])=>a==='so'?'<span id="stt"></span>':`<button type="button" data-d="${a}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24"><path d="${IC[a]}"/></svg></button>`).join('')}</div>`;document.body.append(o);D.o=o;ganTay();den(Math.min(i,bai.s.length-1));hienTay()};
 const dongBai=()=>{D.huy?.();clearInterval(D.dh);removeEventListener('keydown',phim);D.o.remove();D=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});history.replaceState(null,'',location.pathname+location.search);veTV()};
-const den=(i,het)=>{const S=D.bai.s;if(i<0||i>=S.length)return;const h=i>=D.i?1:-1;D.huy?.();D.huy=null;D.i=i;const s=S[i],{t,n}=trang(s,D.bai),san=$('san'),cu=san.querySelector('.tr');san.insertAdjacentHTML('beforeend',t);if(cu?.querySelector('.gd'))cu.remove();const m=san.lastElementChild;san.querySelectorAll('#tien,#but,#tia,#dem').forEach(x=>x.id==='but'||x.id==='tien'?x.remove():0);san.insertAdjacentHTML('beforeend',`<div id="tien" style="width:${(i+1)/S.length*100}%"></div><canvas id="but"></canvas>`);D.m=m;m.classList.add('nay');san.querySelectorAll('.tr').forEach(x=>x!==m&&x.classList.remove('nay'));D.n=n;D.b=het?n:0;tex(m);vuaO(m);hien0();
+const den=(i,het)=>{const S=D.bai.s;if(i<0||i>=S.length)return;const h=i>=D.i?1:-1;D.huy?.();D.huy=D.api=null;D.i=i;const s=S[i],{t,n}=trang(s,D.bai),san=$('san'),cu=san.querySelector('.tr');san.insertAdjacentHTML('beforeend',t);if(cu?.querySelector('.gd'))cu.remove();const m=san.lastElementChild;san.querySelectorAll('#tien,#but,#tia,#dem').forEach(x=>x.id==='but'||x.id==='tien'?x.remove():0);san.insertAdjacentHTML('beforeend',`<div id="tien" style="width:${(i+1)/S.length*100}%"></div><canvas id="but"></canvas>`);D.m=m;m.classList.add('nay');san.querySelectorAll('.tr').forEach(x=>x!==m&&x.classList.remove('nay'));D.n=n;D.b=het?n:0;tex(m);vuaO(m);hien0();
 if(cu?.isConnected||cu){if(itDong||!cu.isConnected)cu.remove();else{cu.animate([{transform:'none',opacity:1},{transform:`translateX(${-h*6}%)`,opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=()=>cu.remove();m.animate([{transform:`translateX(${h*7}%)`,opacity:0},{transform:'none',opacity:1}],{duration:420,delay:120,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})}}
 const g=m.querySelector('[data-mh]');if(g){if(s.gd){g.className='gd'+(s.gon?' gon':'');const c=JSON.parse(JSON.stringify(s.gd));if(c.k==='xoay'){if(s.ab){XOAY.tu.a=so5(s.ab[0]);XOAY.tu.b=so5(s.ab[1])}c.a=XOAY[c.i].a;c.b=XOAY[c.i].b}D.huy=moDoThi({el:g,ra(){},S:c})}else{const r=MH[s.mh](g,s.o||{});D.huy=r.huy;D.api=r.api}}
 if(s.k==='bia')D.huy=matCong5($('mcong'));if(s.k==='tn')ganTn(m,s);if(s.k==='ds')ganDs(m,s);if(s.k==='ghep')ganGhep(m,s);if(het&&s.k==='tn')traTn();if(het&&s.k==='ds')for(let z=0;z<n;z++)traDs(z);$('stt').textContent=`${i+1}/${S.length}`;veNet();if($('gy'))veGy();kho('o.'+D.k,i);history.replaceState(null,'',`#${D.k}/${i+1}`)};
-const hien0=moi=>{D.m.querySelectorAll('[data-b]').forEach(e=>{const b=+e.dataset.b,a=b>D.b;e.classList.toggle('an',a);e.classList.toggle('moi',!!moi&&b===D.b)})};
+const hien0=moi=>{D.api?.ve();D.m.querySelectorAll('[data-b]').forEach(e=>{const b=+e.dataset.b,a=b>D.b;e.classList.toggle('an',a);e.classList.toggle('moi',!!moi&&b===D.b)})};
 const toi=()=>{const s=D.bai.s[D.i];if(D.b<D.n){D.b++;if(s.k==='tn')traTn();else if(s.k==='ds')traDs(D.b-1);else hien0(1);return}den(D.i+1)},lui=()=>{const s=D.bai.s[D.i];if(D.b>0&&!['tn','ds'].includes(s.k)){D.b--;hien0();return}den(D.i-1,1)};
 /* dấu câu dính liền công thức đứng trước; công thức dài quá ô thì thu chữ */
 const dinh=e=>e.querySelectorAll('.katex').forEach(k=>{if(k.closest('.katex-display'))return;const n=k.parentNode.nextSibling?.nodeType===3&&k.parentNode.childNodes.length===1&&k.parentNode.tagName==='SPAN'?k.parentNode.nextSibling:k.nextSibling;if(n?.nodeType!==3)return;const c=/^[.,;:?)]+/.exec(n.data);if(!c||k.offsetWidth>k.closest('p,div').clientWidth*.6)return;const s=document.createElement('span');s.style.whiteSpace='nowrap';const g=n.parentNode;const v=n.previousSibling;g.insertBefore(s,v);s.append(v,c[0]);n.data=n.data.slice(c[0].length)});
-const vuaO=m=>{dinh(m);m.querySelectorAll('.cot>*,.nhom>div,.ba>div,.pa button,.ds4>div>p').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize),d=f*.62;const r=()=>Math.max(...[e,...e.querySelectorAll('.katex-display,.viet,.sub')].map(x=>x.scrollWidth-x.clientWidth));while(r()>2&&f>d)e.style.fontSize=(f*=.96)+'px'})};
+const vuaO=m=>{dinh(m);m.querySelectorAll('.cot>*,.nhom>div,.hoida p,.ba>div,.pa button,.ds4>div>p').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize),d=f*.62;const r=()=>Math.max(...[e,...e.querySelectorAll('.katex-display,.viet,.sub')].map(x=>x.scrollWidth-x.clientWidth));while(r()>2&&f>d)e.style.fontSize=(f*=.96)+'px'})};
 /* câu hỏi nhanh */let traTn,traDs;const ganTn=(m,s)=>{const P=[...m.querySelectorAll('[data-pa]')];traTn=()=>{D.b=1;P.forEach((p,i)=>{p.classList.add(i===s.da?'dung':'mo');p.classList.remove('sai')});m.querySelector('.gt').classList.remove('an')};P.forEach((p,i)=>p.onclick=()=>{if(D.b)return;if(i===s.da)traTn();else{p.classList.remove('sai');void p.offsetWidth;p.classList.add('sai')}})};
 const ganDs=(m,s)=>{const L=[...m.querySelectorAll('[data-ds]')],xem=i=>{const e=L[i];e.classList.add('xong');e.querySelector(`[data-v="${s.y[i][1]}"]`).classList.add('dung');e.querySelector('em').hidden=false};traDs=i=>{const j=L.findIndex(e=>!e.classList.contains('xong'));if(j>=0)xem(j);D.b=L.filter(e=>e.classList.contains('xong')).length};L.forEach((e,i)=>e.onclick=v=>{const a=v.target.closest('button')?.dataset.v;if(a==null||e.classList.contains('xong'))return;if(+a!==s.y[i][1])v.target.closest('button').classList.add('sai');xem(i);D.b=L.filter(e=>e.classList.contains('xong')).length})};
 const ganGhep=(m,s)=>{const g=m.querySelector('.ghep'),v=g.querySelector('svg');let c=null;g.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('xong'))return;if(!c||c.dataset.g[0]===b.dataset.g[0]){c?.classList.remove('chon');c=c===b?null:b;c?.classList.add('chon');return}const a=c;c=null;a.classList.remove('chon');if(a.dataset.g.slice(1)===b.dataset.g.slice(1)){for(const x of[a,b])x.classList.add('xong');const[l,r]=a.dataset.g[0]==='a'?[a,b]:[b,a],W=g.clientWidth,H=g.clientHeight;v.setAttribute('viewBox',`0 0 ${W} ${H}`);const x1=l.offsetLeft+l.offsetWidth,y1=l.offsetTop+l.offsetHeight/2,x2=r.offsetLeft,y2=r.offsetTop+r.offsetHeight/2;v.insertAdjacentHTML('beforeend',`<path d="M${x1} ${y1}C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}" fill="none" stroke="#17664b" stroke-width="${W/300}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" to="0" dur=".35s" fill="freeze"/></path>`);if(!g.querySelector('button:not(.xong)'))toast('Ghép đúng hết rồi')}else for(const x of[a,b]){x.classList.add('sai');setTimeout(()=>x.classList.remove('sai'),500)}}};
@@ -138,7 +143,7 @@ while(i<s.length){const r=s.slice(i);let m;if(m=/^\s+/.exec(r)){i+=m[0].length;c
 let k=0,tr=0;const la=c=>T[k]&&T[k][0]===c,an=c=>la(c)?T[k++]:TH();
 const tong=()=>{let a=tich();while(la('+')||la('-')){const o=T[k++][0];a=[o,a,tich()]}return a};
 const mo=()=>T[k]&&('nvf('.includes(T[k][0])||la('|')&&!tr);
-const tich=()=>{let a=dau();for(;;){if(la('*')||la('/')){const o=T[k++][0];a=[o,a,dau()]}else if(mo())a=['.',a,mu()];else return a}};
+const tich=()=>{if(la('-')){k++;return['~',tich()]}let a=dau();for(;;){if(la('*')||la('/')){const o=T[k++][0];a=[o,a,dau()]}else if(mo())a=['.',a,mu()];else return a}};
 const dau=()=>{if(la('-')){k++;return['~',dau()]}if(la('+')){k++;return dau()}return mu()};
 const mu=()=>{const a=goc();if(la('^')){k++;return['^',a,muP()]}return a},muP=()=>{if(la('-')){k++;return['~',muP()]}return mu()};
 const goc=()=>{const t=T[k];if(!t)TH();if(t[0]==='n'||t[0]==='v'){k++;return t}if(t[0]==='('){k++;const c=tr;tr=0;const a=tong();tr=c;an(')');return a}if(t[0]==='|'){k++;const c=tr;tr=1;const a=tong();tr=c;an('|');return['f','abs',a]}if(t[0]==='f')return ham();TH()};
@@ -203,7 +208,7 @@ const c0=Math.sqrt,XOAY=[
 const DAY=[{t:'Hình tròn, R = 2',w:x=>2*c0(Math.max(0,4-x*x)),e:x=>4*(4-x*x),s:'4\\left(4-x^2\\right)',a:-2,b:2},{t:'Giữa y = ±√x',w:x=>2*c0(Math.max(0,x)),e:x=>4*x,s:'4x',a:0,b:4},{t:'Tam giác cao 3',w:x=>x,e:x=>x*x,s:'x^2',a:0,b:3}];
 XOAY.tu={t:'Tự nhập hàm số…',lo:-10,hi:10,a:0,b:1};DAY.tu={t:'Tự nhập bề rộng…',a:0,b:1};
 const CAT={vuong:{t:'Hình vuông',k:1,x:'c^2',q:w=>[[-w/2,0],[w/2,0],[w/2,w],[-w/2,w]]},deu:{t:'Tam giác đều',k:c0(3)/4,x:'\\dfrac{c^2\\sqrt3}4',q:w=>[[-w/2,0],[w/2,0],[0,w*c0(3)/2]]},nua:{t:'Nửa hình tròn',k:PI/8,x:'\\dfrac{\\pi c^2}8',q:w=>Array.from({length:19},(_,i)=>[w/2*Math.cos(PI*i/18),w/2*Math.sin(PI*i/18)])}};
-const moDoThi=(o={})=>{let el=o.el;if(!el){cuon[muc]=scrollY;luot=null;V('lam');el=$('lam')}const ra=o.ra||(()=>veTrang()),S={k:'ham',h:'b2',p:{},tt:0,dh:0,x0:1,i:0,a:0,b:4,g:360,n:0,ba:0,cat:'vuong',t:1,cx:0,cy:0,u:0,ya:-.55,ng:.34,chay:0,dt:0,da:0,db:1,tu:{f:'x^3-3mx+2',g:''},tx:{f:'x^2+1',g:''},tw:'2-x',go:{},...o.S};S.p.tu={};for(const k in HAM)if(k!=='tu'){S.p[k]={};HAM[k].p.forEach(h=>S.p[k][h.k]=h.v)}
+const moDoThi=(o={})=>{let el=o.el;if(!el){cuon[muc]=scrollY;luot=null;V('lam');el=$('lam')}const ra=o.ra||(()=>veTrang()),S={k:'ham',h:'b2',p:{},tt:0,dh:0,x0:1,i:0,a:0,b:4,g:360,n:0,ba:0,cat:'vuong',t:1,cx:0,cy:0,u:0,ya:-.55,ng:.34,chay:0,dt:0,da:0,db:1,tu:{f:'x^3-3mx+2',g:''},tx:{f:'x^2+1',g:''},tw:'2-x',go:{},...o.S};S.p.tu={...(o.S&&o.S.ptu)};for(const k in HAM)if(k!=='tu'){S.p[k]={};HAM[k].p.forEach(h=>S.p[k][h.k]=h.v)}
 el.innerHTML=`<div class="dh5"><button class="ve5" id="tve" aria-label="Quay lại"></button><h2>Đồ thị tương tác</h2></div><div class="doan d3" id="dk">${[['ham','Hàm số'],['xoay','Tròn xoay'],['cat','Mặt cắt']].map(([k,t])=>`<label><input type="radio" name="dk" value="${k}" ${k===S.k?'checked':''}><span>${t}</span></label>`).join('')}</div><div class="dt5"><div id="dch"></div><div class="dkh"><canvas id="dcv" role="img"></canvas><button id="dgi" type="button">Về giữa</button></div><div id="dct" aria-live="polite"></div><div id="dtr"></div><div id="dtt"></div></div>`;
 const cv=$('dcv'),x=cv.getContext('2d');let W=0,H=0,ht=0,M={};const mau=()=>{const e=document.createElement('i');cv.parentNode.append(e);for(const k of['ink','mute','line','act','gold','ok','bg']){e.style.color=`var(--${k})`;M[k]=getComputedStyle(e).color}e.remove();M.toi=/\d+/.exec(M.bg)[0]<128;M.g2=M.toi?'#8fc1ff':'#1f5fa8'};
 const P=()=>S.p[S.h],F=()=>HAM[S.h];
@@ -325,6 +330,53 @@ const HINH={qh:veQH('F(x)','quãng đường','f(x)','vận tốc'),vd1:veQH('x�
 song:`<svg viewBox="0 0 640 440" font-family="Be Vietnam Pro,sans-serif"><rect width="640" height="440" rx="18" fill="#dcead2"/><path id="bo" d="M0 150C90 70 190 90 280 130S470 220 640 110V0H0z" fill="#8cc4e6"/><g fill="none" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"><path d="M30 60q20-12 40 0t40 0M200 45q20-12 40 0t40 0M420 80q20-12 40 0t40 0"><animateTransform attributeName="transform" type="translate" values="-20 0;30 0;-20 0" dur="6s" repeatCount="indefinite"/></path></g><path d="M110 380V84C170 86 225 105 280 130S420 190 520 172V380z" fill="#f0d79a" stroke="#7a1a42" stroke-width="5" stroke-linejoin="round"/><g stroke="#c8a24a" stroke-width="3">${Array.from({length:12},(_,i)=>`<path d="M${140+i*32} 370V${[110,118,128,140,152,164,176,186,192,194,192,188][i]}"/>`).join('')}</g><g font-size="24" font-weight="600" fill="#7a1a42" text-anchor="middle"><text x="315" y="414">41 m</text><text x="70" y="240">30 m</text></g><text x="450" y="46" font-size="22" fill="#1f4f73" font-weight="600">bờ sông</text><text x="315" y="300" font-size="40" font-weight="600" fill="#7a1a42" text-anchor="middle">S = ?</text></svg>`,
 cong:`<svg viewBox="0 0 640 430" font-family="Be Vietnam Pro,sans-serif"><rect width="640" height="430" rx="18" fill="#eef6fb"/><rect y="360" width="640" height="70" fill="#cfd8c4"/><path d="M60 360V90h520v270z" fill="#d9b9a0"/><g stroke="#c3a088" stroke-width="2">${Array.from({length:9},(_,i)=>`<path d="M60 ${90+i*30}h520"/>`).join('')}</g><path d="M140 360Q320 -120 500 360z" fill="#fffdfb" stroke="#7a1a42" stroke-width="7"/><path d="M140 360Q320 -120 500 360z" fill="#e2b85c" opacity=".35"><animate attributeName="opacity" values=".15;.5;.15" dur="3s" repeatCount="indefinite"/></path><g stroke="#241019" stroke-width="2.500" fill="none"><path d="M140 384h360M140 376v16M500 376v16"/><path d="M320 356V124" stroke-dasharray="8 7"/></g><g font-size="26" font-weight="600" fill="#241019"><text x="320" y="416" text-anchor="middle">8 m</text><text x="334" y="250">6 m</text></g></svg>`};
 const ANH={nh:'<svg viewBox="0 0 320 140" fill="none" stroke-width="3.500" stroke-linecap="round"><path d="M30 150Q160-130 290 150" stroke="#ffffff38"/><path d="M30 185Q160-95 290 185" stroke="#ffffff38"/><path d="M30 112Q160-165 290 112" stroke="#ffffff38"/><path d="M30 130Q160-148 290 130" stroke="#e2b85c"/></svg>',tp:'<svg viewBox="0 0 320 140"><g fill="#e2b85c" opacity=".75">'+Array.from({length:13},(_,i)=>{const h=30+70*Math.sin(i/13*2.4+.3);return`<rect x="${40+i*18}" y="${128-h}" width="16" height="${h}"/>`}).join('')+'</g><path d="M36 100C90 10 190 0 284 70" fill="none" stroke="#fff" stroke-width="3.500"/><path d="M24 128h280" stroke="#fff" stroke-width="2"/></svg>',ud:'<svg viewBox="0 0 320 140" fill="none"><path d="M70 30C130 0 190 60 250 36V108C190 84 130 144 70 114z" fill="#e2b85c"/><ellipse cx="250" cy="72" rx="15" ry="36" fill="#a5456e" stroke="#fff" stroke-width="3"/><path d="M70 30C130 0 190 60 250 36M70 114C130 144 190 84 250 108" stroke="#fff" stroke-width="3"/><path d="M20 72h36M268 72h36" stroke="#fff" stroke-width="2"/></svg>'};
+/* ---- vẽ phẳng tổng quát và không gian tổng quát ---- */
+Object.assign(MAU,{tim:'#6b3fa0',cam:'#c2571a',nhat:'#f8f0f3'});
+Khung.prototype.deu=function(){const a=(this.v[2]-this.v[0])/(this.bx[1]-this.bx[0]),b=(this.v[3]-this.v[1])/(this.by[1]-this.by[0]),s=Math.min(a,b),mx=(this.bx[0]+this.bx[1])/2,my=(this.by[0]+this.by[1])/2,w=(this.v[2]-this.v[0])/s/2,h=(this.v[3]-this.v[1])/s/2;this.bx=[mx-w,mx+w];this.by=[my-h,my+h];return this};
+const MM=m=>MAU[m]||m||MAU.act;
+Object.assign(Khung.prototype,{
+doan(a,b,m='ink',w=3,g){this.net([[this.X(a[0]),this.Y(a[1])],[this.X(b[0]),this.Y(b[1])]],MM(m),w,g)},
+vt(a,b,m='act',t,w=4){const x1=this.X(a[0]),y1=this.Y(a[1]),x2=this.X(b[0]),y2=this.Y(b[1]),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;const u=(x2-x1)/L,v=(y2-y1)/L,h=Math.min(15*this.k,L*.5),c=this.c;this.net([[x1,y1],[x2-u*h*.7,y2-v*h*.7]],MM(m),w);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-u*h-v*h*.45,y2-v*h+u*h*.45);c.lineTo(x2-u*h+v*h*.45,y2-v*h-u*h*.45);c.fillStyle=MM(m);c.fill();if(t)this.chuV(t,(x1+x2)/2+v*19*this.k,(y1+y2)/2-u*19*this.k+6*this.k,MM(m))},
+chuV(t,x,y,m){/* chữ có mũi tên trên đầu nếu bắt đầu bằng > */const mui=t[0]==='>';if(mui)t=t.slice(1);this.chu(t,x,y,m,{a:'center',i:1,s:19,d:600});if(mui){const w=this.c.measureText(t).width,k=this.k,yy=y-18*k;this.net([[x-w/2,yy],[x+w/2,yy]],m,1.6);this.net([[x+w/2-5*k,yy-4*k],[x+w/2,yy],[x+w/2-5*k,yy+4*k]],m,1.6)}},
+gon(p,m='act',al=.18,w=3){const c=this.c;c.beginPath();p.forEach((q,i)=>c[i?'lineTo':'moveTo'](this.X(q[0]),this.Y(q[1])));c.closePath();c.globalAlpha=al;c.fillStyle=MM(m);c.fill();c.globalAlpha=1;if(w){c.strokeStyle=MM(m);c.lineWidth=w*this.k;c.stroke()}},
+tron(x,y,r,m='act',al=0,w=3,g){const c=this.c;c.beginPath();c.arc(this.X(x),this.Y(y),Math.abs(this.X(x+r)-this.X(x)),0,7);if(al){c.globalAlpha=al;c.fillStyle=MM(m);c.fill();c.globalAlpha=1}if(w){c.strokeStyle=MM(m);c.lineWidth=w*this.k;c.setLineDash((g||[]).map(v=>v*this.k));c.stroke();c.setLineDash([])}},
+cung(x,y,r,a,b,m='gold',w=3.5,mt){const n=Math.max(2,Math.ceil(Math.abs(b-a)/.05)),p=[];for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;p.push([this.X(x+r*Math.cos(t)),this.Y(y+r*Math.sin(t))])}this.net(p,MM(m),w);if(mt&&Math.abs(b-a)>.1){const q=p[p.length-1],z=p[p.length-2],L=Math.hypot(q[0]-z[0],q[1]-z[1])||1,u=(q[0]-z[0])/L,v=(q[1]-z[1])/L,h=10*this.k;this.net([[q[0]-u*h-v*h*.6,q[1]-v*h+u*h*.6],q,[q[0]-u*h+v*h*.6,q[1]-v*h-u*h*.6]],MM(m),w)}},
+ten(t,x,y,m='ink',dx=0,dy=-12,o={}){this.chu(t,this.X(x)+dx*this.k,this.Y(y)+dy*this.k,MM(m),{a:'center',s:19,d:600,...o})},
+diem(x,y,t,m='act',dx=0,dy=-13){this.cham(x,y,MM(m),6);if(t)this.ten(t,x,y,m,dx,dy,{i:1})},
+vuong(a,b,c,s=.3){const u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]],p=Math.hypot(...u),q=Math.hypot(...v),e=[b[0]+u[0]/p*s,b[1]+u[1]/p*s],f=[b[0]+v[0]/q*s,b[1]+v[1]/q*s];this.net([[this.X(e[0]),this.Y(e[1])],[this.X(e[0]+f[0]-b[0]),this.Y(e[1]+f[1]-b[1])],[this.X(f[0]),this.Y(f[1])]],MAU.mute,2)},
+cot(x,w,h,m='act',al=.75,t){const c=this.c,X=this.X(x),y=this.Y(h),W=this.X(x+w)-X;c.globalAlpha=al;c.fillStyle=MM(m);c.fillRect(X,y,W,this.Y(0)-y);c.globalAlpha=1;c.strokeStyle='#fff';c.lineWidth=1.5*this.k;c.strokeRect(X,y,W,this.Y(0)-y);if(t!=null)this.chu(String(t),X+W/2,y-7*this.k,MAU.ink,{a:'center',s:16,d:600})}});
+/* mô hình phẳng: o.x, o.y miền vẽ; o.ve(K, S, A) tự vẽ; o.deu giữ tỉ lệ hai trục bằng nhau */
+MH.ve=(el,o)=>{let K;const r=dungMH(el,{thanh:o.thanh||[],nut:(o.nut||[]).map(n=>({...n})),soHo:o.so!==0},A=>{K=new Khung(A.cv,[...o.x],[...o.y],o.le||{});if(!K.bd())return;if(o.deu)K.deu();A.b=D?D.b:0;if(o.truc)K.truc(o.truc);o.ve(K,A.S,A)});if(o.keo)keoX(r.api,o.keo[0],o.keo[1],o.keo[2],()=>K);if(o.keo2){/* kéo điểm trong mặt phẳng */const cv=r.api.cv;let on=0;const d=e=>{const q=cv.getBoundingClientRect(),x=K.x0(e.clientX-q.left),y=K.by[0]+(K.v[3]-(e.clientY-q.top))/(K.v[3]-K.v[1])*(K.by[1]-K.by[0]);o.keo2(r.api,x,y)};cv.onpointerdown=e=>{on=1;cv.setPointerCapture(e.pointerId);d(e)};cv.onpointermove=e=>on&&d(e);cv.onpointerup=cv.onpointercancel=()=>on=0}if(!(o.thanh||[]).length&&!(o.nut||[]).length)el.querySelector('.dk').hidden=true;return r};
+/* mô hình không gian: o.f(S, b) trả về cảnh; kéo để xoay, cạnh khuất tự thành nét đứt */
+const dsT=s=>Array.isArray(s)?s:s.match(/[A-Z]['₀-₉]*/g);
+MH.kg=(el,o)=>{let a=o.goc?o.goc[0]:.5,t=o.goc?o.goc[1]:.28;const r=dungMH(el,{thanh:o.thanh||[],nut:o.nut||[],soHo:!!o.so},A=>{const K=new Khung(A.cv,[0,1],[0,1]);if(!K.bd())return;A.b=D?D.b:0;const C=o.f(A.S,A.b,A),P=C.P||{},all=Object.values(P).concat((C.cau||[]).flatMap(([p,q])=>{const g=Array.isArray(p)?p:P[p];return[[g[0]+q,g[1],g[2]],[g[0]-q,g[1],g[2]],[g[0],g[1]+q,g[2]],[g[0],g[1]-q,g[2]],[g[0],g[1],g[2]+q],[g[0],g[1],g[2]-q]]}),C.truc?[[C.truc[0],0,0],[0,C.truc[1],0],[0,0,C.truc[2]],[0,0,0]]:[]);const tb=i=>(Math.min(...all.map(p=>p[i]))+Math.max(...all.map(p=>p[i])))/2,ct=o.tam||[tb(0),tb(1),tb(2)],Rr=o.R||Math.max(...all.map(p=>Math.hypot(p[0]-ct[0],p[1]-ct[1],p[2]-ct[2]))),s=Math.min(K.W*.62,K.H*.5)/Rr*.86,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(t),sb=Math.sin(t),k=K.k;
+const Q=p=>{const x=p[0]-ct[0],y=p[1]-ct[1],z=p[2]-ct[2],d=x*ca+y*sa;return[K.W/2+(y*ca-x*sa)*s,K.H/2-(z*cb-d*sb)*s,d*cb+z*sb]},G=n=>Array.isArray(n)?n:P[n];
+const mat=(ds,m,al,w)=>{const c=K.c,q=dsT(ds).map(n=>Q(G(n)));c.beginPath();q.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.closePath();c.globalAlpha=al;c.fillStyle=MM(m);c.fill();c.globalAlpha=1;if(w)K.net([...q,q[0]],MM(m),w)};
+(C.m||[]).forEach(([p,m,al])=>mat(p,m||'xanh',al??.2,1.6));
+const canh={};(C.K||[]).forEach(F=>{const pts=[...new Set(F.flatMap(dsT))],g=[0,1,2].map(i=>pts.reduce((u,n)=>u+P[n][i],0)/pts.length);F.forEach(f=>{const d=dsT(f),p=d.map(n=>P[n]),n=[0,0,0];p.forEach((u,i)=>{const v=p[(i+1)%p.length];n[0]+=(u[1]-v[1])*(u[2]+v[2]);n[1]+=(u[2]-v[2])*(u[0]+v[0]);n[2]+=(u[0]-v[0])*(u[1]+v[1])});const o1=n[0]*(p[0][0]-g[0])+n[1]*(p[0][1]-g[1])+n[2]*(p[0][2]-g[2]),e=o1<0?-1:1,thay=e*((n[0]*ca+n[1]*sa)*cb+n[2]*sb)>1e-9;if(thay&&!C.trong)mat(d,C.mau||'act',.07);d.forEach((u,i)=>{const v=d[(i+1)%d.length],q=[u,v].sort().join('|');canh[q]=canh[q]||thay})})});for(const q in canh){const[u,v]=q.split('|').map(n=>Q(P[n]));K.net([u,v],MAU.ink,canh[q]?3:2,canh[q]?null:[8,7])}
+if(C.truc)[[0,'x'],[1,'y'],[2,'z']].forEach(([i,n])=>{const e=[0,0,0];e[i]=C.truc[i];const u=Q([0,0,0]),v=Q(e);muiT(K,u,v,MAU.ink,2.4);K.chu(n,v[0]+(i===0?-13:9)*k,v[1]+(i===2?4:16)*k,MAU.ink,{i:1,s:19})});if(C.truc){const u=Q([0,0,0]);K.chu('O',u[0]-15*k,u[1]-7*k,MAU.ink,{i:1,s:18})}
+(C.cau||[]).forEach(([p,R0,m='act'])=>{const g=G(p),c=Q(g),x=K.c,g1=x.createRadialGradient(c[0]-R0*s*.3,c[1]-R0*s*.35,R0*s*.1,c[0],c[1],R0*s);x.globalAlpha=C.caumo??.32;g1.addColorStop(0,'#fff');g1.addColorStop(1,MM(m));x.fillStyle=g1;x.beginPath();x.arc(c[0],c[1],R0*s,0,7);x.fill();x.globalAlpha=1;x.strokeStyle=MM(m);x.lineWidth=2.6*k;x.stroke();let tr=[],kh=[];for(let i=0;i<=72;i++){const u=i*PI/36,q=Q([g[0]+R0*Math.cos(u),g[1]+R0*Math.sin(u),g[2]]);(Math.cos(u)*ca+Math.sin(u)*sa>=0?tr:kh).push([u,q])}const ve=(l,d)=>{l.sort((a1,b1)=>((a1[0]-a-PI*(d?2:1)+PI*6)%(2*PI))-((b1[0]-a-PI*(d?2:1)+PI*6)%(2*PI)));K.net(l.map(v=>v[1]),MM(m),2,d)};ve(tr);ve(kh,[7,6])});
+(C.d||[]).forEach(([p,m,g,w])=>{const q=(typeof p==='string'?dsT(p):p).map(n=>Q(G(n)));K.net(q,MM(m||'act'),w||3.4,g?[8,7]:null)});
+(C.vg||[]).forEach(([u,v,w,l])=>{const A1=G(u),B1=G(v),C1=G(w),f=(p,q)=>{const d=[0,1,2].map(i=>q[i]-p[i]),L=Math.hypot(...d)||1,h=(l||.11)*Rr;return d.map(z=>z/L*h)},e1=f(B1,A1),e2=f(B1,C1),pt=z=>Q([0,1,2].map(i=>B1[i]+z[0]*e1[i]+z[1]*e2[i]));K.net([pt([1,0]),pt([1,1]),pt([0,1])],MAU.bad,2.2)});
+(C.v||[]).forEach(([u,v,m,n])=>{const p=Q(G(u)),q=Q(G(v));muiT(K,p,q,MM(m||'act'),4);if(n)K.chuV(n,(p[0]+q[0])/2+13*k,(p[1]+q[1])/2-9*k,MM(m||'act'))});
+const g0=Q(ct),an=new Set(C.an||[]);for(const n in P){if(an.has(n)||/^_/.test(n))continue;const q=Q(P[n]),u=q[0]-g0[0],v=q[1]-g0[1],L=Math.hypot(u,v)||1;K.c.beginPath();K.c.arc(q[0],q[1],4*k,0,7);K.c.fillStyle=MAU.ink;K.c.fill();K.chu(n,q[0]+u/L*17*k,q[1]+v/L*17*k+6*k,MAU.ink,{i:1,a:'center',s:20,d:600})}
+(C.ch||[]).forEach(([p,tx,m,dx=0,dy=-10])=>{const q=Q(G(p));K.chu(tx,q[0]+dx*k,q[1]+dy*k,MM(m||'ink'),{a:'center',s:17,d:600})});if(C.so)A.so(C.so)});
+const cv=r.api.cv;let g=null;cv.style.cursor='grab';cv.onpointerdown=e=>{g=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!g)return;a+=(e.clientX-g[0])*-.009;t=Math.max(-1.2,Math.min(1.5,t+(e.clientY-g[1])*.008));g=[e.clientX,e.clientY];r.api.ve()};cv.onpointerup=cv.onpointercancel=()=>g=null;if(!(o.thanh||[]).length&&!(o.nut||[]).length)el.querySelector('.dk').hidden=true;return r};
+const muiT=(K,p,q,m,w)=>{const L=Math.hypot(q[0]-p[0],q[1]-p[1]);if(L<3)return;const u=(q[0]-p[0])/L,v=(q[1]-p[1])/L,h=Math.min(14*K.k,L*.5),c=K.c;K.net([p,[q[0]-u*h*.7,q[1]-v*h*.7]],m,w);c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-u*h-v*h*.42,q[1]-v*h+u*h*.42);c.lineTo(q[0]-u*h+v*h*.42,q[1]-v*h-u*h*.42);c.fillStyle=m;c.fill()};
+/* khối hay dùng */
+const KH={chop:(d,h,s='S')=>({P:{...d,[s]:h},K:[[...Object.keys(d).map((n,i,l)=>s+n+l[(i+1)%l.length]),Object.keys(d).join('')]]}),lt:(d,v)=>{const n=Object.keys(d),P={...d},T=n.map(x=>x+"'");n.forEach(x=>P[x+"'"]=d[x].map((c,i)=>c+v[i]));return{P,K:[[n.join(''),T.join(''),...n.map((x,i)=>[x,n[(i+1)%n.length],T[(i+1)%n.length],T[i]])]]}},hop:(a=3,b=4,c=3)=>KH.lt({A:[0,0,0],B:[a,0,0],C:[a,b,0],D:[0,b,0]},[0,0,c]),vg:(a=4)=>({A:[0,0,0],B:[a,0,0],C:[a,a,0],D:[0,a,0]})};
+const gi=(p,q,t=.5)=>p.map((c,i)=>c+(q[i]-c)*t);
+/* ---- đọc bài soạn dạng chữ ---- */
+const V={},THE5=t=>`<svg viewBox="0 0 320 140"><circle cx="268" cy="20" r="88" fill="#ffffff12"/><circle cx="30" cy="136" r="54" fill="#e2b85c22"/><text x="160" y="86" text-anchor="middle" font-family="Noto Serif Display,Georgia,serif" font-size="${t.length>12?34:t.length>7?44:56}" fill="#fff">${esc(t)}</text><path d="M118 110h84" stroke="#e2b85c" stroke-width="3"/></svg>`;
+const sua=t=>t.replace(/\$[^$]+\$/g,m=>m.replace(/</g,'\\lt ').replace(/>/g,'\\gt ').replace(/\\right\\gt /g,'\\right>')),suaD=t=>/^[+&]?=/.test(t)?t.replace(/</g,'\\lt ').replace(/>/g,'\\gt '):sua(t);
+const gdT=t=>{const S={h:'tu',tu:{f:'',g:''},ptu:{}},r={};t.split(';').forEach(p=>{let[k,...v]=p.split('=');k=k.trim();v=v.join('=').trim();if(k==='f'||k==='g')S.tu[k]=v;else if(k==='dt'){const[a,b]=v.split('..');S.dt=1;S.da=so5(a);S.db=so5(b)}else if(k==='tt'){S.tt=1;S.x0=so5(v)}else if(k==='dh')S.dh=1;else if(k)S.ptu[k]=so5(v)});return{gd:S,...r}};
+/* đồ thị hai trục khác tỉ lệ: dt f=…; x=a..b; y=c..d; bx=bước; by=bước; to=a..b; tx=t; ty=h; g=… */
+const dtT=t=>{const o={};t.split(';').forEach(p=>{const[k,...v]=p.split('=');o[k.trim()]=v.join('=').trim()});const cap=s=>s.split('..').map(so5),f=ham5(o.f),g=o.g&&ham5(o.g),x=cap(o.x),y=cap(o.y),d=(r,b)=>{const l=[];for(let i=Math.ceil(r[0]/b);i*b<=r[1]+1e-9;i++)l.push(+(i*b).toFixed(6));return l},to=o.to&&cap(o.to),[a,b]=to||x,v0=o.v?so5(o.v):a;return ve({x,y,le:{l:.11},truc:{vx:d(x,so5(o.bx||'1')),vy:d(y,so5(o.by||'1')),tx:o.tx,ty:o.ty},thanh:[{k:'x',t:`<i>${o.tx||'x'}</i>`,a,b,s:(b-a)/200,v:v0}],keo:['x',a,b],ve:(K,S,A)=>{if(to)K.to(f.f,to[0],S.x,MAU.gold,.4);if(g)K.cong(g.f,MAU.xanh,3.4);K.cong(f.f,MAU.act,4);K.doan([S.x,0],[S.x,f.f(S.x)],'mute',2,[6,6]);K.cham(S.x,f.f(S.x));A.so(`<span>$${o.tx||'x'}$ = <b>${so(S.x)}</b></span><span>$${o.ty||'y'}$ = <b>${so(f.f(S.x))}</b></span>`)}})};
+const TEN5={kd:'Khởi động',kp:'Khám phá',vd:'Vận dụng',hn:'Hỏi nhanh',ds:'Đúng hay sai',gh:'Trò chơi',tk:'Tổng kết',bt:'Về nhà',cy:'Chú ý',lt:'Luyện tập',mt:'Mục tiêu',pp:'Phương pháp',cm:'Chứng minh',dd:'Dạng toán'};
+const SOAN=txt=>{let k='',b=null,s=null,ch='';const xong=()=>{if(!s)return;const L=s.L;delete s.L;if(s.k==='tn'){const d=L.map(suaD);s.q=d[0];s.pa=[];d.slice(1).forEach(x=>{if(x[0]==='*'){s.da=s.pa.length;s.pa.push(x.slice(1).trim())}else if(x[0]==='-')s.pa.push(x.slice(1).trim());else if(x[0]==='=')s.gt=x.slice(1).trim()})}else if(s.k==='ds'){s.q=sua(L[0]);s.y=L.slice(1).map(x=>{const[a,g]=x.slice(1).split('||');return[sua(a.trim()),x[0]==='+'?1:0,sua((g||'').trim())]})}else if(s.k==='ghep'){s.q='Chạm một ô bên trái rồi một ô bên phải.';s.c=L.map(x=>x.split('||').map(y=>sua(y.trim())))}else if(s.k==='ba'){s.o=[];L.forEach(x=>x.startsWith('##')?s.o.push([sua(x.slice(2).trim()),[]]):s.o[s.o.length-1][1].push(sua(x)))}else if(s.k==='hd')s.y=L.map(x=>x.split('||').map(y=>sua(y.trim())));else if(s.k==='sl'){const i=L.indexOf('---');s.a=L.slice(0,i).map(suaD);s.b=L.slice(i+1).map(suaD)}else if(s.k==='bt')s.o=L.map(sua);else if(s.k==='bia')s.p=L.join(' ');else s.l=L.map(suaD)};
+for(const d0 of txt.split('\n')){const d=d0.trim();if(!d)continue;if(d.startsWith('###')){ch=d.slice(3).trim();continue}if(d.startsWith('++')){/* chèn thêm trang vào bài đã có, sau trang gốc số mấy */xong();s=null;const[kk,i]=d.slice(2).split('|').map(x=>x.trim());b={s:{push:x=>{const S=BAI[kk].s,g=S.g=S.g||[...S];let j=i==='0'?-1:S.indexOf(g[i-1]);while(S[j+1]&&!g.includes(S[j+1]))j++;S.splice(j+1,0,x)}}};k=kk;continue}
+if(d.startsWith('## ')&&!(s&&s.k==='ba'&&!/^## \d+-\d+ *\|/.test(d))){xong();s=null;const[kk,t,a]=d.slice(3).split('|').map(x=>x.trim());k=kk;b=BAI[k]={t,ch:ch+' · Bài '+k.split('-')[1],anh:THE5(a),s:[],chu:1};continue}if(d[0]==='@'){xong();const z=d.slice(1).split('|'),ty=z[0].trim(),t=(z[1]||'').trim(),v=z.slice(2).join('|').trim();s={L:[]};if(t)s.t=sua(t);if(ty==='bia')s.k='bia';else if(ty==='hn')Object.assign(s,{k:'tn',n:TEN5.hn,t:s.t||'Chọn đáp án đúng'});else if(ty==='ds')Object.assign(s,{k:'ds',n:TEN5.ds,t:s.t||'Xét từng mệnh đề'});else if(ty==='gh')Object.assign(s,{k:'ghep',n:TEN5.gh});else if(ty==='tk')Object.assign(s,{k:'ba',n:TEN5.tk,t:s.t||'Điều cần nhớ'});else if(ty==='kt'||ty==='ln')Object.assign(s,{k:'hd',n:ty==='kt'?'Bài cũ':'Luyện tập',t:s.t||'Trả lời nhanh'});else if(ty==='cb')Object.assign(s,{k:'hd',n:'Chữa bài',t:s.t||'Đáp án bài về nhà'});else if(ty==='sl')Object.assign(s,{k:'sl',n:'Sai ở đâu?',t:s.t||'Tìm lỗi trong lời giải'});else if(ty==='bt')Object.assign(s,{k:'bt',n:TEN5.bt,t:s.t||'Bài tập tự luyện'});else if(/^nv/.test(ty))Object.assign(s,{n:'Ví dụ '+ty.slice(2),nhom:1});else if(/^v[\d=]/.test(ty)){s.n='Ví dụ '+ty.slice(1);if(ty==='v=')s.cung=1}else s.n=TEN5[ty]||ty;if(ty==='mt')s.to=1;if(v){if(v.startsWith('dt '))Object.assign(s,dtT(v.slice(3)));else if(v.startsWith('gd '))Object.assign(s,gdT(v.slice(3)));else{const[n,c]=v.split(' ');if(!V[n])console.error('thiếu hình',n,k);else Object.assign(s,typeof V[n]==='function'?V[n]():V[n]);if(c)s.c=c}}else if(!s.k&&!s.nhom)s.c='';b.s.push(s);continue}if(d[0]==='~'){s.gy=sua(d.slice(1).trim());continue}s.L.push(d)}xong();/* đánh số ví dụ liền nhau */for(const q in BAI){if(!BAI[q].chu)continue;let n=0;for(const s of BAI[q].s)if(/^Ví dụ/.test(s.n||''))s.n='Ví dụ '+(s.cung?n:++n)}};
+const ve=(o,c)=>({mh:'ve',o,...(c?{c}:{})}),kg=(f,o={},c)=>({mh:'kg',o:{f,...o},...(c?{c}:{})}),sv=(w,h,t)=>({h:`<svg viewBox="0 0 ${w} ${h}" font-family="Be Vietnam Pro,sans-serif">${t}</svg>`});
 const C4='Toán 12 · Chương IV. Nguyên hàm và tích phân';
 BAI['12-11']={t:'Nguyên hàm',ch:C4+' · Bài 11',anh:ANH.nh,s:[
 {k:'bia',p:'Đi ngược đạo hàm: biết vận tốc, tìm lại quãng đường.',gy:'Kéo mặt cong trên bìa để học sinh chú ý vào màn hình. Dành 1 phút hỏi lại: đạo hàm của $x^2$, $\\sin x$, $\\ln x$ là gì?'},
@@ -380,6 +432,746 @@ BAI['12-13']={t:'Ứng dụng hình học của tích phân',ch:C4+' · Bài 13'
 {n:'Vận dụng',t:'Trả lời câu hỏi về chiếc bình gốm',gd:{k:'xoay',i:'tu',tx:{f:'√(4+2sin x)',g:''}},gon:1,ab:['0','2pi'],c:'hai',l:['Lòng bình sinh bởi $y=\\sqrt{4+2\\sin x}$, $0\\le x\\le2\\pi$, mỗi đơn vị dài 5 cm.','+=V=\\pi\\int_0^{2\\pi}(4+2\\sin x)\\,\\mathrm dx','+==\\pi\\left(4x-2\\cos x\\right)\\Big|_0^{2\\pi}=8\\pi^2','+Mỗi đơn vị thể tích bằng $5^3=125$ cm³.','+!$8\\pi^2\\cdot125\\approx9870$ cm³, khoảng 9,9 lít nước.'],gy:'Lưu ý đổi đơn vị: độ dài nhân 5 thì thể tích nhân $5^3$.'},
 {k:'ba',n:'Tổng kết',t:'Ba công thức của bài',o:[['Diện tích',['$S=\\displaystyle\\int_a^b|f(x)-g(x)|\\,\\mathrm dx$','Tìm giao điểm, rồi phá dấu giá trị tuyệt đối.']],['Vật thể',['$V=\\displaystyle\\int_a^bS(x)\\,\\mathrm dx$','Cần diện tích mặt cắt, không có $\\pi$.']],['Tròn xoay',['$V=\\pi\\displaystyle\\int_a^bf^2(x)\\,\\mathrm dx$','Bình phương và nhân $\\pi$.']]],gy:'Hỏi: công thức thứ ba suy ra từ công thức thứ hai thế nào?'},
 {k:'bt',n:'Về nhà',t:'Bài tập tự luyện',o:['Tính diện tích hình phẳng giới hạn bởi $y=x^3$, $y=4x$.','Tính thể tích khối tròn xoay khi quay hình giới hạn bởi $y=e^x$, $Ox$, $x=0$, $x=1$ quanh $Ox$.','Vật thể có đáy là tam giác giới hạn bởi $y=x$, $y=-x$, $x=3$; mặt cắt vuông góc với $Ox$ là hình vuông. Tính thể tích.','Chụp ảnh một vật tròn xoay trong nhà, đo và ước lượng thể tích bằng tích phân.'],gy:'Đáp số: 1) $8$. 2) $\\dfrac{\\pi}2\\left(e^2-1\\right)$. 3) $36$. Bài 4 có thể chấm điểm thường xuyên.'}]};
+/* bảng biến thiên: x gồm các mốc, d gồm dấu và mốc xen kẽ, y gồm [chữ, cao 0..1] hoặc cặp ở chỗ không xác định */
+const bbt=(x,d,y,ten=['x','f′(x)','f(x)'])=>{const n=x.length,W=620,x0=112,w=(W-x0-58)/(n-1),X=i=>x0+22+i*w,Y=l=>228-l*104+30;let t=`<rect x="2" y="2" width="${W-4}" height="292" rx="12" fill="#fff" stroke="#7a1a42" stroke-width="2"/><path d="M2 52H${W-2}M2 104H${W-2}M${x0-20} 2V294" stroke="#7a1a42" stroke-width="1.600"/><g font-size="22" font-family="KaTeX_Main,Georgia,serif" text-anchor="middle" fill="#241019"><text x="46" y="35" font-style="italic">${ten[0]}</text><text x="46" y="86" font-style="italic">${ten[1]}</text><text x="46" y="206" font-style="italic">${ten[2]}</text>`;x.forEach((v,i)=>t+=`<text x="${X(i)}" y="35">${v}</text>`);d.forEach((v,i)=>{const px=X(0)+(i+1)*w/2;t+=v==='||'?`<path d="M${px-3} 52V294M${px+3} 52V294" stroke="#241019" stroke-width="1.600"/>`:`<text x="${px}" y="86" ${v==='+'?'fill="#17664b" font-weight="700"':v==='−'?'fill="#b3261e" font-weight="700"':''}>${v}</text>`});const P=[];y.forEach((v,i)=>{const hai=Array.isArray(v[0]),L=hai?[[v[0],-1],[v[1],1]]:[[v,0]];L.forEach(([[c,l],s])=>{const a=hai?s*34:i===0?6:i===n-1?-6:0;t+=`<text x="${X(i)+a}" y="${Y(l)}">${c}</text>`;P.push([X(i)+a,Y(l)-7,hai&&s<0])})});t+='</g>';for(let i=1;i<P.length;i++){if(P[i-1][2])continue;const[a,b]=P[i-1],[c,e]=P[i],L=Math.hypot(c-a,e-b),u=(c-a)/L,v=(e-b)/L;t+=`<path d="M${a+u*30} ${b+v*24}L${c-u*32} ${e-v*24}" stroke="#7a1a42" stroke-width="2.500" marker-end="url(#mb)"/>`}return{h:`<svg viewBox="0 0 ${W} 296"><defs><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7a1a42"/></marker></defs>${t}</svg>`}};
+V.b1=bbt(['−∞','−1','1','+∞'],['+','0','−','0','+'],[['−∞',0],['3',1],['−1',0],['+∞',1]]);
+V.b2=bbt(['−∞','0','1','2','+∞'],['+','0','−','||','−','0','+'],[['−∞',0],['−1',1],[['−∞',0],['+∞',1]],['3',0],['+∞',1]]);
+V.b3=bbt(['−∞','1','+∞'],['−','||','−'],[['2',1],[['−∞',0],['+∞',1]],['2',0]]);
+V.b4=bbt(['−1','1','3'],['−','0','+'],[['3',.45],['−1',0],['19',1]]);
+V.doi=()=>{const f=x=>.12*x**3-.9*x*x+1.5*x+2.6,g=x=>.36*x*x-1.8*x+1.5;return ve({x:[0,6],y:[0,4.6],thanh:[{k:'x',t:'<i>x</i>',a:.1,b:5.9,s:.02,v:.3}],nut:[{t:'Cho xe chạy',f:A=>A.chay('x',.1,5.9,5)}],keo:['x',.1,5.9],le:{b:.06},ve:(K,S,A)=>{K.to(f,0,6,'#8fb9a3',.5);K.cong(f,'#3d7a57',5);const x=S.x,m=g(x),c=K.c,k=K.k,p=K.X(x),q=K.Y(f(x)),a=Math.atan2(K.Y(f(x+.01))-q,K.X(x+.01)-p);c.save();c.translate(p,q);c.rotate(a);c.fillStyle=MAU.act;c.beginPath();c.roundRect(-27*k,-27*k,54*k,18*k,5*k);c.fill();c.fillStyle='#f0c9a0';for(const d of[-12,8]){c.beginPath();c.arc(d*k,-33*k,7*k,0,7);c.fill()}c.fillStyle=MAU.ink;for(const d of[-16,16]){c.beginPath();c.arc(d*k,-6*k,6*k,0,7);c.fill()}c.restore();K.doan([x-.8,f(x)-.8*m],[x+.8,f(x)+.8*m],Math.abs(m)<.09?'gold':m>0?'ok':'bad',5);A.so(`<span>Hệ số góc $f'(x)$ = <b>${so(m)}</b></span><b style="color:${Math.abs(m)<.09?'#8a6310':m>0?MAU.ok:MAU.bad}">${Math.abs(m)<.09?'đang ở đỉnh hoặc đáy':m>0?'đang lên dốc':'đang xuống dốc'}</b>`)}})};
+V.hop=()=>{const v=x=>x*(12-2*x)**2;return ve({x:[0,1],y:[0,1],thanh:[{k:'x',t:'Cạnh cắt <i>x</i>',a:.1,b:5.9,s:.05,v:1,f:x=>so(x)+' dm'}],nut:[{t:'Cho x tăng dần',f:A=>A.chay('x',.1,5.9,5)}],ve:(K,S,A)=>{const x=S.x,c=K.c,k=K.k,a=Math.min(K.W*.4,K.H*.8),X0=K.W*.05,Y0=(K.H-a)/2,u=a/12;c.fillStyle='#f0d79a';c.fillRect(X0,Y0,a,a);c.fillStyle='#fff';for(const[p,q]of[[0,0],[1,0],[0,1],[1,1]])c.fillRect(X0+p*(a-x*u),Y0+q*(a-x*u),x*u,x*u);c.strokeStyle=MAU.act;c.lineWidth=2.5*k;c.setLineDash([8*k,6*k]);c.strokeRect(X0+x*u,Y0+x*u,a-2*x*u,a-2*x*u);c.setLineDash([]);c.strokeRect(X0,Y0,a,a);K.chu('x',X0+x*u/2,Y0+Math.max(20*k,x*u/2+6*k),MAU.bad,{i:1,a:'center',s:20,n:0});K.chu('12 dm',X0+a/2,Y0+a+22*k,MAU.ink,{a:'center',s:15});const B=new Khung(A.cv,[0,6.2],[0,140]);B.W=K.W;B.H=K.H;B.k=k;B.v=[.57*K.W,.1*K.H,.96*K.W,.86*K.H];B.truc({vx:[1,2,3,4,5,6],vy:[40,80,120],ty:'V'});B.cong(v,MAU.act,3.6,0,6);B.cham(x,v(x));A.so(`<span>Hộp: đáy ${so(12-2*x)} × ${so(12-2*x)}, cao ${so(x)}</span><b class="${Math.abs(x-2)<.06?'ok':''}">V = ${so(v(x),1)} lít</b>`)}})};
+V.lon=()=>{const h=r=>330/PI/r/r,s=r=>2*PI*r*r+660/r;return ve({x:[0,1],y:[0,1],thanh:[{k:'r',t:'Bán kính <i>r</i>',a:2,b:6.5,s:.02,v:2.4,f:x=>so(x)+' cm'}],ve:(K,S,A)=>{const r=S.r,H=h(r),c=K.c,k=K.k,u=K.H*.78/27,cx=K.W*.25,by=K.H*.88,w=r*u,t=by-H*u,e=w*.28;const g=c.createLinearGradient(cx-w,0,cx+w,0);g.addColorStop(0,'#8a2450');g.addColorStop(.35,'#d98aab');g.addColorStop(1,'#5b1230');c.fillStyle=g;c.beginPath();c.moveTo(cx-w,t);c.lineTo(cx-w,by);c.ellipse(cx,by,w,e,0,PI,0,true);c.lineTo(cx+w,t);c.fill();c.fillStyle='#e6e0e2';c.beginPath();c.ellipse(cx,t,w,e,0,0,7);c.fill();c.strokeStyle='#9a8f94';c.lineWidth=2*k;c.stroke();const B=new Khung(A.cv,[1.5,7],[240,380]);B.W=K.W;B.H=K.H;B.k=k;B.v=[.58*K.W,.1*K.H,.96*K.W,.86*K.H];B.truc({vx:[2,3,4,5,6],vy:[260,300,340],tx:'r',ty:'S'});B.cong(s,MAU.act,3.6,2,6.7);B.cham(r,s(r));A.so(`<span>Cao ${so(H,1)} cm</span><b class="${Math.abs(r-3.745)<.05?'ok':''}">Diện tích vỏ: ${so(s(r),1)} cm²</b>`)}})};
+V.tc=()=>{const f=x=>(2*x+1)/(x-1);return ve({x:[-5,9],y:[-5,9],truc:{vx:[-4,-2,2,4,6,8],vy:[-4,-2,2,4,6,8]},thanh:[{k:'x',t:'<i>x</i>',a:1.1,b:9,s:.02,v:3}],nut:[{t:'x → +∞',f:A=>A.chay('x',3,9,2.5)},{t:'x → 1⁺',f:A=>A.chay('x',3,1.1,2.5)}],ve:(K,S,A)=>{const x=S.x;K.doan([1,-5],[1,9],'ok',2.4,[9,7]);K.doan([-5,2],[9,2],'ok',2.4,[9,7]);K.cong(f,MAU.act,4,-5,.99);K.cong(f,MAU.act,4,1.01,9);const y=Math.min(9,f(x));K.doan([x,y],[x,2],'gold',4);K.doan([x,y],[1,y],'xanh',4);K.diem(x,y,'M');K.ten('y = 2',-4,2,'ok',0,-9,{s:16});K.ten('x = 1',1,-4.6,'ok',34,0,{s:16});A.so(`<span style="color:#8a6310">cách tiệm cận ngang: <b>${so(f(x)-2)}</b></span><span style="color:var(--xanh)">cách tiệm cận đứng: <b>${so(x-1)}</b></span>`)}})};
+V.cp=()=>{const p=x=>-x*x+120*x-1100;return ve({x:[0,120],y:[-1300,2900],truc:{vx:[20,40,60,80,100],vy:[1000,2000],ty:'nghìn đồng'},thanh:[{k:'x',t:'Giá bán <i>x</i>',a:10,b:110,s:1,v:20,f:x=>x+' nghìn'}],le:{l:.12},ve:(K,S,A)=>{K.to(p,10,S.x,MAU.gold,.35);K.cong(p,MAU.act,4,8,112);K.diem(S.x,p(S.x));A.so(`<span>Bán được ${120-S.x} ly</span><b class="${p(S.x)<0?'bad':'ok'}">Lãi ${so(p(S.x)/1000,2)} triệu đồng</b>`)}})};
+V.bien=()=>{const T=x=>Math.sqrt(x*x+9)/4+(8-x)/5;return ve({x:[-1,9],y:[-1.6,4],deu:1,thanh:[{k:'x',t:'Cập bờ cách H',a:0,b:8,s:.05,v:1,f:x=>so(x)+' km'}],keo:['x',0,8],ve:(K,S,A)=>{const x=S.x,c=K.c;c.fillStyle='#8cc4e6';c.fillRect(0,0,K.W,K.Y(0));c.fillStyle='#f0e0b4';c.fillRect(0,K.Y(0),K.W,K.H);K.doan([0,3],[0,0],'mute',2,[7,6]);K.doan([0,3],[x,0],'act',5);K.doan([x,0],[8,0],'ok',6);K.diem(0,3,'A');K.diem(0,0,'H','ink',-16,22);K.diem(8,0,'B','ok',0,26);K.diem(x,0,'M','gold',0,28);K.ten('3 km',0,1.5,'ink',-32,6,{s:16});A.so(`<b class="${Math.abs(x-4)<.08?'ok':''}">Tổng thời gian ${so(T(x),3)} giờ</b>`)}})};
+SOAN(String.raw`### Toán 12 · Chương I. Ứng dụng đạo hàm
+## 12-1 | Tính đơn điệu và cực trị của hàm số | y′ > 0
+@bia
+Nhìn dấu của đạo hàm để biết đồ thị đi lên hay đi xuống.
+~ Hỏi lại: đạo hàm tại một điểm cho biết điều gì về tiếp tuyến?
+@kd | Xe trên đường đồi | doi
+Xe chạy từ trái sang phải trên một quả đồi.
+? Khi nào xe lên dốc, khi nào xuống dốc?
++ Lên dốc: tiếp tuyến hướng lên, hệ số góc dương.
+& Xuống dốc: tiếp tuyến hướng xuống, hệ số góc âm.
++! Dấu của $f'(x)$ cho biết chiều đi của đồ thị.
+~ Kéo xe qua đỉnh đồi, để ý lúc hệ số góc đổi từ dương sang âm.
+@1 | Tính đơn điệu của hàm số | doi
+Hàm số $y=f(x)$ xác định trên khoảng $K$.
++- <b>Đồng biến</b> trên $K$: $x_1<x_2$ thì $f(x_1)<f(x_2)$.
+&- <b>Nghịch biến</b> trên $K$: $x_1<x_2$ thì $f(x_1)>f(x_2)$.
++!! $f'(x)>0$ với mọi $x\in K$ thì $f$ đồng biến trên $K$.<br>$f'(x)<0$ với mọi $x\in K$ thì $f$ nghịch biến trên $K$.
++ Kết luận vẫn đúng khi $f'(x)=0$ tại một số hữu hạn điểm của $K$.
+~ Ví dụ cho ý cuối: $y=x^3$ có $y'(0)=0$ nhưng vẫn đồng biến trên $\mathbb R$.
+@v1 | Xét chiều biến thiên của $y=x^3-3x+1$ | b1
+Tập xác định $\R$.
++= y'=3x^2-3
++= y'=0\Leftrightarrow x=-1\ \text{hoặc}\ x=1
++ Lập bảng xét dấu, suy ra chiều biến thiên.
++! Đồng biến trên $(-\infty;-1)$ và $(1;+\infty)$, nghịch biến trên $(-1;1)$.
++% Viết “và”, không dùng dấu hợp giữa hai khoảng.
+~ Che bảng bên phải bằng bút hoặc hỏi dấu từng khoảng trước khi cho xem.
+@hn
+Cho $f'(x)=(x-1)(x+2)^2$ với mọi $x$. Hàm số $f(x)$ đồng biến trên khoảng nào?
+- $(-\infty;-2)$
+- $(-2;1)$
+* $(1;+\infty)$
+- $(-\infty;1)$
+= $(x+2)^2\ge0$ nên dấu của $f'(x)$ là dấu của $x-1$. Vậy $f'(x)>0$ khi $x>1$.
+~ Nghiệm bội chẵn $x=-2$ không làm đạo hàm đổi dấu.
+@2 | Cực trị của hàm số | gd f=x^3-3x+1; tt=-1
+- Điểm <b>cực đại</b> $x_0$: $f(x_0)$ lớn hơn mọi giá trị ở gần đó.
+- Điểm <b>cực tiểu</b> $x_0$: $f(x_0)$ nhỏ hơn mọi giá trị ở gần đó.
++!! $f'(x)$ đổi dấu từ $+$ sang $-$ qua $x_0$: cực đại.<br>$f'(x)$ đổi dấu từ $-$ sang $+$ qua $x_0$: cực tiểu.
++ Tại cực trị mà có đạo hàm thì tiếp tuyến nằm ngang.
++% $f'(x_0)=0$ chưa chắc là cực trị. Ví dụ $y=x^3$ tại $x=0$.
+~ Kéo điểm tiếp tuyến qua hai cực trị. Phân biệt: điểm cực trị của hàm số là $x_0$, giá trị cực trị là $f(x_0)$.
+@v2 | Tìm cực trị của $y=\dfrac{x^2-x+1}{x-1}$ | b2
+Tập xác định $\R\setminus\{1\}$.
++= y'=\f{x^2-2x}{(x-1)^2}
++= y'=0\Leftrightarrow x=0\ \text{hoặc}\ x=2
++! Cực đại tại $x=0$, $y_{\text{CĐ}}=-1$.<br>Cực tiểu tại $x=2$, $y_{\text{CT}}=3$.
++ Giá trị cực đại nhỏ hơn giá trị cực tiểu: cực trị chỉ so với các điểm ở gần.
+~ Nhắc học sinh ghi hai gạch tại $x=1$ trong bảng biến thiên.
+@ds
+Cho hàm số $y=f(x)$ có bảng biến thiên như hàm $y=x^3-3x+1$.
++ Hàm số có hai điểm cực trị. || $x=-1$ và $x=1$.
+- Giá trị cực đại của hàm số bằng $-1$. || $-1$ là điểm cực đại, còn giá trị cực đại là $f(-1)=3$.
++ Hàm số nghịch biến trên $(0;1)$. || Vì $(0;1)$ nằm trong $(-1;1)$.
+- Hàm số đồng biến trên $(-\infty;-1)\cup(1;+\infty)$. || $f(-1)=3>f(1{,}5)=-0{,}125$ nên không đồng biến trên hợp hai khoảng.
+~ Ý cuối là lỗi hay gặp trong bài thi.
+@vd | Lãi của quán nước | cp
+Quán bán mỗi ly giá $x$ nghìn đồng thì lãi $P(x)=-x^2+120x-1100$ (nghìn đồng).
+? Tăng giá đến đâu thì lãi còn tăng?
++= P'(x)=-2x+120=0\Leftrightarrow x=60
++ $P'(x)>0$ khi $x<60$: tăng giá thì lãi tăng.
+& $P'(x)<0$ khi $x>60$: tăng giá nữa thì lãi giảm.
++! Lãi cao nhất khi giá 60 nghìn: 2,5 triệu đồng.
+~ Kéo thanh giá để học sinh đoán trước.
+@tk | Các bước xét tính đơn điệu và cực trị
+## Tìm
+Tập xác định, đạo hàm $y'$.
+Nghiệm của $y'=0$ và chỗ $y'$ không tồn tại.
+## Lập bảng
+Xếp các mốc theo thứ tự tăng dần.
+Xét dấu $y'$ trên từng khoảng.
+## Kết luận
+$+$ đồng biến, $-$ nghịch biến.
+Đổi dấu thì có cực trị.
+@bt
+Xét chiều biến thiên và tìm cực trị của $y=-x^3+3x^2-4$.
+Xét chiều biến thiên của $y=\f{2x-1}{x+3}$.
+Tìm cực trị của $y=x^4-2x^2+3$.
+Cho $f'(x)=x(x-2)^3(x+1)^2$. Hàm số có mấy điểm cực trị?
+~ Đáp số: 1) cực tiểu $(0;-4)$, cực đại $(2;0)$. 2) đồng biến trên từng khoảng xác định. 3) cực đại $(0;3)$, cực tiểu $(\pm1;2)$. 4) hai điểm: $x=0$, $x=2$.
+## 12-2 | Giá trị lớn nhất và giá trị nhỏ nhất của hàm số | max, min
+@bia
+Chọn phương án tốt nhất bằng đạo hàm.
+@kd | Chiếc hộp đựng được nhiều nhất | hop
+Cắt bốn góc của tấm bìa vuông cạnh 12 dm rồi gập thành hộp không nắp.
+? Cắt góc bao nhiêu để hộp có thể tích lớn nhất?
++ Cắt ít thì hộp thấp, cắt nhiều thì đáy nhỏ.
++ Thể tích $V(x)=x(12-2x)^2$ với $0<x<6$.
+~ Để học sinh đoán số rồi kéo thanh trượt kiểm tra. Lời giải ở trang Vận dụng.
+@1 | Định nghĩa
+Cho hàm số $y=f(x)$ xác định trên tập $D$.
++!! $M$ là <b>giá trị lớn nhất</b> trên $D$ nếu $f(x)\le M$ với mọi $x\in D$ và có $x_0\in D$ để $f(x_0)=M$.
++!! $m$ là <b>giá trị nhỏ nhất</b> trên $D$ nếu $f(x)\ge m$ với mọi $x\in D$ và có $x_0\in D$ để $f(x_0)=m$.
++ Kí hiệu $M=\max\limits_Df(x)$, $m=\min\limits_Df(x)$.
++% Thiếu điều kiện “có $x_0$” thì chưa kết luận được. Ví dụ $\f1x>0$ trên $(0;+\infty)$ nhưng 0 không phải giá trị nhỏ nhất.
+@kp | Cực đại có phải là lớn nhất không? | gd f=x^3-3x+1; dt=-1.5..3
+Xét $f(x)=x^3-3x+1$ trên đoạn $[-1{,}5;3]$.
++ Cực đại là $f(-1)=3$.
++ Nhưng $f(3)=19$ còn lớn hơn.
++! Giá trị lớn nhất có thể nằm ở đầu mút, nên phải so sánh cả đầu mút.
+~ Bấm Về giữa rồi phóng nhỏ để thấy điểm $x=3$.
+@2 | Cách tìm trên một đoạn
+Hàm số $f$ liên tục trên $[a;b]$, có đạo hàm trên $(a;b)$ trừ hữu hạn điểm.
++!! <b>Bước 1.</b> Tìm các điểm trong $(a;b)$ mà $f'(x)=0$ hoặc không có đạo hàm.
+&!! <b>Bước 2.</b> Tính $f$ tại các điểm đó, tính $f(a)$ và $f(b)$.
+&!! <b>Bước 3.</b> Số lớn nhất là $M$, số nhỏ nhất là $m$.
++ Hàm số liên tục trên một đoạn luôn có giá trị lớn nhất và nhỏ nhất.
+@v1 | $f(x)=x^3-3x+1$ trên $[-1;3]$ | b4
+= f'(x)=3x^2-3=0\Leftrightarrow x=\pm1
++ Trong khoảng $(-1;3)$ chỉ nhận $x=1$.
++= f(-1)=3,\quad f(1)=-1,\quad f(3)=19
++! $\max\limits_{[-1;3]}f(x)=19$ tại $x=3$, $\min\limits_{[-1;3]}f(x)=-1$ tại $x=1$.
+@nv2 | Tìm giá trị lớn nhất, nhỏ nhất
+# a) $y=x+\f4x$ trên $[1;4]$
++= y'=1-\f4{x^2}=0\Leftrightarrow x=2
++= y(1)=5,\ y(2)=4,\ y(4)=5
++ Lớn nhất 5, nhỏ nhất 4.
+# b) $y=x-2\sin x$ trên $[0;\pi]$
++= y'=1-2\cos x=0\Leftrightarrow x=\f{\pi}3
++= y(0)=0,\ y\left(\f{\pi}3\right)=\f{\pi}3-\sqrt3,\ y(\pi)=\pi
++ Lớn nhất $\pi$, nhỏ nhất $\f{\pi}3-\sqrt3$.
+~ Câu b: $\dfrac{\pi}3-\sqrt3\approx-0{,}68$.
+@hn
+Giá trị nhỏ nhất của $y=\sqrt{9-x^2}$ trên đoạn $[-1;2]$ bằng
+- $0$
+* $\sqrt5$
+- $2\sqrt2$
+- $3$
+= $y(-1)=2\sqrt2$, $y(0)=3$, $y(2)=\sqrt5$. Nhỏ nhất là $\sqrt5$.
+~ Chọn 0 là quên rằng $x=3$ nằm ngoài đoạn.
+@lt | Trên khoảng thì lập bảng biến thiên | gd f=x+4/x
+Tìm giá trị nhỏ nhất của $y=x+\f4x$ trên $(0;+\infty)$.
++= y'=\f{x^2-4}{x^2}=0\Leftrightarrow x=2
++ $y'$ đổi dấu từ $-$ sang $+$ qua $x=2$.
++! $\min\limits_{(0;+\infty)}y=4$ tại $x=2$, không có giá trị lớn nhất.
+~ Trên khoảng không có đầu mút để thay, phải xét giới hạn hai đầu.
+@vd | Trả lời bài toán chiếc hộp | hop
+= V(x)=x(12-2x)^2=4x^3-48x^2+144x
++= V'(x)=12x^2-96x+144=12(x-2)(x-6)
++ Trên $(0;6)$: $V'(x)=0\Leftrightarrow x=2$.
++! Cắt góc 2 dm, hộp chứa được nhiều nhất $V(2)=128$ lít.
+~ 1 dm³ bằng 1 lít.
+@tk | Nhớ hai tình huống
+## Trên đoạn
+Tính $f$ tại điểm tới hạn và hai đầu mút.
+So sánh các số.
+## Trên khoảng
+Lập bảng biến thiên.
+Xét giới hạn ở hai đầu.
+## Bài toán thực tế
+Chọn ẩn, viết hàm số, tìm miền của ẩn.
+Rồi mới dùng đạo hàm.
+@bt
+Tìm giá trị lớn nhất, nhỏ nhất của $y=x^3-6x^2+5$ trên $[-1;5]$.
+Tìm giá trị lớn nhất, nhỏ nhất của $y=\f{x^2+3}{x+1}$ trên $[0;4]$.
+Tìm giá trị lớn nhất của $y=xe^{-x}$ trên $\R$.
+Hình chữ nhật có chu vi 40 cm. Tìm kích thước để diện tích lớn nhất.
+~ Đáp số: 1) lớn nhất 5, nhỏ nhất $-27$. 2) lớn nhất $\dfrac{19}5$, nhỏ nhất 2. 3) $\dfrac1e$. 4) hình vuông cạnh 10 cm.
+## 12-3 | Đường tiệm cận của đồ thị hàm số | x → ∞
+@bia
+Đồ thị tiến sát một đường thẳng mà không cần chạm tới.
+@kd | Càng đi xa càng sát | tc
+Điểm $M$ chạy trên đồ thị $y=\f{2x+1}{x-1}$.
+? Khi $x$ rất lớn, $M$ tiến gần đường nào? Khi $x$ tiến về 1 thì sao?
++ $x$ càng lớn, đoạn vàng càng ngắn.
++ $x$ càng gần 1, đoạn xanh càng ngắn.
++! Hai đường nét đứt gọi là các đường tiệm cận.
+@1 | Tiệm cận ngang | tc
+!! Đường thẳng $y=y_0$ là tiệm cận ngang nếu<br>$\Lim{x\to+\infty}f(x)=y_0$ hoặc $\Lim{x\to-\infty}f(x)=y_0$.
++# Cách tính nhanh với phân thức
++- Bậc tử bằng bậc mẫu: lấy tỉ số hai hệ số cao nhất.
+&- Bậc tử nhỏ hơn bậc mẫu: $y=0$.
+&- Bậc tử lớn hơn bậc mẫu: không có tiệm cận ngang.
+@2 | Tiệm cận đứng | tc
+!! Đường thẳng $x=x_0$ là tiệm cận đứng nếu ít nhất một giới hạn một bên tại $x_0$ là $+\infty$ hoặc $-\infty$.
++ Thường tìm trong các nghiệm của mẫu.
++% Nghiệm của mẫu chưa chắc là tiệm cận đứng: $y=\f{x^2-1}{x-1}$ không có tiệm cận đứng.
+@v1 | Tìm tiệm cận của $y=\dfrac{2x+1}{x-1}$ | b3
+= \Lim{x\to\pm\infty}\f{2x+1}{x-1}=2
++! Tiệm cận ngang $y=2$.
++= \Lim{x\to1^+}\f{2x+1}{x-1}=+\infty,\quad\Lim{x\to1^-}\f{2x+1}{x-1}=-\infty
++! Tiệm cận đứng $x=1$.
+@3 | Tiệm cận xiên | gd f=(x^2-x+1)/(x-1); g=x
+!! Đường thẳng $y=ax+b$ $(a\ne0)$ là tiệm cận xiên nếu<br>$\Lim{x\to+\infty}[f(x)-(ax+b)]=0$ hoặc $\Lim{x\to-\infty}[f(x)-(ax+b)]=0$.
++ Với phân thức bậc hai trên bậc nhất: chia tử cho mẫu.
++= \f{x^2-x+1}{x-1}=x+\f1{x-1}
++! Tiệm cận xiên $y=x$ vì $\f1{x-1}\to0$.
+~ Kéo đồ thị ra xa gốc để thấy hai đường gần như trùng nhau.
+@v2 | Tìm tiệm cận của $y=\dfrac{2x^2-3x+2}{x-2}$ | gd f=(2x^2-3x+2)/(x-2); g=2x+1
++= 2x^2-3x+2=(x-2)(2x+1)+4
++= y=2x+1+\f4{x-2}
++! Tiệm cận đứng $x=2$, tiệm cận xiên $y=2x+1$.
++ Không có tiệm cận ngang vì bậc tử lớn hơn bậc mẫu.
+@hn
+Số đường tiệm cận đứng và ngang của đồ thị $y=\f{x-2}{x^2-4}$ là
+- $1$
+* $2$
+- $3$
+- $0$
+= $y=\f1{x+2}$ với $x\ne\pm2$. Tiệm cận đứng $x=-2$, tiệm cận ngang $y=0$.
+~ Ai trả lời 3 là chưa rút gọn.
+@gh | Ghép hàm số với tiệm cận
+$y=\f{x+1}{x-3}$ || $x=3$ và $y=1$
+$y=\f{3x}{x+1}$ || $x=-1$ và $y=3$
+$y=\f5{x-2}$ || $x=2$ và $y=0$
+$y=x+1+\f1x$ || $x=0$ và $y=x+1$
+$y=\f{1-x}{x}$ || $x=0$ và $y=-1$
+@vd | Nồng độ muối về lâu dài | dt f=30x/(x+10); g=30; x=0..120; y=0..34; bx=20; by=10; tx=t; ty=C
+Bể chứa nước lọc được bơm nước muối. Sau $t$ phút, nồng độ muối là $C(t)=\f{30t}{t+10}$ (g/lít).
++= \Lim{t\to+\infty}\f{30t}{t+10}=30
++! Nồng độ tiến về 30 g/lít, đúng bằng nồng độ nước muối bơm vào, nhưng không vượt quá.
+~ Kéo $t$ đến 120 phút: nồng độ đã gần 28 g/lít.
+@tk | Ba loại tiệm cận
+## Ngang
+Xét $x\to\pm\infty$.
+$f(x)\to y_0$.
+## Đứng
+Xét $x\to x_0^{\pm}$.
+$f(x)\to\pm\infty$.
+## Xiên
+Chia tử cho mẫu.
+Phần dư tiến về 0.
+@bt
+Tìm tiệm cận của $y=\f{3-x}{2x+5}$.
+Tìm tiệm cận của $y=\f{x^2+2x}{x+1}$.
+Tìm $m$ để đồ thị $y=\f{mx+1}{x-2}$ có tiệm cận ngang đi qua $A(0;3)$.
+Tìm tiệm cận ngang của $y=\f{x}{\sqrt{x^2+1}}$.
+~ Đáp số: 1) $x=-\dfrac52$, $y=-\dfrac12$. 2) $x=-1$, $y=x+1$. 3) $m=3$. 4) $y=1$ và $y=-1$.
+## 12-4 | Khảo sát sự biến thiên và vẽ đồ thị của hàm số | đồ thị
+@bia
+Từ công thức đến hình vẽ, theo một quy trình.
+@kd | Chỉ nhìn công thức, đoán được đồ thị không? | gd f=ax^3+bx^2+cx+1; a=1; b=0; c=-3
+Kéo $a$, $b$, $c$ để đồ thị đổi dạng.
+? Khi nào đồ thị có hai “khúc uốn”, khi nào đi một mạch?
++ Tùy vào số nghiệm của $y'=0$.
+~ Đổi dấu $a$ để thấy đồ thị lật ngược.
+@1 | Sơ đồ khảo sát
+!! <b>1. Tập xác định</b>
+&!! <b>2. Sự biến thiên:</b> đạo hàm, khoảng đơn điệu, cực trị, giới hạn, tiệm cận, bảng biến thiên
+&!! <b>3. Đồ thị:</b> giao với hai trục, điểm đặc biệt, tâm đối xứng, rồi vẽ
++ Làm đủ ba bước thì mọi hàm trong chương trình đều vẽ được.
+@v1 | Khảo sát $y=x^3-3x+1$ | b1
+Tập xác định $\R$. $y'=3x^2-3$, $y'=0\Leftrightarrow x=\pm1$.
++ Đồng biến trên $(-\infty;-1)$, $(1;+\infty)$; nghịch biến trên $(-1;1)$.
++ Cực đại $(-1;3)$, cực tiểu $(1;-1)$.
++= \Lim{x\to\pm\infty}y=\pm\infty
+@v= | Vẽ đồ thị $y=x^3-3x+1$ | gd f=x^3-3x+1
+Giao với $Oy$ tại $(0;1)$.
++ $y''=6x=0\Leftrightarrow x=0$: tâm đối xứng $I(0;1)$.
++ Thêm hai điểm $(-2;-1)$ và $(2;3)$.
++! Nối cực đại, tâm đối xứng, cực tiểu rồi kéo dài hai đầu.
+~ Vẽ trước các điểm lên bảng bằng bút (phím B), rồi mới hiện đồ thị.
+@2 | Các dạng đồ thị bậc ba | gd f=ax^3+bx^2+cx; a=1; b=0; c=1
+Dựa vào dấu của $a$ và số nghiệm của $y'=0$:
++- $a>0$, hai nghiệm: lên, xuống, lên.
+&- $a>0$, vô nghiệm hoặc nghiệm kép: luôn đi lên.
+&- $a<0$: lật ngược lại.
++ Tâm đối xứng có hoành độ $x=-\f b{3a}$.
+@v2 | Khảo sát $y=\dfrac{2x+1}{x-1}$ | b3
+Tập xác định $\R\setminus\{1\}$.
++= y'=\f{-3}{(x-1)^2}<0
++ Nghịch biến trên $(-\infty;1)$ và $(1;+\infty)$, không có cực trị.
++ Tiệm cận đứng $x=1$, tiệm cận ngang $y=2$.
+@v= | Vẽ đồ thị $y=\dfrac{2x+1}{x-1}$ | gd f=(2x+1)/(x-1)
+Giao với $Oy$: $(0;-1)$. Giao với $Ox$: $\left(-\f12;0\right)$.
++ Vẽ hai tiệm cận trước, chia mặt phẳng thành bốn góc.
++ Đồ thị gồm hai nhánh ở hai góc đối nhau.
++! Tâm đối xứng là giao hai tiệm cận $I(1;2)$.
+@v3 | Khảo sát $y=\dfrac{x^2-x+1}{x-1}$ | gd f=(x^2-x+1)/(x-1)
+= y=x+\f1{x-1},\quad y'=\f{x^2-2x}{(x-1)^2}
++ Cực đại $(0;-1)$, cực tiểu $(2;3)$.
++ Tiệm cận đứng $x=1$, tiệm cận xiên $y=x$.
++! Tâm đối xứng $I(1;1)$.
+@hn
+Đồ thị hàm số $y=\f{ax+b}{cx+d}$ có tiệm cận đứng $x=-1$, tiệm cận ngang $y=2$ và đi qua $(0;1)$. Hàm số đó là
+- $y=\f{2x-1}{x+1}$
+* $y=\f{2x+1}{x+1}$
+- $y=\f{x+1}{x+2}$
+- $y=\f{2x+1}{x-1}$
+= Tiệm cận loại C, D. Thay $x=0$: A cho $-1$, B cho $1$.
+@vd | Số nghiệm của phương trình | gd f=x^3-3x+1; g=m; m=2
+Tìm $m$ để $x^3-3x+1=m$ có ba nghiệm phân biệt.
++ Số nghiệm bằng số giao điểm của đồ thị với đường thẳng $y=m$.
++ Kéo $m$ và đếm số giao điểm.
++! $-1<m<3$
+~ Hỏi thêm: với $m=3$ có mấy nghiệm?
+@tk | Nhận dạng đồ thị
+## Bậc ba
+Nhìn nhánh phải để biết dấu $a$.
+Đếm số cực trị: 0 hoặc 2.
+## Bậc nhất trên bậc nhất
+Hai tiệm cận và tâm đối xứng.
+Không có cực trị.
+## Bậc hai trên bậc nhất
+Tiệm cận đứng và tiệm cận xiên.
+Có 0 hoặc 2 cực trị.
+@bt
+Khảo sát và vẽ đồ thị $y=-x^3+3x^2-1$.
+Khảo sát và vẽ đồ thị $y=\f{x-2}{x+1}$.
+Khảo sát và vẽ đồ thị $y=\f{x^2+x-1}{x+1}$.
+Dùng đồ thị câu 1, biện luận số nghiệm của $x^3-3x^2+m=0$.
+~ Câu 4: $-x^3+3x^2-1=m-1$; ba nghiệm khi $0<m<4$, hai nghiệm khi $m=0$ hoặc $m=4$, còn lại một nghiệm.
+## 12-5 | Ứng dụng đạo hàm để giải quyết một số vấn đề liên quan đến thực tiễn | tối ưu
+@bia
+Ít vật liệu nhất, nhanh nhất, lãi nhiều nhất.
+@kd | Vì sao lon nước có hình dáng như vậy? | lon
+Lon hình trụ chứa 330 ml.
+? Cao và gầy, hay thấp và béo thì tốn ít vỏ nhất?
++ Kéo bán kính, quan sát diện tích vỏ.
++! Có một kích thước tốn ít vật liệu nhất.
+@1 | Tốc độ thay đổi của một đại lượng
+Đại lượng $y=f(x)$ thay đổi theo $x$.
++!! $f'(x_0)$ là tốc độ thay đổi tức thời của $y$ theo $x$ tại $x_0$.
++- $s'(t)=v(t)$: vận tốc tức thời.
+&- $v'(t)=a(t)$: gia tốc tức thời.
+&- $P'(t)$: tốc độ tăng dân số.
+&- $C'(x)$: chi phí biên, gần bằng tiền làm thêm một sản phẩm.
+@v1 | Pháo hoa bay cao bao nhiêu? | dt f=-5x^2+40x+2; x=0..8.5; y=0..90; by=20; tx=t; ty=h
+Quả pháo bắn lên có độ cao $h(t)=-5t^2+40t+2$ (m).
++= v(t)=h'(t)=-10t+40
++ Lên cao nhất khi $v=0\Leftrightarrow t=4$ (s).
++! $h(4)=82$ (m)
++ Lúc $t=5$ s: $v(5)=-10$ m/s, pháo đang rơi.
+@2 | Các bước giải bài toán tối ưu
+!! <b>1.</b> Chọn ẩn $x$, tìm điều kiện của $x$.
+&!! <b>2.</b> Viết đại lượng cần tối ưu thành hàm số một biến.
+&!! <b>3.</b> Dùng đạo hàm tìm giá trị lớn nhất hoặc nhỏ nhất.
+&!! <b>4.</b> Trả lời bằng lời, kèm đơn vị.
+~ Khó nhất là bước 2. Dùng điều kiện đề cho để khử bớt ẩn.
+@v2 | Giải bài toán lon nước | lon
+Gọi bán kính đáy $r$ (cm), chiều cao $h$ (cm).
++= \pi r^2h=330\Rightarrow h=\f{330}{\pi r^2}
++= S(r)=2\pi r^2+2\pi rh=2\pi r^2+\f{660}r
++= S'(r)=4\pi r-\f{660}{r^2}=0\Leftrightarrow r=\sqrt[3]{\f{165}{\pi}}\approx3{,}74
++! Khi đó $h\approx7{,}49$ cm, tức là $h=2r$.
+~ Lon thật cao hơn vì còn tính nắp dày và dễ cầm.
+@v3 | Giá vé xem phim | dt f=(60+x)(300-4x)/1000; x=0..40; y=10..19; bx=5; by=2; ty=R
+Vé 60 nghìn thì có 300 khách. Mỗi lần tăng 1 nghìn thì bớt 4 khách.
++ Tăng $x$ nghìn: doanh thu $R(x)=(60+x)(300-4x)$.
++= R'(x)=60-8x=0\Leftrightarrow x=7{,}5
++! Giá 67,5 nghìn, doanh thu lớn nhất 18,225 triệu đồng.
+~ Trục tung tính bằng triệu đồng.
+@hn
+Một chất điểm chuyển động $s(t)=t^3-6t^2+9t$ (m). Vận tốc nhỏ nhất của chất điểm là
+- $0$ m/s
+* $-3$ m/s
+- $9$ m/s
+- $-12$ m/s
+= $v=3t^2-12t+9$, $v'=6t-12=0$ khi $t=2$, $v(2)=-3$.
+@vd | Đi đường nào nhanh nhất? | bien
+Người ở $A$ ngoài biển cách bờ 3 km, cần đến $B$ trên bờ cách chân đường vuông góc 8 km. Chèo 4 km/h, đi bộ 5 km/h.
++= T(x)=\f{\sqrt{x^2+9}}4+\f{8-x}5
++= T'(x)=0\Leftrightarrow5x=4\sqrt{x^2+9}\Leftrightarrow x=4
++! Cập bờ tại điểm cách $H$ 4 km: mất 2,05 giờ.
+@tk
+## Tốc độ
+Đạo hàm là tốc độ thay đổi.
+Vận tốc, gia tốc, chi phí biên.
+## Tối ưu
+Chọn ẩn, lập hàm, đạo hàm, trả lời.
+## Kiểm tra
+Giá trị tìm được có nằm trong miền không?
+Đơn vị đã đúng chưa?
+@bt
+Chất điểm có $s(t)=-t^3+9t^2+t+10$ (m). Lúc nào vận tốc lớn nhất?
+Rào một khu vườn hình chữ nhật dựa vào bức tường, có 60 m lưới. Tìm diện tích lớn nhất.
+Chi phí sản xuất $x$ sản phẩm là $C(x)=2x^2+50x+800$ (nghìn đồng). Tìm $x$ để chi phí trung bình nhỏ nhất.
+Hình trụ nội tiếp mặt cầu bán kính 3. Tìm thể tích lớn nhất của khối trụ.
+~ Đáp số: 1) $t=3$ s. 2) 450 m². 3) $x=20$. 4) $12\sqrt3\pi$.
+`);
+SOAN(String.raw`++ 12-1 | 1
+@mt | Học xong bài này em làm được
+- Nhận ra khoảng đồng biến, nghịch biến từ đồ thị, từ bảng biến thiên và từ dấu của $f'(x)$.
+- Lập được bảng biến thiên đầy đủ.
+- Tìm được điểm cực trị, giá trị cực trị của hàm số.
+- Giải được bài toán thực tế hỏi lúc nào một đại lượng tăng, giảm, đạt đỉnh.
+~ Bài này dạy trong khoảng 3 đến 4 tiết: tiết 1 đến hết mục 1, tiết 2 và 3 cực trị, còn lại luyện tập.
+@kt | Ôn lại đạo hàm
+Đạo hàm của $y=x^3-3x+1$ || $y'=3x^2-3$
+Đạo hàm của $y=\f{2x-1}{x+3}$ || $y'=\f7{(x+3)^2}$
+Giải $3x^2-3>0$ || $x<-1$ hoặc $x>1$
+Xét dấu $(x-1)(x+2)^2$ || Âm khi $x<1$, $x\ne-2$; dương khi $x>1$
+++ 12-1 | 3
+@kp | Đọc khoảng đơn điệu trên đồ thị | gd f=x^3-3x+1; tt=-2
+Kéo $x_0$ từ trái sang phải.
+? Trên khoảng nào đồ thị đi lên, trên khoảng nào đi xuống?
++ Đi lên trên $(-\infty;-1)$: tiếp tuyến có hệ số góc dương.
++ Đi xuống trên $(-1;1)$: hệ số góc âm.
++ Đi lên trên $(1;+\infty)$.
++! Khoảng đơn điệu luôn ghi theo $x$, không ghi theo $y$.
+~ Lỗi phổ biến: học sinh đọc $(3;-1)$ theo tung độ.
+@pp | Xét tính đơn điệu theo bốn bước
+!! <b>Bước 1.</b> Tìm tập xác định của hàm số.
++!! <b>Bước 2.</b> Tính $f'(x)$. Tìm các điểm $f'(x)=0$ hoặc $f'(x)$ không tồn tại.
++!! <b>Bước 3.</b> Xếp các điểm đó theo thứ tự tăng dần, lập bảng biến thiên.
++!! <b>Bước 4.</b> Nêu các khoảng đồng biến, nghịch biến.
+++ 12-1 | 4
+@v1 | Xét chiều biến thiên của $y=\dfrac{2x-1}{x+3}$
+Tập xác định $\R\setminus\{-3\}$.
++= y'=\f{2(x+3)-(2x-1)}{(x+3)^2}=\f7{(x+3)^2}
++ $y'>0$ với mọi $x\ne-3$.
++! Hàm số đồng biến trên $(-\infty;-3)$ và $(-3;+\infty)$.
++% Không kết luận “đồng biến trên $\R\setminus\{-3\}$”. Thử: $-4<-2$ nhưng $y(-4)=9>y(-2)=-5$.
+~ Cho học sinh tính $y(-4)$, $y(-2)$ để tự thấy vì sao phải tách hai khoảng.
+@nv2 | Xét chiều biến thiên
+# a) $y=x^4-2x^2+3$
++= y'=4x^3-4x=4x(x-1)(x+1)
++ $y'=0$ khi $x=0$, $x=\pm1$.
++ Đồng biến: $(-1;0)$, $(1;+\infty)$.
+& Nghịch biến: $(-\infty;-1)$, $(0;1)$.
+# b) $y=xe^{-x}$
++= y'=e^{-x}-xe^{-x}=(1-x)e^{-x}
++ $e^{-x}>0$ nên dấu $y'$ là dấu $1-x$.
++ Đồng biến: $(-\infty;1)$.
+& Nghịch biến: $(1;+\infty)$.
+~ Câu b: nhấn mạnh thừa số luôn dương thì bỏ qua khi xét dấu.
+@sl | Kết luận tính đơn điệu
+Xét $y=\f{x+1}{x-2}$.
+= y'=\f{-3}{(x-2)^2}<0
+Vậy hàm số nghịch biến trên $(-\infty;2)\cup(2;+\infty)$.
+---
+Đạo hàm tính đúng.
+& Lỗi: dùng dấu hợp. Lấy $x_1=1<x_2=3$: $y(1)=-2<y(3)=4$, không giảm.
+&! Nghịch biến trên từng khoảng $(-\infty;2)$ và $(2;+\infty)$.
+@lt | Tìm $m$ để hàm số đồng biến trên $\mathbb R$ | gd f=x^3-3x^2+mx+1; m=1
+Tìm $m$ để $y=x^3-3x^2+mx+1$ đồng biến trên $\R$.
++= y'=3x^2-6x+m\ge0\ \ \forall x\in\R
++= \Leftrightarrow\Delta'=9-3m\le0\Leftrightarrow m\ge3
++! $m\ge3$
++ Kéo $m$ qua 3: hai cực trị nhập lại rồi biến mất.
+~ Nhắc: cho phép $y'=0$ tại hữu hạn điểm nên dùng $\ge$.
+++ 12-1 | 6
+@pp | Tìm cực trị bằng bảng biến thiên
+!! <b>Bước 1.</b> Tìm tập xác định, tính $f'(x)$.
++!! <b>Bước 2.</b> Tìm các điểm $f'(x)=0$ hoặc $f'(x)$ không tồn tại.
++!! <b>Bước 3.</b> Lập bảng biến thiên.
++!! <b>Bước 4.</b> Chỗ nào $f'(x)$ đổi dấu thì có cực trị.
++ Phân biệt ba cách hỏi: <b>điểm cực trị của hàm số</b> là $x_0$; <b>giá trị cực trị</b> là $f(x_0)$; <b>điểm cực trị của đồ thị</b> là $(x_0;f(x_0))$.
+++ 12-1 | 7
+@v3 | Cực trị của $y=x^4-2x^2+3$ | gd f=x^4-2x^2+3
+= y'=4x^3-4x=0\Leftrightarrow x\in\{-1;0;1\}
++ Dấu của $y'$: $-$, $+$, $-$, $+$.
++! Cực đại tại $x=0$, $y_{\text{CĐ}}=3$.<br>Cực tiểu tại $x=\pm1$, $y_{\text{CT}}=2$.
++ Đồ thị có ba điểm cực trị $(0;3)$, $(-1;2)$, $(1;2)$, tạo thành tam giác cân.
+@lt | Cực trị tại chỗ không có đạo hàm | gd f=|x-1|+1; tt=0
+Xét $y=|x-1|+1$.
++ $x<1$: $y'=-1$. $x>1$: $y'=1$.
++ Tại $x=1$ không có đạo hàm, nhưng $y'$ đổi dấu từ $-$ sang $+$.
++! Hàm số đạt cực tiểu tại $x=1$, $y_{\text{CT}}=1$.
+~ Đây là lí do bước 2 phải xét cả điểm đạo hàm không tồn tại.
+@v4 | Tìm $m$ để hàm số đạt cực đại tại điểm cho trước
+Tìm $m$ để $y=\f13x^3-mx^2+(m^2-1)x+2$ đạt cực đại tại $x=1$.
++= y'=x^2-2mx+m^2-1=(x-m)^2-1
++ Cần $y'(1)=0\Leftrightarrow(1-m)^2=1\Leftrightarrow m=0$ hoặc $m=2$.
++- $m=0$: $y'=x^2-1$ đổi dấu từ $-$ sang $+$ tại $x=1$: cực tiểu, loại.
++- $m=2$: $y'=(x-1)(x-3)$ đổi dấu từ $+$ sang $-$ tại $x=1$: nhận.
++! $m=2$
++% Giải $y'(1)=0$ mới là điều kiện cần, phải thử lại.
+@ln | Làm nhanh vào vở
+Số điểm cực trị của $y=x^3+x+1$ || $y'=3x^2+1>0$: không có
+Giá trị cực tiểu của $y=x^3-3x$ || $y(1)=-2$
+Cho $f'(x)=x^2(x-1)(x-2)$, số điểm cực trị || 2, tại $x=1$ và $x=2$
+Khoảng nghịch biến của $y=-x^2+4x$ || $(2;+\infty)$
+++ 12-1 | 11
+@cb
+Bài 1: $y=-x^3+3x^2-4$ || $y'=-3x(x-2)$. Đồng biến $(0;2)$. Cực tiểu $(0;-4)$, cực đại $(2;0)$
+Bài 2: $y=\f{2x-1}{x+3}$ || $y'=\f7{(x+3)^2}>0$: đồng biến trên $(-\infty;-3)$, $(-3;+\infty)$
+Bài 3: $y=x^4-2x^2+3$ || Cực đại $(0;3)$, cực tiểu $(\pm1;2)$
+Bài 4: $f'(x)=x(x-2)^3(x+1)^2$ || Đổi dấu tại $x=0$, $x=2$: 2 điểm cực trị
+++ 12-2 | 1
+@mt | Học xong bài này em làm được
+- Phân biệt giá trị lớn nhất với giá trị cực đại.
+- Tìm giá trị lớn nhất, nhỏ nhất trên một đoạn bằng ba bước.
+- Tìm giá trị lớn nhất, nhỏ nhất trên một khoảng bằng bảng biến thiên.
+- Giải bài toán chọn kích thước, chọn giá để có lợi nhất.
+@kt | Ôn lại cực trị
+Điểm cực đại của $y=x^3-3x+1$ || $x=-1$
+Giá trị cực tiểu của $y=x^3-3x+1$ || $-1$
+Giải $1-\f4{x^2}=0$ với $x>0$ || $x=2$
+Giải $1-2\cos x=0$ trên $[0;\pi]$ || $x=\f{\pi}3$
+++ 12-2 | 3
+@lt | Kiểm tra bằng định nghĩa
+Tìm giá trị lớn nhất của $y=\sqrt{4-x^2}$ trên $[-2;2]$.
++ $x^2\ge0$ nên $4-x^2\le4$, suy ra $\sqrt{4-x^2}\le2$.
++ Dấu bằng xảy ra khi $x=0\in[-2;2]$.
++! $\max\limits_{[-2;2]}y=2$ tại $x=0$.
++ Đủ hai ý: bất đẳng thức đúng với mọi $x$, và có $x$ để dấu bằng xảy ra.
+++ 12-2 | 7
+@nv3 | Hàm số có mũ và lôgarit
+# a) $y=xe^{-x}$ trên $[0;3]$
++= y'=(1-x)e^{-x}=0\Leftrightarrow x=1
++= y(0)=0,\ y(1)=\f1e,\ y(3)=\f3{e^3}
++ Lớn nhất $\f1e$, nhỏ nhất 0.
+# b) $y=x-\ln x$ trên $\left[\f12;e\right]$
++= y'=1-\f1x=0\Leftrightarrow x=1
++= y\left(\f12\right)=\f12+\ln2,\ y(1)=1,\ y(e)=e-1
++ Lớn nhất $e-1$, nhỏ nhất 1.
+~ Câu b: $\frac12+\ln2\approx1{,}19$, $e-1\approx1{,}72$.
+@sl | Tìm giá trị lớn nhất trên đoạn
+Tìm giá trị lớn nhất của $y=x^3-3x$ trên $[0;2]$.
+= y'=0\Leftrightarrow x=\pm1
+= y(-1)=2,\ y(0)=0,\ y(1)=-2,\ y(2)=2
+Lớn nhất bằng 2 tại $x=-1$ và $x=2$.
+---
+Lỗi: $x=-1$ không thuộc đoạn $[0;2]$, phải loại.
+& Chỉ tính $y(0)$, $y(1)$, $y(2)$.
+&! Lớn nhất bằng 2, chỉ đạt tại $x=2$.
+++ 12-2 | 9
+@lt | Đổi biến để hàm gọn hơn
+Tìm giá trị lớn nhất, nhỏ nhất của $y=2\sin^2x-\cos x+1$ trên $\R$.
++ $\sin^2x=1-\cos^2x$. Đặt $t=\cos x$, $t\in[-1;1]$.
++= g(t)=-2t^2-t+3
++= g'(t)=-4t-1=0\Leftrightarrow t=-\f14
++= g(-1)=2,\quad g\left(-\f14\right)=\f{25}8,\quad g(1)=0
++! Lớn nhất $\f{25}8$, nhỏ nhất $0$.
++% Đổi biến thì phải tìm miền của biến mới.
+@v4 | Tìm $m$ khi biết giá trị lớn nhất
+Tìm $m$ để giá trị nhỏ nhất của $y=\f{x+m}{x+1}$ trên $[1;3]$ bằng 2.
++= y'=\f{1-m}{(x+1)^2}
++- $m<1$: đồng biến, nhỏ nhất $y(1)=\f{1+m}2=2\Leftrightarrow m=3$, loại.
++- $m>1$: nghịch biến, nhỏ nhất $y(3)=\f{3+m}4=2\Leftrightarrow m=5$, nhận.
++! $m=5$
+~ Trường hợp $m=1$ thì $y=1$, không thỏa mãn.
+@ln | Làm nhanh vào vở
+Lớn nhất của $y=-x^2+4x$ trên $[0;3]$ || 4, tại $x=2$
+Nhỏ nhất của $y=\f{x-1}{x+1}$ trên $[0;2]$ || $-1$, tại $x=0$ (đồng biến)
+Nhỏ nhất của $y=x+\f9x$ trên $(0;+\infty)$ || 6, tại $x=3$
+Lớn nhất của $y=\sin x+\cos x$ || $\sqrt2$
+++ 12-2 | 10
+@vd | Hàng rào cho mảnh vườn | dt f=x(60-2x); x=0..30; y=0..480; bx=5; by=100; ty=S; v=5
+Dùng 60 m lưới rào ba cạnh của khu vườn hình chữ nhật, cạnh còn lại là bức tường.
++ Gọi chiều rộng $x$ (m), chiều dài $60-2x$, $0<x<30$.
++= S(x)=x(60-2x)=60x-2x^2
++= S'(x)=60-4x=0\Leftrightarrow x=15
++! Rộng 15 m, dài 30 m, diện tích lớn nhất 450 m².
+~ Hỏi: nếu rào cả bốn cạnh thì hình nào tốt nhất?
+++ 12-2 | 12
+@cb
+$y=x^3-6x^2+5$ trên $[-1;5]$ || $y(-1)=-2$, $y(0)=5$, $y(4)=-27$, $y(5)=-20$: lớn nhất 5, nhỏ nhất $-27$
+$y=\f{x^2+3}{x+1}$ trên $[0;4]$ || $y(0)=3$, $y(1)=2$, $y(4)=\f{19}5$: lớn nhất $\f{19}5$, nhỏ nhất 2
+$y=xe^{-x}$ trên $\R$ || Lớn nhất $\f1e$ tại $x=1$
+Chữ nhật chu vi 40 cm || $S=x(20-x)$, lớn nhất 100 cm² khi $x=10$
+++ 12-3 | 1
+@mt | Học xong bài này em làm được
+- Nhận ra các đường tiệm cận trên đồ thị.
+- Tìm tiệm cận ngang, đứng, xiên bằng giới hạn.
+- Tìm nhanh tiệm cận của hàm phân thức.
+- Giải thích ý nghĩa của tiệm cận trong tình huống thực tế.
+@kt | Ôn lại giới hạn
+$\Lim{x\to+\infty}\f1x$ || $0$
+$\Lim{x\to+\infty}\f{3x-1}{2x+5}$ || $\f32$
+$\Lim{x\to2^+}\f1{x-2}$ || $+\infty$
+$\Lim{x\to2^-}\f1{x-2}$ || $-\infty$
+++ 12-3 | 5
+@nv1 | Tìm tiệm cận ngang và đứng
+# a) $y=\f{3-x}{2x+5}$
++= \Lim{x\to\pm\infty}y=-\f12
++ Ngang: $y=-\f12$.
++ Mẫu bằng 0 tại $x=-\f52$, tử khác 0.
+& Đứng: $x=-\f52$.
+# b) $y=\f{x+1}{x^2-4}$
++= \Lim{x\to\pm\infty}y=0
++ Ngang: $y=0$.
++ Mẫu bằng 0 tại $x=\pm2$, tử khác 0.
+& Đứng: $x=2$ và $x=-2$.
+@lt | Hai tiệm cận ngang | gd f=x/sqrt(x^2+1)
+Tìm tiệm cận ngang của $y=\f{x}{\sqrt{x^2+1}}$.
++ Khi $x>0$: $y=\f1{\sqrt{1+\f1{x^2}}}\to1$.
++ Khi $x<0$: $\sqrt{x^2}=-x$ nên $y=\f{-1}{\sqrt{1+\f1{x^2}}}\to-1$.
++! Hai tiệm cận ngang $y=1$ và $y=-1$.
++% Đưa $x$ vào căn phải chú ý dấu của $x$.
+@sl | Tiệm cận đứng của phân thức
+Tìm tiệm cận đứng của $y=\f{x^2-3x+2}{x^2-1}$.
+Mẫu bằng 0 khi $x=1$ hoặc $x=-1$.
+Vậy có hai tiệm cận đứng $x=1$, $x=-1$.
+---
+Lỗi: chưa xét tử.
+&= y=\f{(x-1)(x-2)}{(x-1)(x+1)}=\f{x-2}{x+1}
+& Tại $x=1$: $\Lim{x\to1}y=-\f12$, hữu hạn.
+&! Chỉ có một tiệm cận đứng $x=-1$.
+++ 12-3 | 6
+@pp | Tìm tiệm cận xiên bằng công thức
+!! $a=\Lim{x\to\pm\infty}\f{f(x)}x\ne0,\qquad b=\Lim{x\to\pm\infty}[f(x)-ax]$
++ Dùng khi không chia được đa thức.
++# Áp dụng cho $y=\f{x^2-x+1}{x-1}$
++= a=\Lim{x\to\pm\infty}\f{x^2-x+1}{x^2-x}=1
++= b=\Lim{x\to\pm\infty}\left(\f{x^2-x+1}{x-1}-x\right)=\Lim{x\to\pm\infty}\f1{x-1}=0
++! Tiệm cận xiên $y=x$, trùng với cách chia.
+++ 12-3 | 7
+@v3 | Tìm $m$ theo tiệm cận
+Đồ thị $y=\f{(m+1)x-2}{x-m}$ có hai tiệm cận cắt nhau tại điểm trên đường $y=x+1$. Tìm $m$.
++ Cần $-(m+1)m+2\ne0\Leftrightarrow m\ne1,\ m\ne-2$.
++ Tiệm cận đứng $x=m$, tiệm cận ngang $y=m+1$.
++ Giao điểm $I(m;m+1)$ luôn nằm trên đường thẳng $y=x+1$.
++! Mọi $m\ne1$, $m\ne-2$.
+~ Nhấn mạnh điều kiện để hàm không suy biến.
+@ln | Nêu nhanh các tiệm cận
+$y=\f{4x}{x-7}$ || $x=7$, $y=4$
+$y=\f2{x^2+1}$ || Chỉ có $y=0$
+$y=2x-1+\f3{x+4}$ || $x=-4$, $y=2x-1$
+$y=e^x$ || Chỉ có $y=0$ (khi $x\to-\infty$)
+$y=\ln x$ || Chỉ có $x=0$
+++ 12-3 | 12
+@cb
+$y=\f{3-x}{2x+5}$ || $x=-\f52$, $y=-\f12$
+$y=\f{x^2+2x}{x+1}$ || $y=x+1-\f1{x+1}$: $x=-1$, $y=x+1$
+$y=\f{mx+1}{x-2}$, tiệm cận ngang qua $A(0;3)$ || Tiệm cận ngang $y=m$ nên $m=3$
+$y=\f x{\sqrt{x^2+1}}$ || $y=1$ và $y=-1$
+++ 12-4 | 1
+@mt | Học xong bài này em làm được
+- Khảo sát đủ ba bước với hàm bậc ba, bậc nhất trên bậc nhất, bậc hai trên bậc nhất.
+- Vẽ đồ thị chính xác, có tâm đối xứng và tiệm cận.
+- Nhận dạng hàm số từ đồ thị.
+- Dùng đồ thị để đếm số nghiệm của phương trình.
+@kt | Ôn lại ba bài trước
+Khoảng nghịch biến của $y=x^3-3x$ || $(-1;1)$
+Tiệm cận của $y=\f{2x+1}{x-1}$ || $x=1$, $y=2$
+Giao điểm của $y=x^3-3x+1$ với $Oy$ || $(0;1)$
+Nghiệm của $y''=0$ với $y=x^3-3x^2$ || $x=1$
+++ 12-4 | 6
+@v1 | Khảo sát $y=-x^3+3x^2-4$ | gd f=-x^3+3x^2-4
+Tập xác định $\R$. $\Lim{x\to-\infty}y=+\infty$, $\Lim{x\to+\infty}y=-\infty$.
++= y'=-3x^2+6x=0\Leftrightarrow x=0,\ x=2
++ Đồng biến trên $(0;2)$; nghịch biến trên $(-\infty;0)$ và $(2;+\infty)$.
++ Cực tiểu $(0;-4)$, cực đại $(2;0)$.
++ $y''=-6x+6=0\Leftrightarrow x=1$: tâm đối xứng $I(1;-2)$.
++! $a<0$: đồ thị đi xuống ở hai đầu.
+@lt | Hàm bậc ba không có cực trị | gd f=x^3-3x^2+4x-1
+Khảo sát $y=x^3-3x^2+4x-1$.
++= y'=3x^2-6x+4=3(x-1)^2+1>0
++ Đồng biến trên $\R$, không có cực trị.
++ Tâm đối xứng $I(1;1)$, hệ số góc tiếp tuyến tại đó bằng 1, nhỏ nhất.
++! Đồ thị là một đường đi lên liên tục, hơi “nằm” ở gần $I$.
+@pp | Đọc dấu hệ số từ đồ thị bậc ba
+Với $y=ax^3+bx^2+cx+d$:
++- <b>Dấu $a$:</b> nhìn nhánh phải, đi lên thì $a>0$.
++- <b>Dấu $d$:</b> nhìn giao điểm với $Oy$.
++- <b>Dấu $b$:</b> nhìn hoành độ tâm đối xứng $-\f b{3a}$, hoặc tổng hai điểm cực trị $-\f{2b}{3a}$.
++- <b>Dấu $c$:</b> hai điểm cực trị trái dấu thì $ac<0$, cùng dấu thì $ac>0$.
+@hn
+Đồ thị bậc ba $y=ax^3+bx^2+cx+d$ có nhánh phải đi lên, hai điểm cực trị đều có hoành độ dương, cắt $Oy$ ở phía dưới $Ox$. Khẳng định đúng là
+* $a>0$, $b<0$, $c>0$, $d<0$
+- $a>0$, $b>0$, $c>0$, $d<0$
+- $a>0$, $b<0$, $c<0$, $d<0$
+- $a<0$, $b<0$, $c>0$, $d<0$
+= Tổng hai điểm cực trị $-\f{2b}{3a}>0$ nên $b<0$. Tích $\f c{3a}>0$ nên $c>0$. Giao $Oy$ âm nên $d<0$.
+++ 12-4 | 9
+@v3 | Hàm bậc hai trên bậc nhất không có cực trị | gd f=(x^2-2x-3)/(x-2)
+Khảo sát $y=\f{x^2-2x-3}{x-2}$.
++= y=x-\f3{x-2},\quad y'=1+\f3{(x-2)^2}>0
++ Đồng biến trên $(-\infty;2)$ và $(2;+\infty)$.
++ Tiệm cận đứng $x=2$, tiệm cận xiên $y=x$.
++ Cắt $Ox$ tại $(-1;0)$, $(3;0)$; cắt $Oy$ tại $\left(0;\f32\right)$.
++! Tâm đối xứng $I(2;2)$.
+++ 12-4 | 10
+@hn | Nhận dạng đồ thị
+Hàm số nào có đồ thị đi qua gốc tọa độ, có tiệm cận đứng $x=2$ và tiệm cận xiên $y=x+2$?
+- $y=\f{x^2+4}{x-2}$
+* $y=\f{x^2}{x-2}$
+- $y=\f{x^2}{x+2}$
+- $y=\f{x^2-4}{x-2}$
+= $\f{x^2}{x-2}=x+2+\f4{x-2}$ và $y(0)=0$. D rút gọn thành đường thẳng.
+@ln | Dựa vào đồ thị $y=x^3-3x+1$
+Số nghiệm của $x^3-3x+1=0$ || 3
+Số nghiệm của $x^3-3x+1=3$ || 2
+Số nghiệm của $x^3-3x-4=0$ || $x^3-3x+1=5$: 1 nghiệm
+$m$ để $x^3-3x=m$ có đúng 1 nghiệm || $m<-2$ hoặc $m>2$
+++ 12-4 | 13
+@cb
+$y=-x^3+3x^2-1$ || Cực tiểu $(0;-1)$, cực đại $(2;3)$, tâm $(1;1)$
+$y=\f{x-2}{x+1}$ || $y'=\f3{(x+1)^2}>0$; $x=-1$, $y=1$; qua $(2;0)$, $(0;-2)$
+$y=\f{x^2+x-1}{x+1}$ || $y=x-\f1{x+1}$; $y'>0$; $x=-1$, $y=x$
+$x^3-3x^2+m=0$ || $0<m<4$: 3 nghiệm; $m=0$, $m=4$: 2; còn lại: 1
+++ 12-5 | 1
+@mt | Học xong bài này em làm được
+- Hiểu đạo hàm là tốc độ thay đổi trong vật lí, kinh tế, đời sống.
+- Chuyển bài toán bằng lời thành hàm số một biến.
+- Tìm phương án tối ưu và trả lời kèm đơn vị.
+@kt | Ôn lại kiến thức cần dùng
+Thể tích khối trụ bán kính $r$, cao $h$ || $V=\pi r^2h$
+Diện tích toàn phần hình trụ || $S=2\pi r^2+2\pi rh$
+Đạo hàm của $\f{660}r$ || $-\f{660}{r^2}$
+Đạo hàm của $\sqrt{x^2+9}$ || $\f x{\sqrt{x^2+9}}$
+++ 12-5 | 4
+@v1 | Dân số tăng nhanh nhất khi nào? | dt f=-x^3/30+x^2+20; x=0..20; y=0..160; bx=5; by=40; tx=t; ty=P
+Số dân một khu đô thị mới sau $t$ năm: $P(t)=-\f{t^3}{30}+t^2+20$ (nghìn người), $0\le t\le20$.
++ Tốc độ tăng dân số:
+&= P'(t)=-\f{t^2}{10}+2t
++= P''(t)=-\f t5+2=0\Leftrightarrow t=10
++! Năm thứ 10 dân số tăng nhanh nhất: $P'(10)=10$ nghìn người mỗi năm.
+~ Phân biệt “dân số lớn nhất” và “tăng nhanh nhất”: một bên xét $P'$, một bên xét $P''$.
+@v1 | Chi phí biên
+Chi phí sản xuất $x$ chiếc áo là $C(x)=0{,}01x^2+40x+5000$ (nghìn đồng).
++= C'(x)=0{,}02x+40
++ $C'(100)=42$: làm thêm chiếc thứ 101 tốn khoảng 42 nghìn đồng.
++ Kiểm tra: $C(101)-C(100)=42{,}01$.
++! Chi phí biên $C'(x)$ xấp xỉ tiền làm thêm một sản phẩm.
+++ 12-5 | 6
+@sl | Quên điều kiện của ẩn
+Cắt góc tấm bìa vuông cạnh 12, $V=x(12-2x)^2$.
+= V'=12(x-2)(x-6)=0
+= x=2\ \text{hoặc}\ x=6
+Vì $6>2$ nên lấy $x=6$.
+---
+Lỗi: không xét miền $0<x<6$ và không lập bảng biến thiên.
+& $x=6$ thì đáy hộp bằng 0.
+&! $V$ tăng trên $(0;2)$, giảm trên $(2;6)$: lớn nhất tại $x=2$.
+++ 12-5 | 7
+@v3 | Hộp quà có đáy vuông | dt f=x^2+256/x; x=2..14; y=0..180; bx=2; by=40; ty=S; v=4
+Làm hộp không nắp, đáy vuông cạnh $x$ (dm), thể tích 64 dm³. Tìm $x$ để tốn ít bìa nhất.
++ Chiều cao $h=\f{64}{x^2}$.
++= S(x)=x^2+4xh=x^2+\f{256}x
++= S'(x)=2x-\f{256}{x^2}=0\Leftrightarrow x^3=128
++! $x=4\sqrt[3]2\approx5{,}04$ dm, $h=\f x2\approx2{,}52$ dm.
+++ 12-5 | 9
+@ln | Lập hàm số, chưa cần giải
+Hai số dương có tổng 10, tích lớn nhất || $P=x(10-x)$, $0<x<10$
+Chữ nhật diện tích 100, chu vi nhỏ nhất || $C=2\left(x+\f{100}x\right)$, $x>0$
+Điểm trên $y=x^2$ gần $A(0;2)$ nhất || $d^2=x^2+(x^2-2)^2$
+Tam giác vuông có tổng hai cạnh góc vuông bằng 12, diện tích lớn nhất || $S=\f12x(12-x)$
+~ Mục đích là luyện bước khó nhất: viết hàm số và điều kiện.
+++ 12-5 | 12
+@cb
+$s=-t^3+9t^2+t+10$ || $v=-3t^2+18t+1$, lớn nhất khi $t=3$: 28 m/s
+Vườn dựa tường, 60 m lưới || $S=x(60-2x)$: 450 m² khi $x=15$
+$C(x)=2x^2+50x+800$ || Trung bình $2x+50+\f{800}x$, nhỏ nhất khi $x=20$
+Trụ nội tiếp cầu bán kính 3 || $V=\pi(9-t^2)\cdot2t$, lớn nhất khi $t=\sqrt3$: $12\sqrt3\pi$
+`);
 
 $('hd').innerHTML=logo('')+'<div><b>Bài giảng Toán</b><small>Thầy Trần Gia Bảo</small></div>';batDau();}
 </script></body></html>
