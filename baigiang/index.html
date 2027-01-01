@@ -507,6 +507,43 @@ V.giuxe=()=>ve({x:[0,8.6],y:[0,33],truc:{vx:[1,2,3,4,5,6,7,8],vy:[5,10,15,20,25,
 V.ivt=()=>ve({x:[-.2,2.3],y:[-2.4,6.4],truc:{vx:[.5,1,1.5,2],vy:[-2,2,4,6]},thanh:[{k:'n',t:'Số lần chia đôi',a:0,b:8,s:1,v:0,f:x=>x}],ve:(K,S,A)=>{const f=x=>x**3-x-1;let a=1,b=2;for(let i=0;i<S.n;i++){const m=(a+b)/2;f(a)*f(m)<=0?b=m:a=m}K.cong(f,MAU.act,4.4);K.gon([[a,-2.4],[b,-2.4],[b,6.4],[a,6.4]],'gold',.3,0);K.cham(a,f(a),MAU.xanh);K.cham(b,f(b),MAU.bad);K.doan([a,0],[b,0],'ok',7);A.so(`<span>f(${so(a,3)}) = <b style="color:var(--xanh)">${so(f(a),3)}</b></span><span>f(${so(b,3)}) = <b style="color:var(--bad)">${so(f(b),3)}</b></span>`)}});
 V.leonui=()=>ve({x:[0,12.6],y:[0,1.75],truc:{vx:[2,4,6,8,10,12],vy:[.5,1,1.5],tx:'giờ',ty:'km'},thanh:[{k:'h',t:'Độ cao cần hỏi',a:.25,b:1.45,s:.05,v:.9,f:x=>so(x)+' km'}],ve:(K,S,A)=>{const f=t=>t>=6&&t<=12?.2+1.3*((t-6)/6)+.12*Math.sin((t-6)*2.1)*Math.sin(PI*(t-6)/6):NaN;const P=[];for(let t=6;t<=12.001;t+=.1)P.push([t,f(Math.min(t,12))]);K.gon([...P,[12,0],[6,0]],'ok',.2,0);for(let i=1;i<P.length;i++)K.doan(P[i-1],P[i],'act',4);K.doan([0,S.h],[12.6,S.h],'xanh',2.6,[9,6]);let n=0,g=[];for(let i=1;i<P.length;i++)if((P[i-1][1]-S.h)*(P[i][1]-S.h)<=0&&P[i][1]!==P[i-1][1]){g.push(P[i][0]);K.cham(P[i][0],S.h,MAU.bad)}A.so(g.length?`<span>Có ở độ cao ${so(S.h)} km lúc <b>${g.map(t=>Math.floor(t)+'h'+String(Math.round(t%1*60)).padStart(2,'0')).join(', ')}</b></span>`:'')}});
 V.thuoc=()=>ve({x:[0,49],y:[0,215],truc:{vx:[8,16,24,32,40,48],vy:[50,100,150,200],tx:'giờ',ty:'mg'},thanh:[{k:'q',t:'Còn lại sau 8 giờ',a:.2,b:.7,s:.05,v:.4,f:x=>Math.round(x*100)+'%'}],ve:(K,S,A)=>{const L=100/(1-S.q);if(L<215)K.doan([0,L],[49,L],'ok',2.6,[9,6]);let u=100,p=[0,100];K.doan([0,0],[0,100],'bad',3);for(let i=0;i<6;i++){let a=p;for(let j=1;j<=16;j++){const b=[8*i+j/2,p[1]*S.q**(j/16)];K.doan(a,b,'act',4);a=b}u=a[1]+100;K.doan(a,[8*i+8,u],'bad',3);K.cham(8*i+8,u,MAU.bad,5);p=[8*i+8,u]}A.so(`<span>Ngay sau mỗi lần uống tiến dần đến <b>${so(L,1)} mg</b></span>`)}});
+/* mũ, lôgarit */
+V.gapgiay=()=>ve({x:[0,10],y:[-.6,10.4],so:1,thanh:[{k:'n',t:'Số lần gấp',a:0,b:42,s:1,v:7,f:x=>x}],nut:[{t:'Gấp liên tục',f:A=>A.chay('n',0,42,7,1)}],ve:(K,S,A)=>{const d=1e-4*2**S.n,L=[[1e-4,'tờ giấy 0,1 mm'],[1e-2,'1 cm'],[1.6,'người 1,6 m'],[3143,'Fansipan 3143 m'],[8849,'Everest 8849 m'],[4e5,'trạm vũ trụ 400 km'],[3.84e8,'Mặt Trăng 384 000 km']],Y=h=>Math.log10(h/1e-4)/Math.log10(3.84e12)*10;K.doan([2.2,0],[2.2,10.2],'line',3);L.forEach(([h,t])=>{K.doan([1.9,Y(h)],[2.5,Y(h)],'mute',2);K.chu(t,K.X(2.8),K.Y(Y(h))+6*K.k,d>=h?MAU.ok:MAU.mute,{s:16,a:'left',d:d>=h?600:400})});const y=Math.min(10.2,Y(d));K.gon([[1.1,0],[1.8,0],[1.8,y],[1.1,y]],'act',.75,0);K.cham(1.45,y,MAU.gold,8);const t=d<.01?so(d*1000,1)+' mm':d<1?so(d*100,1)+' cm':d<1e4?so(d,1)+' m':so(d/1000,0)+' km';A.so(`<span>$2^{${S.n}}$ lớp, dày <b>${t}</b></span><span class="mute">trục chia theo lũy thừa của 10</span>`)}});
+V.phanra=()=>ve({x:[0,31],y:[0,108],truc:{vx:[5,10,15,20,25,30],vy:[25,50,75,100],tx:'nghìn năm',ty:'%'},thanh:[{k:'t',t:'Thời gian',a:0,b:30,s:.1,v:5.73,f:x=>so(x,1)+' nghìn năm'}],ve:(K,S,A)=>{const f=t=>100*.5**(t/5.73);for(let i=1;i<=5;i++){K.doan([5.73*i,0],[5.73*i,f(5.73*i)],'gold',2,[6,5])}K.cong(f,MAU.act,4.4,0,31);K.doan([S.t,0],[S.t,f(S.t)],'xanh',3);K.cham(S.t,f(S.t),MAU.bad);A.so(`<span>Còn lại <b>${so(f(S.t),1)}%</b></span><span>${so(S.t/5.73,2)} chu kì bán rã</span>`)}});
+V.mulog=()=>ve({x:[-4.2,6.2],y:[-4,4.6],deu:1,truc:{vx:[-2,2,4],vy:[-2,2,4]},thanh:[{k:'a',t:'Cơ số <i>a</i>',a:.2,b:4,s:.1,v:2}],ve:(K,S,A)=>{const a=Math.abs(S.a-1)<.01?1.0001:S.a;K.doan([-4,-4],[4.6,4.6],'line',2.4,[8,6]);K.cong(x=>a**x,MAU.act,4.4);K.cong(x=>x>1e-6?Math.log(x)/Math.log(a):NaN,MAU.xanh,4.4,1e-4,6.2);K.cham(0,1,MAU.act);K.cham(1,0,MAU.xanh);if(a**1<4.6){K.doan([1,a],[a,1],'gold',2,[5,5]);K.cham(1,a,MAU.gold);K.cham(a,1,MAU.gold)}A.so(`<span style="color:var(--act)">$y=a^x$</span><span style="color:var(--xanh)">$y=\\log_ax$</span><b>${S.a===1?'a = 1: không xét':S.a>1?'đồng biến':'nghịch biến'}</b>`)}});
+V.ph=()=>ve({x:[-.4,14.4],y:[0,10],thanh:[{k:'p',t:'Độ pH',a:0,b:14,s:.1,v:2.4,f:x=>so(x,1)}],ve:(K,S,A)=>{const c=K.c,m=['#d6262b','#e4572e','#f08a24','#f5b32a','#f2d544','#c7d84b','#8cc152','#4fa85a','#3b9c8f','#3b86b8','#3f66b0','#4b4fa5','#5a3f9a','#63318a'];for(let i=0;i<14;i++){c.fillStyle=m[i];c.fillRect(K.X(i),K.Y(5.4),K.X(i+1)-K.X(i)+1,K.Y(3.6)-K.Y(5.4))}for(let i=0;i<=14;i+=2)K.ten(String(i),i,3.6,'mute',0,24,{s:15});[[2.4,'chanh',6.2],[3.2,'giấm',7.4],[5,'cà phê',6.2],[6.6,'sữa',7.4],[7,'nước tinh khiết',8.6],[8.1,'nước biển',6.2],[10,'xà phòng',7.4],[12.5,'nước tẩy',6.2]].forEach(([x,t,y])=>{K.doan([x,5.4],[x,y-.1],'mute',1.5);K.ten(t,x,y,Math.abs(x-S.p)<.25?'act':'ink',0,-5,{s:15})});K.vt([S.p,1.4],[S.p,3.5],'bad','',5);A.so(`<span>[H⁺] = 10<sup>−${so(S.p,1)}</sup> mol/L</span><b>${S.p<6.95?'có tính axit':S.p>7.05?'có tính bazơ':'trung tính'}</b>`)}});
+V.richter=()=>ve({x:[0,10],y:[-5.4,5.4],thanh:[{k:'m',t:'Độ lớn M',a:4,b:8,s:.1,v:6,f:x=>so(x,1)}],ve:(K,S,A)=>{const a=Math.min(5.2,.05*10**((S.m-4)*.5));K.doan([0,0],[10,0],'line',2);let p=null;for(let i=0;i<=400;i++){const x=i/40,e=Math.exp(-((x-4)**2)/3)*.8+.06,y=a*e*Math.sin(x*23)*Math.cos(x*7.3),q=[x,y];if(p)K.doan(p,q,'act',2.4);p=q}A.so(`<span>Biên độ gấp <b>${so(10**(S.m-4),0)}</b> lần trận độ lớn 4</span>`)}});
+V.cafe=()=>ve({x:[0,62],y:[0,98],truc:{vx:[10,20,30,40,50,60],vy:[20,40,60,80],tx:'phút',ty:'°C'},thanh:[{k:'t',t:'Thời gian',a:0,b:60,s:.5,v:10,f:x=>so(x,1)+' phút'}],nut:[{t:'Cho nguội',f:A=>A.chay('t',0,60,6)}],ve:(K,S,A)=>{const f=t=>25+65*Math.exp(-.05*t);K.doan([0,25],[62,25],'xanh',2.4,[9,6]);K.doan([0,40],[62,40],'gold',2.4,[9,6]);K.cong(f,MAU.act,4.4,0,62);K.cham(S.t,f(S.t),MAU.bad);K.doan([S.t,0],[S.t,f(S.t)],'mute',2,[6,5]);A.so(`<span>Sau ${so(S.t,1)} phút: <b>${so(f(S.t),1)} °C</b></span><span class="mute">phòng 25 °C</span>`)}});
+V.gapdoi=()=>ve({x:[0,20.8],y:[0,330],truc:{vx:[4,8,12,16,20],vy:[100,200,300],tx:'năm',ty:'triệu'},thanh:[{k:'r',t:'Lãi mỗi năm',a:3,b:10,s:.5,v:6,f:x=>so(x,1)+'%'}],ve:(K,S,A)=>{const q=1+S.r/100,n=Math.log(2)/Math.log(q);K.cong(t=>100*q**t,MAU.act,4.4,0,20.8);K.doan([0,200],[20.8,200],'gold',2.6,[9,6]);if(n<20.8){K.doan([n,0],[n,200],'bad',3,[6,5]);K.cham(n,200,MAU.bad)}A.so(`<span>Gấp đôi sau <b>${so(n,1)}</b> năm</span>`)}});
+/* quan hệ vuông góc */
+const SAV=(h=4,a=3)=>{const d={A:[0,0,0],B:[a,0,0],C:[a,a,0],D:[0,a,0]},k=KH.chop(d,[0,0,h]);return k};
+V.sav=()=>kg(()=>({...SAV(),d:[['SA','bad',0,5]],vg:[['S','A','B'],['S','A','D']]}));
+V.savBC=()=>kg((S,b)=>({...SAV(),m:[[['S','A','B'],'gold',.25]],d:[['SA','bad',0,4],['BC','act',0,5.5],['AB','xanh',0,4],...(b>=3?[['SB','xanh',0,4]]:[])],vg:[['S','A','B'],['A','B','C'],...(b>=3?[['S','B','C']]:[])]}));
+V.savAH=()=>kg(()=>{const k=SAV(),P=k.P,t=16/25,H=gi(P.S,P.B,t);return{P:{...P,H},K:k.K,d:[['AH','bad',0,5],['SB','xanh',0,4],['BC','act',0,4]],vg:[['A','H','S'],['S','A','B'],['A','B','C']]}});
+V.savgoc=()=>kg(()=>{const k=SAV(4.24,3);return{...k,m:[[['S','A','C'],'gold',.22]],d:[['SC','act',0,5],['AC','xanh',0,5],['SA','bad',0,4]],vg:[['S','A','C']],ch:[['C','φ','bad',-34,-6]]}});
+V.savnd=()=>kg(()=>{const k=SAV(3,3);return{...k,m:[[['S','B','C'],'act',.2],[['A','B','C','D'],'ok',.16]],d:[['BC','act',0,5.5],['SB','bad',0,4],['AB','bad',0,4]],vg:[['S','B','C'],['A','B','C'],['S','A','B']],ch:[['B','φ','bad',-6,-16]]}});
+V.savkc=()=>kg(()=>{const k=SAV(4,3),P=k.P,O=[1.5,1.5,0],H=gi(P.S,P.B,16/25);return{P:{...P,H,O},K:k.K,m:[[['S','B','C'],'xanh',.16]],d:[['AH','bad',0,5],['AC','mute',1,2],['BD','mute',1,2]],vg:[['A','H','S']]}});
+V.gocdt=()=>kg(S=>{const g=S.g*PI/180,c=Math.cos(g),s=Math.sin(g),h=2.4,k=S.h;return{P:{},m:[[PHG(0,5,5),'ok',.16]],d:[[[[.2,2,0],[3.8,2,0]],'act',0,5],[[[2-1.8*c,2-1.8*s,h*k],[2+1.8*c,2+1.8*s,h*k]],'xanh',0,5],...(k>.02?[[[[2-1.8*c,2-1.8*s,0],[2+1.8*c,2+1.8*s,0]],'xanh',1,3]]:[])],ch:[[[3.9,2,0],'a','act',10,14],[[2+1.9*c,2+1.9*s,h*k],'b','xanh',8,-6],...(k>.02?[[[2+1.9*c,2+1.9*s,0],"b'",'xanh',12,10]]:[])],so:`<span>Góc giữa a và b: <b>${Math.min(S.g,180-S.g)}°</b></span>`}},{so:1,tam:[2,2,1],R:3.2,goc:[.5,.4],thanh:[{k:'g',t:'Xoay b',a:0,b:180,s:5,v:60,f:DO},{k:'h',t:'Nâng b',a:0,b:1,s:.05,v:1,f:x=>''}]});
+V.cotco=()=>kg(S=>{const n=S.i||0,h=[0,0,3.6],t=n===0?[.9,0,3.48]:h;return{P:{},m:[[PHG(0,5.6,5.6,-2.8,-2.8),'ok',.18]],d:[[[[-2.2,0,0],[2.2,0,0]],'xanh',0,4],[[[0,-2.2,0],[0,2.2,0]],n?'act':'line',0,4],[[[0,0,0],t],'ink',0,8]],m2:0,ch:[[[2.3,0,0],'a','xanh',0,18],[[0,2.3,0],'b','act',10,10]],so:n===0?'<b class="bad">Vuông góc b nhưng vẫn nghiêng theo a</b>':'<b class="ok">Vuông góc cả a và b: cột thẳng đứng</b>'}},{so:1,tam:[0,0,1.3],R:3.2,goc:[.55,.25],nut:[{t:'Chỉ kiểm tra b',nhom:1,bat:1,f:A=>{A.S.i=0;A.ve()}},{t:'Kiểm tra cả a và b',nhom:1,f:A=>{A.S.i=1;A.ve()}}]});
+V.thang3=()=>ve({x:[-.6,5.6],y:[-.5,5.3],deu:1,thanh:[{k:'d',t:'Chân thang cách tường',a:.6,b:4.4,s:.05,v:1.25,f:x=>so(x)+' m'}],ve:(K,S,A)=>{const L=5,h=Math.sqrt(L*L-S.d*S.d),g=Math.acos(S.d/L);K.gon([[-.5,0],[0,0],[0,5.2],[-.5,5.2]],'gold',.4,0);K.doan([0,0],[0,5.2],'ink',4);K.doan([-.5,0],[5.5,0],'ink',4);K.doan([S.d,0],[0,h],'act',7);for(let i=1;i<10;i++){const t=i/10,x=S.d*(1-t),y=h*t;K.doan([x-.13*Math.sin(g),y-.13*Math.cos(g)],[x+.13*Math.sin(g),y+.13*Math.cos(g)],'act',3.5)}K.cung(S.d,0,.6,PI-g,PI,'bad',4);K.ten(so(g*180/PI,1)+'°',S.d,0,'bad',-62,-16,{s:17});const ok=g*180/PI>=70&&g*180/PI<=77;A.so(`<span>Cao <b>${so(h)} m</b>, góc <b>${so(g*180/PI,1)}°</b></span><b class="${ok?'ok':'bad'}">${ok?'an toàn':g*180/PI>77?'dễ đổ ngửa':'dễ trượt'}</b>`)}});
+V.canhcua=()=>kg(S=>{const g=S.g*PI/180,c=Math.cos(g),s=Math.sin(g);return{P:{},m:[[PHG(0,6,5.4,-2.6,-.6),'ok',.16],[[[-2.4,0,0],[0,0,0],[0,0,3.2],[-2.4,0,3.2]],'gold',.35],[[[2,0,0],[3.2,0,0],[3.2,0,3.2],[2,0,3.2]],'gold',.35],[[[0,0,0],[2*c,2*s,0],[2*c,2*s,2.9],[0,0,2.9]],'act',.5]],d:[[[[0,0,0],[0,0,3.2]],'bad',0,5],[[[0,0,0],[2,0,0]],'mute',1,2.6],[[[0,0,0],[2*c,2*s,0]],'act',0,4]],ch:[[[0,0,3.2],'bản lề','bad',0,-8]],so:`<span>Cửa mở <b>${S.g}°</b>, mặt cửa luôn vuông góc mặt sàn</span>`}},{so:1,tam:[.4,1,1.3],R:3.3,goc:[-1.05,.3],thanh:[{k:'g',t:'Mở cửa',a:0,b:150,s:5,v:55,f:DO}]});
+V.nhidien=()=>kg(S=>{const g=S.g*PI/180,c=Math.cos(g),s=Math.sin(g);return{P:{O:[0,1.6,0],A:[1.9,1.6,0],B:[1.9*c,1.6,1.9*s]},m:[[[[0,0,0],[2.6,0,0],[2.6,3.2,0],[0,3.2,0]],'ok',.35],[[[0,0,0],[2.6*c,0,2.6*s],[2.6*c,3.2,2.6*s],[0,3.2,0]],'xanh',.3]],d:[[[[0,0,0],[0,3.2,0]],'ink',0,5],['OA','bad',0,4],['OB','bad',0,4]],vg:[['A','O',[0,3.2,0]],['B','O',[0,3.2,0]]],so:`<span>Số đo góc nhị diện <b>${S.g}°</b></span>`}},{so:1,tam:[.7,1.6,.9],R:2.7,goc:[-.75,.3],thanh:[{k:'g',t:'Mở màn hình',a:10,b:170,s:5,v:110,f:DO}]});
+V.chungvg=()=>kg(()=>{const k=KH.hop(3.4,3.4,3.4),P=k.P;return{...k,d:[['AB','act',0,5.5],[["D","D'"],'xanh',0,5.5],['AD','bad',0,5]],vg:[['B','A','D'],['A','D',"D'"]]}});
+V.cotdien=()=>kg(S=>({P:{M:[3.3,1.6,S.h],H:[3.3,1.6,0]},m:[[PHG(0,5,4),'ok',.2],[[[.4,2.6,0],[1.4,2.6,0],[1.4,2.6,2],[.4,2.6,2]],'gold',.4]],d:[['MH','bad',0,5],[[[-.3,1.6,S.h],[4.3,1.6,S.h]],'act',0,4],[[[-.3,1.6,0],[-.3,1.6,S.h]],'ink',0,5],[[[4.3,1.6,0],[4.3,1.6,S.h]],'ink',0,5]],vg:[['M','H',[4.3,1.6,0]]],so:`<span>Dây cách mặt đất <b>${so(S.h*2,1)} m</b></span>`}),{so:1,tam:[2,1.5,1.2],R:3.2,goc:[.35,.25],thanh:[{k:'h',t:'Độ cao dây',a:1.5,b:3.4,s:.05,v:2.75,f:x=>so(x*2,1)+' m'}]});
+V.bachop=()=>kg(S=>{const t=S.t,A=[0,0,0],B=[3,0,0],C=[1,2.8,0],h=[0,0,3.2],ad=(p,v)=>p.map((c,i)=>c+v[i]),A1=ad(A,h),B1=ad(B,h),C1=ad(C,h),dv=[[[-1.3*t,-.6*t,-.0*t]],[[1.5*t,-.6*t,.4*t]],[[.3*t,1.7*t,.2*t]]],T=[[A,B,C,A1],[B,A1,B1,C1],[B,C,A1,C1]],m=[],d=[];T.forEach((q,i)=>{const p=q.map(x=>ad(x,dv[i][0])),mau=['act','gold','xanh'][i];[[0,1,2],[0,1,3],[0,2,3],[1,2,3]].forEach(f=>{m.push([f.map(j=>p[j]),mau,.3])});[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]].forEach(([a,b])=>d.push([[p[a],p[b]],mau,0,2.6]))});return{P:{},m,d,so:'<span>Ba khối chóp có thể tích bằng nhau</span>'}},{so:1,tam:[1.4,1.1,1.6],R:3.2,goc:[-.4,.2],thanh:[{k:'t',t:'Tách ra',a:0,b:1,s:.02,v:0,f:x=>''}],nut:[{t:'Tách lăng trụ',f:A=>A.chay('t',0,1,2)}]});
+V.kimtt=()=>kg(S=>{const a=3.4,h=S.h/42,c=a/2,k={P:{A:[0,0,0],B:[a,0,0],C:[a,a,0],D:[0,a,0],S:[c,c,h],O:[c,c,0]}};return{...k,K:[['SAB','SBC','SCD','SDA','ABCD']],mau:'gold',m:[[PHG(0,5,5,-.8,-.8),'gold',.12]],d:[['SO','bad',1,4]],so:`<span>Cao <b>${S.h} m</b></span><span>V = <b>${so(230*230*S.h/3/1e6)}</b> triệu m³</span>`}},{so:1,tam:[1.7,1.7,1.2],R:3,goc:[.5,.22],thanh:[{k:'h',t:'Chiều cao',a:40,b:160,s:1,v:147,f:x=>x+' m'}]});
+V.chopcut=()=>kg(S=>{const a=3.2,b=S.b,h=2.4,x=(a-b)/2,P={A:[0,0,0],B:[a,0,0],C:[a,a,0],D:[0,a,0],"A'":[x,x,h],"B'":[x+b,x,h],"C'":[x+b,x+b,h],"D'":[x,x+b,h]},s1=a*a,s2=b*b,V1=h/3*(s1+s2+Math.sqrt(s1*s2));return{P,K:[['ABCD',"A'B'C'D'","ABB'A'","BCC'B'","CDD'C'","DAA'D'"]],so:`<span>S = ${so(s1)}, S' = ${so(s2)}, h = ${so(h)}</span><span>V = <b>${so(V1)}</b></span>`}},{so:1,tam:[1.6,1.6,1.1],R:2.7,goc:[.5,.25],thanh:[{k:'b',t:'Cạnh đáy nhỏ',a:.4,b:3.2,s:.1,v:1.8}]});
+V.nghieng=()=>kg(S=>{const g=S.g*PI/180,L=3.6,x=L*Math.cos(g),z=L*Math.sin(g);return{P:{A:[0,1.3,0],M:[x,1.3,z],H:[x,1.3,0]},m:[[PHG(0,5.4,3.8,-.7,-.6),'ok',.2],[[[0,.5,0],[x,.5,z],[x,2.1,z],[0,2.1,0]],'gold',.5]],d:[['AM','act',0,5],['AH','xanh',0,4],['MH','bad',0,4]],vg:[['M','H','A']],so:`<span>Dốc dài 3,6 m, cao <b>${so(z)} m</b></span><b class="${S.g<=5?'ok':'mute'}">${so(Math.tan(g)*100,1)}%</b>`}},{so:1,tam:[1.9,1.3,.7],R:2.9,goc:[-.9,.25],thanh:[{k:'g',t:'Góc nghiêng',a:3,b:45,s:1,v:20,f:DO}]});
+V.ven2=()=>ve({x:[0,10],y:[0,6.4],deu:1,nut:['A ∪ B','A ∩ B','Chỉ A','Không A, không B'].map((t,i)=>({t,nhom:1,bat:!i,f:A=>{A.S.i=i;A.ve()}})),ve:(K,S,A)=>{const i=S.i||0,c=K.c,a=[3.9,3.2],b=[6.1,3.2],r=2.1,R=Math.abs(K.X(r)-K.X(0)),O=q=>{c.beginPath();c.arc(K.X(q[0]),K.Y(q[1]),R,0,7)},H=()=>{c.beginPath();c.rect(K.X(.3),K.Y(6.1),K.X(9.7)-K.X(.3),K.Y(.3)-K.Y(6.1))};c.fillStyle='#e9c4d2';if(i===0){[a,b].forEach(q=>{O(q);c.fill()})}else if(i===1){c.save();O(a);c.clip();O(b);c.fill();c.restore()}else{if(i===3){H();c.fill()}else{O(a);c.fill()}c.fillStyle='#fff';if(i===3){O(a);c.fill()}O(b);c.fill()}H();c.strokeStyle=MAU.mute;c.lineWidth=2.5*K.k;c.stroke();K.tron(...a,r,'act',0,4);K.tron(...b,r,'xanh',0,4);K.ten('A',2.6,4.9,'act');K.ten('B',7.4,4.9,'xanh');K.ten('Ω',9.2,5.3,'mute');[['12',3],['8',5],['7',7],['13',1.1,1]].forEach(([t,x,y])=>K.ten(t,x,y||3.1,'ink',0,6,{s:22}));A.so(`<span>${['A hoặc B xảy ra: 12 + 8 + 7 = <b>27</b>','Cả A và B xảy ra: <b>8</b>','A xảy ra, B không: <b>12</b>','Không biến cố nào xảy ra: <b>13</b>'][i]}</span>`)}});
+V.xx2=()=>ve({x:[0,7.2],y:[0,7],deu:1,nut:['A: tổng bằng 7','B: con thứ nhất ra 3','A ∪ B','A ∩ B'].map((t,i)=>({t,nhom:1,bat:!i,f:A=>{A.S.i=i;A.ve()}})),ve:(K,S,A)=>{const i=S.i||0;let n=0;for(let a=1;a<=6;a++){K.ten(String(a),a+.5,.35,'act',0,6,{s:16});K.ten(String(a),.5,a+.35,'xanh',0,6,{s:16});for(let b=1;b<=6;b++){const A1=a+b===7,B1=a===3,t=[A1,B1,A1||B1,A1&&B1][i];if(t)n++;K.gon([[a+.06,b-.1],[a+.94,b-.1],[a+.94,b+.78],[a+.06,b+.78]],t?'act':'line',t?.75:.35,1);K.ten(a+b+'',a+.5,b+.34,t?'#fff':'mute',0,6,{s:16,n:0})}}A.so(`<span>Số kết quả: <b>${n}</b></span><span>xác suất <b>${n}/36</b></span>`)}});
+V.xung=()=>ve({x:[0,10],y:[0,6],deu:1,ve:(K)=>{K.tron(2.9,3,1.9,'act',.18,4);K.tron(7.1,3,1.9,'xanh',.18,4);K.ten('A',2.9,3,'act',0,8,{s:26});K.ten('B',7.1,3,'xanh',0,8,{s:26});K.ten('không có phần chung',5,.5,'mute',0,0,{s:17})},so:0});
+V.mach=()=>ve({x:[0,10],y:[0,6],deu:1,thanh:[{k:'p',t:'Bóng 1 tốt',a:.5,b:1,s:.01,v:.9,f:x=>so(x)},{k:'q',t:'Bóng 2 tốt',a:.5,b:1,s:.01,v:.8,f:x=>so(x)}],nut:[{t:'Nối tiếp',nhom:1,bat:1,f:A=>{A.S.i=0;A.ve()}},{t:'Song song',nhom:1,f:A=>{A.S.i=1;A.ve()}}],ve:(K,S,A)=>{const ss=S.i===1,L=(x,y,n)=>{K.tron(x,y,.62,'gold',.55,3.5);K.doan([x-.42,y-.42],[x+.42,y+.42],'ink',2.5);K.doan([x-.42,y+.42],[x+.42,y-.42],'ink',2.5);K.ten(n,x,y+.62,'ink',0,-9,{s:17})},d=(...p)=>{for(let i=1;i<p.length;i++)K.doan(p[i-1],p[i],'act',4)};d([1,3.6],[1,1],[4.6,1]);d([5.4,1],[9,1],[9,3.6]);K.doan([4.6,.55],[4.6,1.45],'ink',4);K.doan([5.4,.75],[5.4,1.25],'ink',7);if(ss){d([1,3.6],[2.4,3.6],[2.4,4.7],[4.38,4.7]);d([5.62,4.7],[7.6,4.7],[7.6,3.6],[9,3.6]);d([2.4,3.6],[2.4,2.6],[4.38,2.6]);d([5.62,2.6],[7.6,2.6],[7.6,3.6]);L(5,4.7,'1');L(5,2.6,'2')}else{d([1,3.6],[2.68,3.6]);d([3.92,3.6],[6.08,3.6]);d([7.32,3.6],[9,3.6]);L(3.3,3.6,'1');L(6.7,3.6,'2')}const r=ss?1-(1-S.p)*(1-S.q):S.p*S.q;A.so(ss?`<span>Có ít nhất một bóng sáng: <b>${so(r,3)}</b></span>`:`<span>Cả hai sáng: ${so(S.p)}·${so(S.q)} = <b>${so(r,3)}</b></span>`)}});
+V.nem=()=>ve({x:[0,1],y:[0,1],so:1,thanh:[{k:'a',t:'P(A)',a:.1,b:.9,s:.05,v:.7,f:x=>so(x)},{k:'b',t:'P(B)',a:.1,b:.9,s:.05,v:.6,f:x=>so(x)}],ve:(K,S,A)=>{const a=S.a,b=S.b,R=(x,y,x1,y1,m,t,al)=>{K.gon([[x,y],[x1,y],[x1,y1],[x,y1]],m,al,2);if((x1-x)>.13&&(y1-y)>.12)K.ten(t,(x+x1)/2,(y+y1)/2,'ink',0,6,{s:17})};R(0,0,a,b,'ok',so(a*b),.5);R(a,0,1,b,'xanh',so((1-a)*b),.25);R(0,b,a,1,'act',so(a*(1-b)),.25);R(a,b,1,1,'mute',so((1-a)*(1-b)),.15);A.so(`<span>cả hai: <b class="ok">${so(a*b)}</b></span><span>ít nhất một: <b>${so(1-(1-a)*(1-b))}</b></span>`)}});
+/* đạo hàm */
+V.cattuyen=()=>ve({x:[-.6,4.4],y:[-1,7.4],truc:{vx:[1,2,3,4],vy:[2,4,6]},thanh:[{k:'h',t:'Khoảng cách h',a:.01,b:2.4,s:.01,v:1.8,f:x=>so(x)}],nut:[{t:'Cho h tiến về 0',f:A=>A.chay('h',2.4,.01,4)}],ve:(K,S,A)=>{const f=x=>.4*x*x+.4,a=1.2,b=a+S.h,k=(f(b)-f(a))/(b-a),kt=.8*a;K.cong(f,MAU.act,4.4);K.cong(x=>f(a)+kt*(x-a),MAU.gold,2.6);K.cong(x=>f(a)+k*(x-a),MAU.xanh,3.4);K.doan([a,f(a)],[b,f(a)],'mute',2.4,[6,5]);K.doan([b,f(a)],[b,f(b)],'bad',3);K.diem(a,f(a),'M₀','act',-14,-12);if(S.h>.15)K.diem(b,f(b),'M','xanh',-14,-10);A.so(`<span>Hệ số góc cát tuyến <b style="color:var(--xanh)">${so(k,3)}</b></span><span>tiếp tuyến <b style="color:#8a6310">${so(kt,3)}</b></span>`)}});
+V.tocdo=()=>ve({x:[0,5.3],y:[0,84],truc:{vx:[1,2,3,4,5],vy:[20,40,60,80],tx:'s',ty:'m'},thanh:[{k:'h',t:'Khoảng thời gian',a:.01,b:2,s:.01,v:1,f:x=>so(x)+' s'}],nut:[{t:'Thu nhỏ dần',f:A=>A.chay('h',2,.01,4)}],ve:(K,S,A)=>{const f=t=>4.9*t*t,v=(f(2+S.h)-f(2))/S.h;K.cong(t=>t<=4.05?f(t):NaN,MAU.act,4.4,0,5);K.cham(2,f(2),MAU.bad);K.cham(2+S.h,f(2+S.h),MAU.xanh);K.doan([2,f(2)],[2+S.h,f(2+S.h)],'xanh',3);K.doan([2,0],[2,f(2)],'mute',2,[6,5]);K.doan([2+S.h,0],[2+S.h,f(2+S.h)],'mute',2,[6,5]);A.so(`<span>Vận tốc trung bình từ 2 s đến ${so(2+S.h)} s: <b>${so(v,2)} m/s</b></span>`)}});
+V.taucao=()=>ve({x:[0,13],y:[0,6.2],deu:1,thanh:[{k:'x',t:'Vị trí tàu',a:.4,b:12.4,s:.05,v:3,f:x=>''}],nut:[{t:'Cho chạy',f:A=>A.chay('x',.4,12.4,6)}],ve:(K,S,A)=>{const f=x=>3+1.9*Math.sin(x*.9)*Math.exp(-.05*x),d=x=>(f(x+.001)-f(x-.001))/.002,P=[];for(let x=0;x<=13;x+=.1)P.push([x,f(x)]);for(let x=.5;x<13;x+=.6)K.doan([x,0],[x,f(x)],'line',2);for(let i=1;i<P.length;i++)K.doan(P[i-1],P[i],'act',6);const k=d(S.x),u=1/Math.hypot(1,k),n=[-k*u,u],p=[S.x+n[0]*.3,f(S.x)+n[1]*.3];K.doan([S.x-2*u,f(S.x)-2*k*u],[S.x+2*u,f(S.x)+2*k*u],'gold',3);K.gon([[-.5,-.22],[.5,-.22],[.5,.25],[-.5,.25]].map(([a,b])=>[p[0]+a*u+b*n[0],p[1]+a*k*u+b*n[1]]),'bad',.9,0);A.so(`<span>Hệ số góc <b>${so(k)}</b></span><b>${k>.05?'đang lên dốc':k<-.05?'đang xuống dốc':'đỉnh hoặc đáy'}</b>`)}});
+V.loxo=()=>ve({x:[0,13],y:[-3.4,3.4],thanh:[{k:'t',t:'Thời gian',a:0,b:6.28,s:.02,v:.6,f:x=>so(x)+' s'}],nut:[{t:'Cho dao động',f:A=>A.chay('t',0,6.28,7)}],ve:(K,S,A)=>{const t=S.t,s=2*Math.cos(2*t),v=-4*Math.sin(2*t),a=-8*Math.cos(2*t),y=s,X=t=>4+t*1.38;K.doan([.4,3.3],[3,3.3],'ink',6);let p=[1.7,3.3];for(let i=1;i<=18;i++){const q=[1.7+(i===18?0:(i%2?.45:-.45)),3.3+(y+.5-3.3)*i/18];K.doan(p,q,'mute',3);p=q}K.gon([[1.1,y-.5],[2.3,y-.5],[2.3,y+.5],[1.1,y+.5]],'act',.85,0);K.vt([2.75,y],[2.75,y+v*.35],'xanh','',5);K.vt([3.3,y],[3.3,y+a*.2],'bad','',5);K.vt([4,0],[12.9,0],'ink','',2);for(let u=.05;u<=6.28;u+=.05)K.doan([X(u-.05),2*Math.cos(2*u-.1)],[X(u),2*Math.cos(2*u)],u<=t?'act':'line',3.5);K.cham(X(t),s,MAU.act);A.so(`<span>s = <b>${so(s)}</b></span><span style="color:var(--xanh)">v = <b>${so(v)}</b></span><span style="color:var(--bad)">a = <b>${so(a)}</b></span>`)}});
 /* bảng biến thiên: x gồm các mốc, d gồm dấu và mốc xen kẽ, y gồm [chữ, cao 0..1] hoặc cặp ở chỗ không xác định */
 const bbt=(x,d,y,ten=['x','f′(x)','f(x)'])=>{const n=x.length,W=620,x0=112,w=(W-x0-58)/(n-1),X=i=>x0+22+i*w,Y=l=>228-l*104+30;let t=`<rect x="2" y="2" width="${W-4}" height="292" rx="12" fill="#fff" stroke="#7a1a42" stroke-width="2"/><path d="M2 52H${W-2}M2 104H${W-2}M${x0-20} 2V294" stroke="#7a1a42" stroke-width="1.600"/><g font-size="22" font-family="KaTeX_Main,Georgia,serif" text-anchor="middle" fill="#241019"><text x="46" y="35" font-style="italic">${ten[0]}</text><text x="46" y="86" font-style="italic">${ten[1]}</text><text x="46" y="206" font-style="italic">${ten[2]}</text>`;x.forEach((v,i)=>t+=`<text x="${X(i)}" y="35">${v}</text>`);d.forEach((v,i)=>{const px=X(0)+(i+1)*w/2;t+=v==='||'?`<path d="M${px-3} 52V294M${px+3} 52V294" stroke="#241019" stroke-width="1.600"/>`:`<text x="${px}" y="86" ${v==='+'?'fill="#17664b" font-weight="700"':v==='−'?'fill="#b3261e" font-weight="700"':''}>${v}</text>`});const P=[];y.forEach((v,i)=>{const hai=Array.isArray(v[0]),L=hai?[[v[0],-1],[v[1],1]]:[[v,0]];L.forEach(([[c,l],s])=>{const a=hai?s*34:i===0?6:i===n-1?-6:0;t+=`<text x="${X(i)+a}" y="${Y(l)}">${c}</text>`;P.push([X(i)+a,Y(l)-7,hai&&s<0])})});t+='</g>';for(let i=1;i<P.length;i++){if(P[i-1][2])continue;const[a,b]=P[i-1],[c,e]=P[i],L=Math.hypot(c-a,e-b),u=(c-a)/L,v=(e-b)/L;t+=`<path d="M${a+u*30} ${b+v*24}L${c-u*32} ${e-v*24}" stroke="#7a1a42" stroke-width="2.500" marker-end="url(#mb)"/>`}return{h:`<svg viewBox="0 0 ${W} 296"><defs><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#7a1a42"/></marker></defs>${t}</svg>`}};
 V.b1=bbt(['−∞','−1','1','+∞'],['+','0','−','0','+'],[['−∞',0],['3',1],['−1',0],['+∞',1]]);
@@ -2612,6 +2649,1750 @@ Chứng minh $2x^3-6x+1=0$ có ít nhất hai nghiệm thuộc $(-2;1)$.
 $f(-1)=-3$;;$x^2-x-2=(x+1)(x-2)$ nên $\Lim{x\to-1}f(x)=\Lim{x\to-1}(x-2)=-3$.;;$\Lim{x\to-1}f(x)=f(-1)$ || Hàm số liên tục tại $x=-1$.
 $\f{\sqrt{x+1}-2}{x-3}=\f{(x+1)-4}{(x-3)(\sqrt{x+1}+2)}=\f1{\sqrt{x+1}+2}$;;$\Lim{x\to3}f(x)=\f1{2+2}=\f14$;;Liên tục tại 3 khi $a=\f14$. || $a=\f14$
 Đặt $f(x)=2x^3-6x+1$, liên tục trên $\R$.;;$f(-2)=-3,\quad f(0)=1,\quad f(1)=-3$;;$f(-2)\cdot f(0)<0$: có nghiệm thuộc $(-2;0)$.;;$f(0)\cdot f(1)<0$: có nghiệm thuộc $(0;1)$. || Phương trình có ít nhất hai nghiệm thuộc $(-2;1)$.
+`);
+SOAN(String.raw`### Toán 11 · Chương VI. Hàm số mũ và hàm số lôgarit
+## 11-18 | Lũy thừa với số mũ thực | aˣ
+@bia
+Số mũ không chỉ là số nguyên: nó có thể là phân số, thậm chí là $\sqrt2$.
+@mt | Học xong bài này em làm được
+- Tính lũy thừa với số mũ nguyên, hữu tỉ, thực.
+- Rút gọn biểu thức chứa lũy thừa và căn.
+- So sánh hai lũy thừa.
+- Giải bài toán lãi kép, phân rã phóng xạ.
+@kt | Ôn lại
+$2^5$ || $32$
+$a^m\cdot a^n$ || $a^{m+n}$
+$\sqrt{49}$, $\sqrt[3]{-8}$ || $7$ và $-2$
+$(3^2)^3$ || $3^6=729$
+@kd | Gấp giấy lên tới Mặt Trăng | gapgiay
+Tờ giấy dày 0,1 mm. Mỗi lần gấp đôi, độ dày tăng gấp đôi.
+? Nếu gấp được 42 lần thì dày bao nhiêu?
++ Sau $n$ lần: dày $0{,}1\cdot2^n$ (mm).
++! Sau 42 lần: khoảng 440 000 km, vượt khoảng cách tới Mặt Trăng.
+~ Kéo số lần gấp, cho học sinh đoán lúc nào vượt đỉnh Everest. Thực tế một tờ giấy chỉ gấp được chừng 7 lần.
+@1 | Lũy thừa với số mũ nguyên
+!! $a^n=\underbrace{a\cdot a\cdots a}_{n}$; $\quad a^0=1$; $\quad a^{-n}=\f1{a^n}\ (a\ne0)$
++# Tính chất (với $a$, $b\ne0$)
++= a^m\cdot a^n=a^{m+n};\quad\f{a^m}{a^n}=a^{m-n};\quad(a^m)^n=a^{mn}
++= (ab)^n=a^nb^n;\quad\left(\f ab\right)^n=\f{a^n}{b^n}
++% $0^0$ và $0^{-n}$ không có nghĩa.
+@nv1 | Tính giá trị
+# a) $A=\left(\f13\right)^{-2}+2^{-1}\cdot4$
++= \left(\f13\right)^{-2}=3^2=9
++= 2^{-1}\cdot4=\f12\cdot4=2
++! $A=11$
+# b) $B=\f{2^5\cdot6^{-3}}{3^{-3}}$
++= 6^{-3}=2^{-3}\cdot3^{-3}
++= B=\f{2^5\cdot2^{-3}\cdot3^{-3}}{3^{-3}}=2^2
++! $B=4$
+@2 | Căn bậc $n$ và lũy thừa với số mũ hữu tỉ
+!! $b$ là căn bậc $n$ của $a$ nếu $b^n=a$.
++- $n$ lẻ: có đúng một căn bậc $n$, kí hiệu $\sqrt[n]a$.
++- $n$ chẵn: chỉ có khi $a\ge0$; $\sqrt[n]a$ là căn không âm.
++!! $a^{\frac mn}=\sqrt[n]{a^m}\quad(a>0)$
++% $\sqrt[n]{a^n}=|a|$ khi $n$ chẵn.
+@nv2 | Tính và viết dưới dạng lũy thừa
+# a) Tính $27^{\frac23}$ và $\left(\f18\right)^{-\frac43}$
++= 27^{\frac23}=(3^3)^{\frac23}=3^2=9
++= \left(\f18\right)^{-\frac43}=(2^{-3})^{-\frac43}=2^4=16
++! $9$ và $16$
+# b) Viết $\sqrt{a\sqrt[3]a}$ dưới dạng lũy thừa ($a>0$)
++= a\sqrt[3]a=a^{1+\frac13}=a^{\frac43}
++= \sqrt{a^{\frac43}}=a^{\frac43\cdot\frac12}
++! $a^{\frac23}$
+@v3 | Rút gọn biểu thức
+Rút gọn $P=\f{a^{\frac13}\left(a^{\frac23}+a^{-\frac13}\right)}{a+1}$ với $a>0$.
++= a^{\frac13}\cdot a^{\frac23}+a^{\frac13}\cdot a^{-\frac13}=a+a^0=a+1
++= P=\f{a+1}{a+1}
++! $P=1$
+@3 | Lũy thừa với số mũ thực
+Lấy các số hữu tỉ tiến về $\sqrt2$:
++ ⟦$r$|1,4|1,41|1,414|1,4142//$3^r$|4,6555|4,7070|4,7277|4,7287⟧
++!! $a^{\alpha}=\lim a^{r_n}$ với $r_n\to\alpha$, $a>0$.
++ $3^{\sqrt2}\approx4{,}7288$. Các tính chất của lũy thừa vẫn đúng.
+@3 | So sánh hai lũy thừa
+!! Nếu $a>1$: $a^{\alpha}>a^{\beta}\Leftrightarrow\alpha>\beta$.
++!! Nếu $0<a<1$: $a^{\alpha}>a^{\beta}\Leftrightarrow\alpha<\beta$.
++% Cơ số nhỏ hơn 1 thì <b>đổi chiều</b>.
+@nv4 | So sánh
+# a) $2^{\sqrt3}$ và $2^{1{,}7}$
++ Cơ số $2>1$ và $\sqrt3\approx1{,}732>1{,}7$.
++! $2^{\sqrt3}>2^{1{,}7}$
+# b) $\left(\f12\right)^{\pi}$ và $\left(\f12\right)^3$
++ Cơ số $\f12<1$ và $\pi>3$.
++! $\left(\f12\right)^{\pi}<\left(\f12\right)^3$
+@sl | Căn bậc chẵn
+Với $a<0$:
+= \sqrt[4]{a^4}=a
+---
+Lỗi: căn bậc chẵn luôn không âm.
+&= \sqrt[4]{a^4}=|a|=-a
+& Thử với $a=-2$: $\sqrt[4]{16}=2$.
+@hn
+Với $a>0$, $a^{\frac12}\cdot\sqrt[3]a$ bằng
+- $a^{\frac16}$
+* $a^{\frac56}$
+- $a^{\frac32}$
+- $a^{\frac25}$
+= $\f12+\f13=\f56$.
+@ln | Tính nhanh
+$16^{\frac34}$ || $8$
+$9^{-\frac12}$ || $\f13$
+$\sqrt[3]{-27}$ || $-3$
+$5^{\sqrt2}\cdot5^{-\sqrt2}$ || $1$
+@vd | Năm trên Sao Hỏa dài bao lâu? | dt f=x^1.5; x=0..6; y=0..14.5; bx=1; by=2; v=1.524; tx=a; ty=T
+Theo định luật Kepler, hành tinh cách Mặt Trời $a$ (đơn vị thiên văn) quay một vòng hết $T=a^{\frac32}$ (năm). Sao Hỏa có $a\approx1{,}524$. Tính $T$.
++= T=1{,}524^{\frac32}=1{,}524\cdot\sqrt{1{,}524}\approx1{,}88
++ Đổi ra ngày: $1{,}88\cdot365\approx687$ ngày.
++! Một năm Sao Hỏa dài gần gấp đôi năm Trái Đất.
+~ Kéo đến $a=5{,}2$ (Sao Mộc) để thấy $T$ gần 12 năm.
+@vd | Xác định tuổi cổ vật | phanra
+Cacbon 14 có chu kì bán rã 5730 năm: cứ 5730 năm còn lại một nửa. Một mẫu gỗ cổ 11 460 năm tuổi còn lại bao nhiêu phần trăm cacbon 14?
++= m(t)=m_0\cdot\left(\f12\right)^{\frac t{5730}}
++= \f{m(11\,460)}{m_0}=\left(\f12\right)^{\frac{11\,460}{5730}}=\left(\f12\right)^2
++! Còn lại $25\%$.
+@ds
+Cho $a>0$, $a\ne1$.
++ $a^{\frac23}=\sqrt[3]{a^2}$ || Định nghĩa.
+- $a^{\sqrt2}>a$ với mọi $a$. || Sai khi $0<a<1$.
++ $(a^{\sqrt3})^{\sqrt3}=a^3$ || $\sqrt3\cdot\sqrt3=3$.
+- $a^{-2}=-a^2$ || $a^{-2}=\frac1{a^2}$.
+@tk
+## Số mũ hữu tỉ
+$a^{\frac mn}=\sqrt[n]{a^m}$, $a>0$
+## Tính chất
+Nhân thì cộng mũ.
+Lũy thừa của lũy thừa thì nhân mũ.
+## So sánh
+$a>1$: giữ chiều.
+$0<a<1$: đổi chiều.
+@bt
+Tính $A=81^{0{,}75}+\left(\f1{125}\right)^{-\frac13}-\left(\f1{32}\right)^{-\frac35}$.
+Rút gọn $B=\f{\sqrt a\cdot\sqrt[3]{a^2}}{\sqrt[6]a}$ với $a>0$.
+So sánh $(\sqrt2-1)^{2023}$ và $(\sqrt2-1)^{2024}$.
+Gửi 100 triệu đồng, lãi 6% một năm, kì hạn 3 tháng, nhập lãi vào gốc. Tính số tiền sau 2 năm.
+@cb
+$81^{0{,}75}=(3^4)^{\frac34}=3^3=27$;;$\left(\f1{125}\right)^{-\frac13}=(5^{-3})^{-\frac13}=5$;;$\left(\f1{32}\right)^{-\frac35}=(2^{-5})^{-\frac35}=2^3=8$;;$A=27+5-8$ || $A=24$
+$B=a^{\frac12+\frac23-\frac16}$;;$\f12+\f23-\f16=1$ || $B=a$
+$\sqrt2-1\approx0{,}414$ nên $0<\sqrt2-1<1$.;;Cơ số nhỏ hơn 1 và $2023<2024$ nên đổi chiều. || $(\sqrt2-1)^{2023}>(\sqrt2-1)^{2024}$
+Lãi mỗi kì 3 tháng: $6\%:4=1{,}5\%$. Sau 2 năm có 8 kì.;;$T=100\cdot(1+0{,}015)^8\approx112{,}65$ || Khoảng 112,65 triệu đồng.
+## 11-19 | Lôgarit | log
+@bia
+Câu hỏi ngược của lũy thừa: 2 mũ bao nhiêu thì bằng 1000?
+@mt | Học xong bài này em làm được
+- Hiểu định nghĩa lôgarit, tính lôgarit đơn giản.
+- Dùng tính chất của lôgarit và công thức đổi cơ số.
+- Dùng lôgarit thập phân, lôgarit tự nhiên trong thực tế.
+@kt | Ôn lại
+$2^3$, $2^{-3}$ || $8$ và $\f18$
+Tìm $x$: $3^x=81$ || $x=4$
+Tìm $x$: $10^x=0{,}01$ || $x=-2$
+$a^m\cdot a^n$ || $a^{m+n}$
+@kd | Độ chua của quả chanh | ph
+Nước chanh có $[\text H^+]\approx0{,}004$ mol/L, nước tinh khiết $0{,}0000001$ mol/L.
+? Những số này quá nhỏ, khó so sánh. Người ta làm thế nào?
++ Chỉ giữ lại số mũ của 10: đó là độ pH.
++! Phép toán “lấy số mũ” chính là <b>lôgarit</b>.
+~ Kéo pH để xem các chất quen thuộc.
+@1 | Khái niệm lôgarit
+!! Với $a>0$, $a\ne1$, $M>0$: $\quad\alpha=\log_aM\Leftrightarrow a^{\alpha}=M$
++ $\log_aM$ là số mũ cần đặt lên $a$ để được $M$.
++- $\log_a1=0$; $\log_aa=1$; $\log_aa^{\alpha}=\alpha$; $a^{\log_aM}=M$.
++% Không có lôgarit của số âm và số 0.
+@nv1 | Tính theo định nghĩa
+# a) $\log_28$ và $\log_3\f1{27}$
++= 2^3=8\Rightarrow\log_28=3
++= 3^{-3}=\f1{27}\Rightarrow\log_3\f1{27}=-3
++! $3$ và $-3$
+# b) $\log_{\frac12}4$ và $9^{\log_35}$
++= \left(\f12\right)^{-2}=4\Rightarrow\log_{\frac12}4=-2
++= 9^{\log_35}=(3^{\log_35})^2=5^2
++! $-2$ và $25$
+@2 | Tính chất của lôgarit
+Với $a>0$, $a\ne1$, $M>0$, $N>0$:
++!! $\log_a(MN)=\log_aM+\log_aN$
++!! $\log_a\f MN=\log_aM-\log_aN$
++!! $\log_aM^{\alpha}=\alpha\log_aM$
++% $\log_a(M+N)$ <b>không</b> tách được.
+@cm | Vì sao lôgarit của tích bằng tổng các lôgarit?
+Đặt $x=\log_aM$, $y=\log_aN$.
++= M=a^x,\quad N=a^y
++= MN=a^x\cdot a^y=a^{x+y}
++= \log_a(MN)=x+y
++! $\log_a(MN)=\log_aM+\log_aN$
+@nv2 | Dùng tính chất
+# a) $\log_612+\log_63$
++= =\log_6(12\cdot3)=\log_636
++! $2$
+# b) $\log_240-\log_25$
++= =\log_2\f{40}5=\log_28
++! $3$
+# c) $2\log_510+\log_5\f14$
++= =\log_5\left(100\cdot\f14\right)=\log_525
++! $2$
+@3 | Đổi cơ số
+!! $\log_aM=\f{\log_bM}{\log_ba}$
++!! $\log_ab\cdot\log_ba=1$, $\qquad\log_{a^{\alpha}}M=\f1{\alpha}\log_aM$
++# Ví dụ. Tính $\log_49\cdot\log_38$
++= \log_49=\log_{2^2}3^2=\log_23,\quad\log_38=3\log_32
++= \log_49\cdot\log_38=3\cdot\log_23\cdot\log_32=3
+@v3 | Biểu diễn theo lôgarit đã biết
+Cho $\log_23=a$. Tính $\log_{12}18$ theo $a$.
++= \log_{12}18=\f{\log_218}{\log_212}
++= \log_218=\log_2(2\cdot3^2)=1+2a
++= \log_212=\log_2(2^2\cdot3)=2+a
++! $\log_{12}18=\f{1+2a}{2+a}$
+@4 | Lôgarit thập phân và lôgarit tự nhiên
+!! $\log M=\log_{10}M$, $\qquad\ln M=\log_eM$ với $e\approx2{,}71828$
++ Số $e$ là giới hạn của $\left(1+\f1n\right)^n$:
++ ⟦$n$|1|10|100|10 000//$\left(1+\f1n\right)^n$|2|2,5937|2,7048|2,7181⟧
++ Lãi kép liên tục: $A=Pe^{rt}$.
+@sl | Tách lôgarit của tổng
+= \log_2(8+8)=\log_28+\log_28=6
+---
+Lỗi: chỉ tách được lôgarit của tích.
+&= \log_2(8+8)=\log_216=4
+@hn
+Với $a>0$, $\log_2(8a)$ bằng
+- $8\log_2a$
+* $3+\log_2a$
+- $3\log_2a$
+- $8+\log_2a$
+= $\log_28+\log_2a=3+\log_2a$.
+@ln | Tính nhanh
+$\log1000$ || $3$
+$\ln e^5$ || $5$
+$\log_5\sqrt5$ || $\f12$
+$3^{\log_37}$ || $7$
+$\log_816$ || $\f43$
+@vd | Tính độ pH | ph
+$\text{pH}=-\log[\text H^+]$. Nước chanh có $[\text H^+]=0{,}004$ mol/L, sữa tươi có pH $=6{,}6$. Tính pH của nước chanh và $[\text H^+]$ của sữa.
++ Nước chanh:
+&= \text{pH}=-\log(4\cdot10^{-3})=3-\log4\approx2{,}4
++ Sữa tươi:
+&= [\text H^+]=10^{-6{,}6}\approx2{,}5\cdot10^{-7}
++! Nước chanh có pH khoảng 2,4. Nồng độ trong sữa khoảng $2{,}5\cdot10^{-7}$ mol/L.
+@vd | So sánh hai trận động đất | richter
+Độ lớn $M=\log\f A{A_0}$, $A$ là biên độ rung chấn. Trận độ lớn 8 có biên độ gấp mấy lần trận độ lớn 6?
++= A_1=A_0\cdot10^8,\quad A_2=A_0\cdot10^6
++= \f{A_1}{A_2}=10^{8-6}=10^2
++! Gấp 100 lần.
+~ Kéo M từ 6 lên 8. Hỏi thêm: tăng 1 độ thì biên độ gấp mấy?
+@ds
+Cho $a=\log_25$.
++ $\log_220=2+a$ || $20=4\cdot5$.
++ $\log_52=\frac1a$ || Đổi vai trò cơ số.
+- $\log_225=a^2$ || $\log_25^2=2a$.
++ $\log_45=\frac a2$ || $4=2^2$.
+@tk
+## Định nghĩa
+$\log_aM=\alpha\Leftrightarrow a^{\alpha}=M$
+## Tính chất
+Tích thành tổng.
+Thương thành hiệu.
+Mũ đưa ra trước.
+## Đổi cơ số
+$\log_aM=\f{\log_bM}{\log_ba}$
+@bt
+Tính $A=\log_2\f1{16}+\log_{\sqrt3}9-\ln e^2$.
+Tính $B=\log_315+\log_318-\log_310$.
+Cho $\log2=a$, $\log3=b$. Tính $\log_615$ theo $a$, $b$.
+Mức cường độ âm $L=10\log\f I{10^{-12}}$ (dB). Tính $L$ khi $I=10^{-5}$ W/m² (tiếng xe cộ).
+@cb
+$\log_2\f1{16}=\log_22^{-4}=-4$;;$\log_{\sqrt3}9=\log_{3^{1/2}}3^2=4$;;$\ln e^2=2$;;$A=-4+4-2$ || $A=-2$
+$B=\log_3\f{15\cdot18}{10}=\log_327$ || $B=3$
+$\log_615=\f{\log15}{\log6}$;;$\log6=\log2+\log3=a+b$;;$\log15=\log\f{30}2=\log3+\log10-\log2=b+1-a$ || $\log_615=\f{b+1-a}{a+b}$
+$L=10\log\f{10^{-5}}{10^{-12}}=10\log10^7$;;$L=10\cdot7$ || $70$ dB
+## 11-20 | Hàm số mũ và hàm số lôgarit | y = aˣ
+@bia
+Hai đồ thị soi gương nhau qua đường thẳng $y=x$.
+@mt | Học xong bài này em làm được
+- Nhận biết hàm số mũ, hàm số lôgarit, tìm tập xác định.
+- Vẽ và đọc đồ thị, nêu tính đồng biến, nghịch biến.
+- Mô tả sự tăng trưởng, suy giảm trong thực tế.
+@kt | Ôn lại
+$2^{-1}$, $2^0$, $2^3$ || $\f12$, $1$, $8$
+$\log_21$, $\log_28$ || $0$, $3$
+$\log_2(-4)$ || Không có nghĩa
+$0{,}5^2$ và $0{,}5^3$, số nào lớn hơn? || $0{,}5^2$
+@kd | Vi khuẩn sinh sôi | gd f=2^x; tt=0
+Một con vi khuẩn cứ 20 phút tách đôi.
+? Sau 1 giờ, 3 giờ, 10 giờ có bao nhiêu con?
++ ⟦Giờ|1|3|10//Số con|$2^3=8$|$2^9=512$|$2^{30}\approx1$ tỉ⟧
++! Hàm số có biến nằm ở <b>số mũ</b>: $y=2^x$.
+@1 | Hàm số mũ $y=a^x$ | mulog
+Với $a>0$, $a\ne1$:
++- Tập xác định $\R$, tập giá trị $(0;+\infty)$.
++- $a>1$: đồng biến. $0<a<1$: nghịch biến.
++- Đồ thị qua $(0;1)$ và $(1;a)$, nằm trên trục $Ox$.
++- Liên tục trên $\R$.
+~ Kéo $a$ từ 2 xuống dưới 1 để thấy đồ thị lật lại.
+@2 | Hàm số lôgarit $y=\log_ax$ | mulog
+Với $a>0$, $a\ne1$:
++- Tập xác định $(0;+\infty)$, tập giá trị $\R$.
++- $a>1$: đồng biến. $0<a<1$: nghịch biến.
++- Đồ thị qua $(1;0)$ và $(a;1)$, nằm bên phải trục $Oy$.
++!! Đồ thị $y=a^x$ và $y=\log_ax$ đối xứng nhau qua đường thẳng $y=x$.
+@nv1 | Tìm tập xác định
+# a) $y=\log_3(2x-5)$
++= 2x-5>0\Leftrightarrow x>\f52
++! $D=\left(\f52;+\infty\right)$
+# b) $y=\ln(4-x^2)$
++= 4-x^2>0\Leftrightarrow-2<x<2
++! $D=(-2;2)$
+# c) $y=\f1{2^x-8}$
++= 2^x\ne8\Leftrightarrow x\ne3
++! $D=\R\setminus\{3\}$
+@v2 | Vẽ đồ thị hàm số mũ | gd f=2^x; g=0.5^x
+Vẽ đồ thị $y=2^x$ và $y=\left(\f12\right)^x$ trên cùng hệ trục. Nhận xét.
++ ⟦$x$|$-2$|$-1$|0|1|2//$2^x$|0,25|0,5|1|2|4//$\left(\f12\right)^x$|4|2|1|0,5|0,25⟧
++ $y=2^x$ đồng biến, $y=\left(\f12\right)^x$ nghịch biến.
++! Hai đồ thị đối xứng nhau qua trục $Oy$.
+@v3 | So sánh nhờ tính đơn điệu
+So sánh: a) $0{,}8^{2{,}1}$ và $0{,}8^{2{,}3}$; b) $\log_35$ và $\log_37$; c) $\log_{0{,}5}3$ và $\log_{0{,}5}4$.
++ a) $y=0{,}8^x$ nghịch biến, $2{,}1<2{,}3$ nên $0{,}8^{2{,}1}>0{,}8^{2{,}3}$.
++ b) $y=\log_3x$ đồng biến, $5<7$ nên $\log_35<\log_37$.
++ c) $y=\log_{0{,}5}x$ nghịch biến, $3<4$ nên $\log_{0{,}5}3>\log_{0{,}5}4$.
+@v4 | Đọc đồ thị
+Đồ thị $y=\log_ax$ đi qua điểm $(8;3)$. Tìm $a$, rồi tính $y$ khi $x=32$.
++= \log_a8=3\Leftrightarrow a^3=8\Leftrightarrow a=2
++= \log_232=5
++! $a=2$; $y=5$
+@sl | Tập xác định
+Hàm số $y=\log_2x^2$ xác định khi $x>0$ vì $\log_2x^2=2\log_2x$.
+---
+Lỗi: chỉ cần $x^2>0$.
+&= x^2>0\Leftrightarrow x\ne0
+& Công thức đúng: $\log_2x^2=2\log_2|x|$.
+@hn
+Hàm số nào nghịch biến trên tập xác định?
+- $y=3^x$
+- $y=\log_5x$
+* $y=\left(\f{\sqrt2}2\right)^x$
+- $y=e^x$
+= $\f{\sqrt2}2\approx0{,}707<1$.
+@ln | Trả lời nhanh
+Tập giá trị của $y=5^x$ || $(0;+\infty)$
+$y=\log x$ cắt $Ox$ tại || $(1;0)$
+Tập xác định của $y=\log_2(x+1)$ || $(-1;+\infty)$
+$y=0{,}3^x$ đồng biến hay nghịch biến? || Nghịch biến
+@vd | Ly cà phê nguội dần | cafe
+Cà phê 90 °C đặt trong phòng 25 °C. Sau $t$ phút, nhiệt độ là $T(t)=25+65e^{-0{,}05t}$ (°C). Tính nhiệt độ sau 10 phút, 30 phút. Về lâu dài thì sao?
++= T(10)=25+65e^{-0{,}5}\approx64{,}4
++= T(30)=25+65e^{-1{,}5}\approx39{,}5
++ Khi $t$ rất lớn, $e^{-0{,}05t}$ gần 0.
++! 64,4 °C; 39,5 °C; cuối cùng bằng nhiệt độ phòng 25 °C.
+@ds
+Cho hàm số $y=\log_2(x-1)$.
++ Tập xác định là $(1;+\infty)$. || $x-1>0$.
++ Hàm số đồng biến trên $(1;+\infty)$. || Cơ số 2 lớn hơn 1.
+- Đồ thị đi qua $(1;0)$. || Không xác định tại 1. Đồ thị qua $(2;0)$.
++ Đồ thị đi qua $(5;2)$. || $\log_24=2$.
+@tk
+## $y=a^x$
+$D=\R$, luôn dương.
+Qua $(0;1)$.
+## $y=\log_ax$
+$D=(0;+\infty)$
+Qua $(1;0)$.
+## Đơn điệu
+$a>1$: đồng biến.
+$0<a<1$: nghịch biến.
+@bt
+Tìm tập xác định của $y=\log_{0{,}5}(x^2-3x+2)$.
+Vẽ đồ thị $y=\log_2x$ nhờ bảng giá trị.
+Tìm $a$ để đồ thị $y=a^x$ đi qua $A\left(-2;\f19\right)$.
+Dân số Việt Nam năm 2023 khoảng 100,3 triệu người. Giả sử tăng 0,8% mỗi năm, viết hàm số và ước tính dân số năm 2030.
+@cb
+Điều kiện: $x^2-3x+2>0$.;;$(x-1)(x-2)>0\Leftrightarrow x<1$ hoặc $x>2$. || $D=(-\infty;1)\cup(2;+\infty)$
+Lập bảng giá trị:;;⟦$x$|$\f14$|$\f12$|1|2|4|8//$\log_2x$|$-2$|$-1$|0|1|2|3⟧;;Vẽ các điểm rồi nối bằng đường cong trơn, luôn đi lên, không cắt $Oy$. || Đồ thị qua $(1;0)$, $(2;1)$, $(4;2)$.
+$a^{-2}=\f19\Leftrightarrow\f1{a^2}=\f19\Leftrightarrow a^2=9$;;Vì $a>0$ nên $a=3$. || $a=3$
+$P(t)=100{,}3\cdot1{,}008^t$ (triệu người), $t$ là số năm kể từ 2023.;;Năm 2030 ứng với $t=7$.;;$P(7)=100{,}3\cdot1{,}008^7\approx106{,}1$ || Khoảng 106,1 triệu người.
+## 11-21 | Phương trình, bất phương trình mũ và lôgarit | aˣ = b
+@bia
+Bao lâu thì tiền gấp đôi? Bao lâu thì cà phê vừa uống?
+@mt | Học xong bài này em làm được
+- Giải phương trình, bất phương trình mũ dạng cơ bản và đưa về cùng cơ số.
+- Giải phương trình, bất phương trình lôgarit, có đặt điều kiện.
+- Giải bài toán thực tế về thời gian tăng trưởng, suy giảm.
+@kt | Ôn lại
+$2^x=32$ || $x=5$
+$\log_3x=2$ || $x=9$
+Điều kiện của $\log_2(x-1)$ || $x>1$
+$y=0{,}5^x$ đồng biến hay nghịch biến? || Nghịch biến
+@kd | Bao giờ tiền gấp đôi? | gapdoi
+Gửi 100 triệu đồng, lãi 6% mỗi năm, nhập lãi vào gốc.
+? Sau bao nhiêu năm thì có 200 triệu?
++= 100\cdot1{,}06^x=200\Leftrightarrow1{,}06^x=2
++! Ẩn nằm ở số mũ: cần dùng lôgarit.
+~ Kéo mức lãi. Mẹo nhẩm: số năm gần bằng 72 chia cho lãi suất.
+@1 | Phương trình mũ
+!! $a^x=b$ $(a>0,\ a\ne1)$:<br>$b>0$: $x=\log_ab$. $\quad b\le0$: vô nghiệm.
++!! Cùng cơ số: $a^{u(x)}=a^{v(x)}\Leftrightarrow u(x)=v(x)$
++# Trả lời bài toán gửi tiền
++= 1{,}06^x=2\Leftrightarrow x=\log_{1{,}06}2\approx11{,}9
++! Sau 12 năm.
+@nv1 | Giải phương trình mũ
+# a) $2^{x^2-3x}=16$
++= 2^{x^2-3x}=2^4\Leftrightarrow x^2-3x-4=0
++! $x=-1$ hoặc $x=4$
+# b) $9^x-4\cdot3^x+3=0$
++ Đặt $t=3^x$, $t>0$:
++= t^2-4t+3=0\Leftrightarrow t=1\ \text{hoặc}\ t=3
++! $x=0$ hoặc $x=1$
+# c) $5^{x+1}=7$
++= x+1=\log_57
++! $x=\log_57-1$
+@2 | Phương trình lôgarit
+!! $\log_ax=b\Leftrightarrow x=a^b$
++!! $\log_au(x)=\log_av(x)\Leftrightarrow\he{u(x)=v(x)\\u(x)>0}$ (hoặc $v(x)>0$)
++% Luôn đặt điều kiện <b>trước</b>, đối chiếu <b>sau</b>.
+@v2 | Giải phương trình lôgarit
+Giải $\log_2(x-1)+\log_2(x+1)=3$.
++ Điều kiện: $\he{x-1>0\\x+1>0}\Leftrightarrow x>1$.
++= \log_2[(x-1)(x+1)]=3\Leftrightarrow x^2-1=8
++= x^2=9\Leftrightarrow x=3\ \text{hoặc}\ x=-3
++ Đối chiếu điều kiện: loại $x=-3$.
++! $x=3$
+@3 | Bất phương trình mũ và lôgarit
+⟦|$a>1$|$0<a<1$//$a^{u}>a^{v}$|$u>v$|$u<v$//$\log_au>\log_av$|$u>v>0$|$0<u<v$⟧
++% Cơ số nhỏ hơn 1: đổi chiều. Lôgarit: nhớ điều kiện dương.
++ $a^x>b$ với $b\le0$: đúng với mọi $x$.
+@nv3 | Giải bất phương trình
+# a) $\left(\f12\right)^{x-1}>4$
++= \left(\f12\right)^{x-1}>\left(\f12\right)^{-2}
++ Cơ số $\f12<1$ nên $x-1<-2$.
++! $x<-1$
+# b) $\log_{0{,}5}(2x-1)\ge-2$
++ Điều kiện $x>\f12$.
++= 2x-1\le0{,}5^{-2}=4\Leftrightarrow x\le\f52
++! $\f12<x\le\f52$
+@v4 | Bất phương trình lôgarit hai vế
+Giải $\log_3(x+2)<\log_3(4x-1)$.
++ Điều kiện: $\he{x+2>0\\4x-1>0}\Leftrightarrow x>\f14$.
++ Cơ số $3>1$ nên giữ chiều:
++= x+2<4x-1\Leftrightarrow3x>3\Leftrightarrow x>1
++ Kết hợp với điều kiện $x>\f14$.
++! $x>1$
+@sl | Quên điều kiện
+Giải $\log_2x<3$.
+= x<2^3=8
+Nghiệm: $x<8$.
+---
+Lỗi: thiếu điều kiện $x>0$.
+&! $0<x<8$
+@hn
+Tập nghiệm của $0{,}3^{x}\le0{,}3^{2}$ là
+- $(-\infty;2]$
+* $[2;+\infty)$
+- $(2;+\infty)$
+- $(0;2]$
+= Cơ số $0{,}3<1$ nên đổi chiều: $x\ge2$.
+@ln | Giải nhanh
+$3^x=\f19$ || $x=-2$
+$\log_5x=-1$ || $x=\f15$
+$2^x>8$ || $x>3$
+$\log x\ge2$ || $x\ge100$
+$4^x=-1$ || Vô nghiệm
+@vd | Đợi bao lâu để uống cà phê? | cafe
+Cà phê có nhiệt độ $T(t)=25+65e^{-0{,}05t}$ (°C) sau $t$ phút. Uống ngon nhất ở 40 °C. Phải đợi bao lâu?
++= 25+65e^{-0{,}05t}=40\Leftrightarrow e^{-0{,}05t}=\f{15}{65}=\f3{13}
++= -0{,}05t=\ln\f3{13}\Leftrightarrow t=20\ln\f{13}3
++! $t\approx29{,}3$ phút
+@vd | Cổ vật bao nhiêu tuổi? | phanra
+Mẫu gỗ còn $60\%$ lượng cacbon 14, chu kì bán rã 5730 năm. Tính tuổi của mẫu gỗ.
++= \left(\f12\right)^{\frac t{5730}}=0{,}6
++= \f t{5730}=\log_{\frac12}0{,}6\approx0{,}737
++= t\approx5730\cdot0{,}737\approx4223
++! Khoảng 4200 năm tuổi.
+@ds
+Xét bất phương trình $\log_2(x-3)\le1$.
++ Điều kiện $x>3$. || $x-3>0$.
+- Tập nghiệm là $(-\infty;5]$. || Thiếu điều kiện.
++ Tập nghiệm là $(3;5]$. || $x-3\le2$ và $x>3$.
++ Có đúng 2 nghiệm nguyên. || $x=4$, $x=5$.
+@tk
+## Phương trình mũ
+Cùng cơ số, đặt ẩn phụ, lấy lôgarit.
+## Phương trình lôgarit
+Điều kiện, giải, đối chiếu.
+## Bất phương trình
+Cơ số nhỏ hơn 1 thì đổi chiều.
+@bt
+Giải $4^x-5\cdot2^x+4=0$.
+Giải $\log_3(x+6)+\log_3(x-2)=2$.
+Giải $\left(\f13\right)^{x^2-2x}\ge\f1{27}$.
+Một khu rừng có 5000 m³ gỗ, tăng 4% mỗi năm. Sau ít nhất bao nhiêu năm thì có trên 8000 m³?
+@cb
+Đặt $t=2^x$, $t>0$. Phương trình thành $t^2-5t+4=0$.;;$t=1$ hoặc $t=4$ (đều thỏa mãn $t>0$).;;$2^x=1\Leftrightarrow x=0;\quad2^x=4\Leftrightarrow x=2$ || $x=0$ hoặc $x=2$
+Điều kiện: $x>2$.;;$\log_3[(x+6)(x-2)]=2\Leftrightarrow(x+6)(x-2)=9$;;$x^2+4x-21=0\Leftrightarrow x=3$ hoặc $x=-7$.;;Đối chiếu $x>2$: loại $x=-7$. || $x=3$
+$\left(\f13\right)^{x^2-2x}\ge\left(\f13\right)^3$;;Cơ số $\f13<1$ nên $x^2-2x\le3$.;;$x^2-2x-3\le0\Leftrightarrow-1\le x\le3$ || $S=[-1;3]$
+Sau $n$ năm: $5000\cdot1{,}04^n$ (m³).;;$5000\cdot1{,}04^n>8000\Leftrightarrow1{,}04^n>1{,}6$;;$n>\log_{1{,}04}1{,}6\approx11{,}98$ || Sau ít nhất 12 năm.
+### Toán 11 · Chương VII. Quan hệ vuông góc trong không gian
+## 11-22 | Hai đường thẳng vuông góc | a ⟂ b
+@bia
+Hai đường thẳng không cắt nhau vẫn có thể vuông góc.
+@mt | Học xong bài này em làm được
+- Xác định và tính góc giữa hai đường thẳng trong không gian.
+- Chứng minh hai đường thẳng vuông góc.
+@kt | Ôn lại
+Định lí cosin tính cạnh $a$ || $a^2=b^2+c^2-2bc\cos A$
+Đường chéo hình vuông cạnh $a$ || $a\sqrt2$
+Hai đường chéo hình thoi || Vuông góc với nhau
+Hai đường thẳng chéo nhau có điểm chung không? || Không
+@kd | Cầu và đường tạo góc bao nhiêu? | gocdt
+Cầu vượt ở trên cao, con đường ở dưới, không cắt nhau.
+? Làm sao nói được góc giữa cầu và đường?
++ Hạ cầu xuống mặt đất theo phương song song, rồi đo góc.
++! Dời song song không làm thay đổi hướng.
+~ Kéo "Nâng b" về 0 để thấy hai đường cắt nhau, góc không đổi.
+@1 | Góc giữa hai đường thẳng | gocdt
+!! Góc giữa $a$ và $b$ là góc giữa $a'$ và $b'$ cùng đi qua một điểm, với $a'\parallel a$, $b'\parallel b$.
++- Kí hiệu $(a,b)$. Luôn có $0^\circ\le(a,b)\le90^\circ$.
++- Thường lấy điểm đó trên $a$, chỉ dời $b$.
++- $a\parallel b$ hoặc trùng nhau: góc $0^\circ$.
+@1 | Hai đường thẳng vuông góc
+!! $a\perp b\Leftrightarrow(a,b)=90^\circ$
++- Vuông góc có thể cắt nhau hoặc chéo nhau.
++!! $a\parallel b$ và $c\perp a$ thì $c\perp b$.
++% Trong không gian, hai đường cùng vuông góc với đường thứ ba <b>chưa chắc</b> song song.
+@v1 | Tính góc trong hình lập phương | haidt
+Hình lập phương $ABCD.A'B'C'D'$. Tính góc giữa: a) $AB$ và $CC'$; b) $AB$ và $B'D'$; c) $A'B$ và $B'D'$.
++ a) $CC'\parallel BB'$ nên $(AB,CC')=(AB,BB')=90^\circ$.
++ b) $B'D'\parallel BD$ nên $(AB,B'D')=(AB,BD)=45^\circ$.
++ c) $B'D'\parallel BD$ nên $(A'B,B'D')=(A'B,BD)$. Tam giác $A'BD$ có ba cạnh đều là đường chéo mặt nên đều.
++! $90^\circ$; $45^\circ$; $60^\circ$
+@pp | Tính góc giữa hai đường thẳng chéo nhau
+!! <b>Bước 1.</b> Chọn điểm thuận lợi, dời song song để được hai đường cắt nhau.
++!! <b>Bước 2.</b> Tìm tam giác chứa góc đó, tính các cạnh.
++!! <b>Bước 3.</b> Dùng tỉ số lượng giác hoặc định lí cosin.
++% Được góc tù thì lấy góc bù.
+@v2 | Dùng đường trung bình | dtb
+Tứ diện $ABCD$ có $AD=BC=2a$. $M$, $N$, $R$ là trung điểm $AB$, $AC$, $DB$; $NR=a\sqrt3$. Tính góc giữa $AD$ và $BC$.
++ $MN\parallel BC$, $MN=\f12BC=a$. $MR\parallel AD$, $MR=\f12AD=a$.
++ Vậy $(AD,BC)=(MR,MN)$.
++= \cos\widehat{RMN}=\f{a^2+a^2-3a^2}{2a\cdot a}=-\f12\Rightarrow\widehat{RMN}=120^\circ
++! $(AD,BC)=180^\circ-120^\circ=60^\circ$
+@v3 | Chứng minh vuông góc
+Hình chóp $S.ABC$ có $SA=SB$, $CA=CB$. Chứng minh $SC\perp AB$.
++ Gọi $M$ là trung điểm $AB$. Dùng tích vô hướng:
++= \vt{SC}\cdot\vt{AB}=(\vt{SM}+\vt{MC})\cdot\vt{AB}
++ $SA=SB$ nên $SM\perp AB$; $CA=CB$ nên $CM\perp AB$.
++= \vt{SC}\cdot\vt{AB}=0+0=0
++! $SC\perp AB$
+@sl | Kết luận góc tù
+Tính được $\widehat{RMN}=120^\circ$ nên góc giữa hai đường thẳng là $120^\circ$.
+---
+Lỗi: góc giữa hai đường thẳng không quá $90^\circ$.
+&! Góc giữa hai đường thẳng là $180^\circ-120^\circ=60^\circ$.
+@hn
+Hình lập phương $ABCD.A'B'C'D'$. Góc giữa $AC$ và $B'D'$ bằng
+- $45^\circ$
+- $60^\circ$
+* $90^\circ$
+- $30^\circ$
+= $B'D'\parallel BD$ mà $AC\perp BD$.
+@ln | Hình lập phương: góc giữa hai đường
+$AD$ và $A'B'$ || $90^\circ$
+$AB$ và $C'D'$ || $0^\circ$
+$AD'$ và $BC$ || $45^\circ$
+$AD'$ và $CD'$ || $60^\circ$
+@vd | Cột điện và dây điện | cotdien
+Cột điện dựng thẳng đứng trên mặt đất nằm ngang. Dây căng ngang giữa hai đỉnh cột, song song với đoạn nối hai chân cột. Giải thích vì sao cột vuông góc với dây.
++ Gọi $d$ là dây điện, $c$ là cột, $m$ là đường nối hai chân cột.
++ Cột thẳng đứng nên $c\perp m$.
++ $d\parallel m$.
++! $c\perp d$
+@ds
+Trong không gian:
++ Hai đường thẳng vuông góc có thể chéo nhau. || Ví dụ $AB$ và $CC'$.
+- $a\perp c$, $b\perp c$ thì $a\parallel b$. || Ba cạnh chung đỉnh của hình hộp.
++ $a\parallel b$, $c\perp a$ thì $c\perp b$. || Tính chất.
+- Góc giữa hai đường thẳng có thể bằng $135^\circ$. || Tối đa $90^\circ$.
+@tk
+## Góc
+Dời song song về một điểm.
+Từ $0^\circ$ đến $90^\circ$.
+## Vuông góc
+Góc $90^\circ$, cắt hoặc chéo.
+## Công cụ
+Đường trung bình, định lí cosin, tích vô hướng.
+@bt
+Hình chóp $S.ABCD$ đáy hình thoi, $M$, $N$ là trung điểm $SA$, $SC$. Chứng minh $MN\perp BD$.
+Hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, tất cả cạnh bên bằng $a$. Tính góc giữa $SA$ và $CD$.
+Tứ diện đều $ABCD$. Chứng minh $AB\perp CD$.
+@cb
+$MN$ là đường trung bình của tam giác $SAC$ nên $MN\parallel AC$.;;$ABCD$ là hình thoi nên $AC\perp BD$. || $MN\perp BD$, điều phải chứng minh.
+$CD\parallel AB$ nên $(SA,CD)=(SA,AB)=\widehat{SAB}$.;;Tam giác $SAB$ có $SA=SB=AB=a$ nên là tam giác đều. || $60^\circ$
+Gọi $M$ là trung điểm $CD$.;;Tam giác $ACD$, $BCD$ đều nên $AM\perp CD$, $BM\perp CD$.;;$\vt{AB}\cdot\vt{CD}=(\vt{AM}+\vt{MB})\cdot\vt{CD}=0+0=0$ || $AB\perp CD$, điều phải chứng minh.
+## 11-23 | Đường thẳng vuông góc với mặt phẳng | d ⟂ (P)
+@bia
+Cột cờ đứng thẳng: vuông góc với mọi đường kẻ trên sân.
+@mt | Học xong bài này em làm được
+- Chứng minh đường thẳng vuông góc với mặt phẳng.
+- Dùng tính chất để chứng minh hai đường thẳng vuông góc.
+- Nhớ liên hệ giữa song song và vuông góc.
+@kt | Ôn lại
+Góc giữa hai đường vuông góc || $90^\circ$
+Hai đường chéo hình vuông || Vuông góc, bằng nhau
+Tam giác cân: trung tuyến ứng với đáy || Cũng là đường cao
+Hai đường cắt nhau xác định gì? || Một mặt phẳng
+@kd | Dựng cột cờ sao cho thẳng? | cotco
+Người thợ dùng thước ê ke kiểm tra cột với mặt sân.
+? Chỉ kiểm tra với <b>một</b> đường trên sân đã đủ chưa?
++ Chưa: cột vẫn có thể nghiêng sang hướng khác.
++! Kiểm tra với <b>hai</b> đường cắt nhau là đủ.
+~ Bấm hai nút để so sánh, xoay hình để thấy cột nghiêng.
+@1 | Định nghĩa và điều kiện | sav
+!! $d\perp(P)$ nếu $d$ vuông góc với <b>mọi</b> đường thẳng nằm trong $(P)$.
++!! <b>Điều kiện.</b> $d$ vuông góc với hai đường thẳng <b>cắt nhau</b> trong $(P)$ thì $d\perp(P)$.
++= \left.\begin{aligned}d\perp a,\ d\perp b\\a,b\subset(P)\\a\cap b=I\end{aligned}\right\}\Rightarrow d\perp(P)
+@v1 | Chứng minh đường vuông góc mặt | savBC
+Hình chóp $S.ABCD$ đáy hình vuông, $SA\perp(ABCD)$. Chứng minh $BC\perp(SAB)$.
++ $ABCD$ là hình vuông nên $BC\perp AB$.
++ $SA\perp(ABCD)$, $BC\subset(ABCD)$ nên $BC\perp SA$.
++ $SA$ và $AB$ cắt nhau tại $A$, cùng nằm trong $(SAB)$.
++! $BC\perp(SAB)$
++ Suy ra $BC\perp SB$: tam giác $SBC$ vuông tại $B$.
+@v2 | Dùng kết quả trước | savAH
+Với hình chóp trên, kẻ $AH\perp SB$ tại $H$. Chứng minh $AH\perp(SBC)$.
++ $BC\perp(SAB)$ và $AH\subset(SAB)$ nên $BC\perp AH$.
++ Theo cách dựng, $AH\perp SB$.
++ $SB$ và $BC$ cắt nhau tại $B$, cùng nằm trong $(SBC)$.
++! $AH\perp(SBC)$
+~ Kết quả này dùng lại nhiều lần khi tính khoảng cách.
+@2 | Tính chất
+!! Qua một điểm có đúng một đường thẳng vuông góc với mặt phẳng cho trước.
++!! Qua một điểm có đúng một mặt phẳng vuông góc với đường thẳng cho trước.
++!! <b>Mặt phẳng trung trực</b> của đoạn $AB$: qua trung điểm và vuông góc với $AB$. Gồm các điểm cách đều $A$ và $B$.
+@3 | Liên hệ giữa song song và vuông góc
+!! $a\parallel b$, $(P)\perp a$ thì $(P)\perp b$.
++!! $a\perp(P)$, $b\perp(P)$, $a\ne b$ thì $a\parallel b$.
++!! $(P)\parallel(Q)$, $a\perp(P)$ thì $a\perp(Q)$.
++!! $(P)\perp a$, $(Q)\perp a$, $(P)\ne(Q)$ thì $(P)\parallel(Q)$.
++ Hình ảnh: các cột nhà song song nhau, các sàn nhà song song nhau.
+@v3 | Hình chóp có các cạnh bên bằng nhau | chopgt
+Hình chóp $S.ABCD$ đáy hình thoi tâm $O$, $SA=SC$, $SB=SD$. Chứng minh $SO\perp(ABCD)$ và $AC\perp(SBD)$.
++ Tam giác $SAC$ cân tại $S$, $O$ là trung điểm $AC$: $SO\perp AC$.
++ Tam giác $SBD$ cân tại $S$, $O$ là trung điểm $BD$: $SO\perp BD$.
++ $AC\cap BD=O$ nên $SO\perp(ABCD)$.
++ $AC\perp BD$ (hình thoi), $AC\perp SO$, $BD\cap SO=O$.
++! $SO\perp(ABCD)$ và $AC\perp(SBD)$
+@sl | Hai đường không cắt nhau
+$d\perp AB$ và $d\perp CD$ với $ABCD$ là hình bình hành nên $d\perp(ABCD)$.
+---
+Lỗi: $AB\parallel CD$, không cắt nhau.
+& Cần thêm một đường nữa, chẳng hạn $d\perp AD$.
+@hn
+Hình chóp $S.ABC$ có $SA\perp(ABC)$, tam giác $ABC$ vuông tại $B$. Khẳng định nào sai?
+- $SA\perp BC$
+- $BC\perp(SAB)$
+- $BC\perp SB$
+* $AC\perp SB$
+= $AC$ không vuông góc với $AB$ nên không vuông góc với $(SAB)$.
+@ln | Hình chóp $S.ABCD$, đáy vuông, $SA\perp(ABCD)$
+$CD$ vuông góc mặt phẳng nào? || $(SAD)$
+$BD$ vuông góc mặt phẳng nào? || $(SAC)$
+Tam giác $SCD$ vuông tại đâu? || $D$
+$SA$ và $BD$ || Vuông góc
+@vd | Dựng cột cờ thẳng đứng | cotco
+Cột cờ cao 8 m. Từ đỉnh $S$ căng hai dây dài 10 m xuống hai điểm $A$, $B$ trên sân, cách chân cột $O$ đúng 6 m ($O$, $A$, $B$ không thẳng hàng). Cột có vuông góc với sân không?
++= SO^2+OA^2=8^2+6^2=100=SA^2
++ Theo Pythagore đảo: $SO\perp OA$. Tương tự $SO\perp OB$.
++ $OA$, $OB$ cắt nhau, cùng nằm trên mặt sân.
++! Cột cờ vuông góc với mặt sân.
+~ Thợ xây vẫn dùng bộ số 3, 4, 5 để kiểm tra góc vuông.
+@ds
+Cho $SA\perp(ABC)$, $ABC$ là tam giác đều.
++ $SA\perp AB$ và $SA\perp AC$ || $AB$, $AC$ nằm trong $(ABC)$.
+- $BC\perp(SAB)$ || $BC$ không vuông góc $AB$.
++ $BC\perp(SAM)$ với $M$ là trung điểm $BC$. || $BC\perp AM$, $BC\perp SA$.
++ $SB=SC$ || Hai tam giác vuông $SAB$, $SAC$ bằng nhau.
+@tk
+## Chứng minh $d\perp(P)$
+Vuông góc hai đường cắt nhau trong $(P)$.
+## Dùng $d\perp(P)$
+Suy ra $d$ vuông góc mọi đường trong $(P)$.
+## Liên hệ
+Cùng vuông góc một mặt phẳng thì song song.
+@bt
+Hình chóp $S.ABC$ có $SA\perp(ABC)$, tam giác $ABC$ cân tại $A$, $M$ là trung điểm $BC$. Chứng minh $BC\perp(SAM)$.
+Hình chóp $S.ABCD$ đáy hình vuông, $SA\perp(ABCD)$. Kẻ $AH\perp SB$, $AK\perp SD$. Chứng minh $SC\perp(AHK)$.
+Tứ diện $OABC$ có $OA$, $OB$, $OC$ đôi một vuông góc. Chứng minh $OA\perp BC$.
+@cb
+Tam giác $ABC$ cân tại $A$ nên trung tuyến $AM\perp BC$.;;$SA\perp(ABC)$ nên $SA\perp BC$.;;$SA\cap AM=A$. || $BC\perp(SAM)$, điều phải chứng minh.
+Theo ví dụ 2: $AH\perp(SBC)$ nên $AH\perp SC$.;;Tương tự $CD\perp(SAD)$ nên $CD\perp AK$, mà $AK\perp SD$, suy ra $AK\perp(SCD)$, do đó $AK\perp SC$.;;$AH\cap AK=A$. || $SC\perp(AHK)$, điều phải chứng minh.
+$OA\perp OB$ và $OA\perp OC$.;;$OB\cap OC=O$ nên $OA\perp(OBC)$.;;$BC\subset(OBC)$. || $OA\perp BC$, điều phải chứng minh.
+## 11-24 | Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng | góc φ
+@bia
+Đặt thang dốc bao nhiêu thì an toàn?
+@mt | Học xong bài này em làm được
+- Xác định hình chiếu vuông góc của điểm, đường thẳng.
+- Dùng định lí ba đường vuông góc.
+- Tính góc giữa đường thẳng và mặt phẳng.
+@kt | Ôn lại
+$d\perp(P)$ cần mấy đường? || Hai đường cắt nhau trong $(P)$
+Tam giác vuông: $\tan$ góc nhọn || Đối chia kề
+$\tan\varphi=1$, $\tan\varphi=\sqrt3$ || $45^\circ$, $60^\circ$
+Phép chiếu song song giữ nguyên gì? || Thẳng hàng, song song, tỉ số
+@kd | Đặt thang thế nào cho an toàn? | thang3
+Thang dài 5 m dựa vào tường. Người ta khuyên góc với mặt đất khoảng $75^\circ$.
+? Chân thang cách tường bao nhiêu?
++ Góc quá nhỏ: dễ trượt. Góc quá lớn: dễ đổ ngửa.
++! Góc giữa thang và mặt đất là góc giữa thang và <b>hình chiếu</b> của nó trên mặt đất.
+~ Kéo chân thang, cho học sinh đọc góc.
+@1 | Phép chiếu vuông góc
+!! Phép chiếu song song theo phương vuông góc với $(P)$ gọi là phép chiếu vuông góc lên $(P)$.
++- $H$ là hình chiếu của $M$ trên $(P)$ nếu $MH\perp(P)$, $H\in(P)$.
++- Hình chiếu của đường thẳng $d$ (không vuông góc $(P)$) là đường thẳng $d'$ qua hình chiếu của hai điểm trên $d$.
+@1 | Định lí ba đường vuông góc | savgoc
+!! $a$ không vuông góc $(P)$, $a'$ là hình chiếu của $a$ trên $(P)$, $b\subset(P)$. Khi đó:<br>$b\perp a\Leftrightarrow b\perp a'$
++# Ví dụ. $SA\perp(ABCD)$, $ABCD$ là hình vuông
++ $SC$ có hình chiếu $AC$ trên đáy. $BD\perp AC$.
++! $BD\perp SC$
+@2 | Góc giữa đường thẳng và mặt phẳng | nghieng
+!! $d\perp(P)$: góc bằng $90^\circ$.<br>$d$ không vuông góc $(P)$: góc giữa $d$ và hình chiếu $d'$ của nó trên $(P)$.
++- Luôn từ $0^\circ$ đến $90^\circ$.
++ Hình bên: dốc $AM$ có hình chiếu $AH$, góc là $\widehat{MAH}$.
+~ Kéo góc nghiêng của tấm ván.
+@pp | Ba bước tính góc giữa $d$ và $(P)$
+!! <b>Bước 1.</b> Tìm giao điểm $A$ của $d$ và $(P)$.
++!! <b>Bước 2.</b> Lấy $M\in d$, tìm hình chiếu $H$ của $M$ trên $(P)$.
++!! <b>Bước 3.</b> Góc cần tìm là $\widehat{MAH}$, tính trong tam giác vuông $MHA$.
+@v1 | Góc giữa cạnh bên và đáy | savgoc
+Hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA\perp(ABCD)$, $SA=a\sqrt2$. Tính góc giữa $SC$ và $(ABCD)$.
++ $SC\cap(ABCD)=C$. $SA\perp(ABCD)$ nên hình chiếu của $SC$ là $AC$.
++ Góc cần tìm là $\widehat{SCA}$.
++= AC=a\sqrt2,\quad\tan\widehat{SCA}=\f{SA}{AC}=\f{a\sqrt2}{a\sqrt2}=1
++! $(SC,(ABCD))=45^\circ$
+@v2 | Góc với mặt bên | savBC
+Với hình chóp trên, tính góc giữa $SC$ và $(SAB)$.
++ $SC\cap(SAB)=S$. $CB\perp(SAB)$ nên hình chiếu của $C$ là $B$.
++ Góc cần tìm là $\widehat{CSB}$.
++= SB=\sqrt{SA^2+AB^2}=\sqrt{2a^2+a^2}=a\sqrt3
++= \tan\widehat{CSB}=\f{BC}{SB}=\f a{a\sqrt3}=\f1{\sqrt3}
++! $(SC,(SAB))=30^\circ$
+@v3 | Góc trong hình chóp đều | chopgt
+Hình chóp $S.ABCD$ có đáy hình vuông cạnh $a$, các cạnh bên bằng $a$. Tính góc giữa $SA$ và $(ABCD)$.
++ $SO\perp(ABCD)$ nên hình chiếu của $SA$ là $OA$. Góc là $\widehat{SAO}$.
++= OA=\f{a\sqrt2}2,\quad\cos\widehat{SAO}=\f{OA}{SA}=\f{\sqrt2}2
++! $(SA,(ABCD))=45^\circ$
+@sl | Nhầm góc
+$SA\perp(ABCD)$. Góc giữa $SB$ và $(ABCD)$ là $\widehat{BSA}$.
+---
+Lỗi: đỉnh của góc phải là giao điểm của $SB$ với đáy.
+& Giao điểm là $B$, hình chiếu là $AB$.
+&! Góc đúng là $\widehat{SBA}$.
+@hn
+$SA\perp(ABC)$. Góc giữa $SC$ và $(ABC)$ là
+- $\widehat{SCB}$
+* $\widehat{SCA}$
+- $\widehat{CSA}$
+- $\widehat{SAC}$
+= Hình chiếu của $S$ là $A$, giao điểm là $C$.
+@ln | Hình lập phương cạnh $a$
+Góc giữa $A'B$ và $(ABCD)$ || $45^\circ$
+Góc giữa $AA'$ và $(ABCD)$ || $90^\circ$
+$\tan$ góc giữa $AC'$ và $(ABCD)$ || $\f1{\sqrt2}$
+Góc giữa $A'C'$ và $(ABCD)$ || $0^\circ$
+@vd | Đặt thang an toàn | thang3
+Thang dài 5 m. Để góc giữa thang và mặt đất bằng $75^\circ$, chân thang phải cách tường bao nhiêu? Thang lên cao bao nhiêu?
++ Tường vuông góc mặt đất nên hình chiếu của thang là đoạn từ chân thang đến chân tường.
++= d=5\cos75^\circ\approx1{,}29
++= h=5\sin75^\circ\approx4{,}83
++! Chân thang cách tường khoảng 1,3 m, lên cao khoảng 4,8 m.
+~ Quy tắc nhớ: cao 4 phần thì chân cách tường 1 phần.
+@vd | Dốc cho xe lăn | nghieng
+Dốc cho xe lăn có độ cao không quá $\f1{12}$ chiều dài theo phương ngang. Tính góc nghiêng lớn nhất. Bậc thềm cao 0,45 m cần dốc dài bao nhiêu theo phương ngang?
++= \tan\varphi=\f1{12}\Rightarrow\varphi\approx4{,}76^\circ
++= AH=12\cdot0{,}45=5{,}4
++! Góc không quá $4{,}8^\circ$; dốc dài ít nhất 5,4 m theo phương ngang.
+@ds
+$S.ABCD$ đáy hình vuông cạnh $a$, $SA\perp(ABCD)$, $SA=a$.
++ Góc giữa $SB$ và đáy bằng $45^\circ$. || $\tan=\frac aa$.
+- Góc giữa $SC$ và đáy bằng $45^\circ$. || $\tan=\frac1{\sqrt2}$.
++ $BD\perp SC$ || Định lí ba đường vuông góc.
++ Góc giữa $SD$ và $(SAB)$ là $\widehat{DSA}$. || $DA\perp(SAB)$.
+@tk
+## Hình chiếu
+$MH\perp(P)$, $H\in(P)$.
+## Góc
+Giữa $d$ và hình chiếu $d'$.
+Đỉnh góc ở giao điểm.
+## Ba đường vuông góc
+$b\perp a\Leftrightarrow b\perp a'$
+@bt
+$S.ABC$ có $SA\perp(ABC)$, $SA=3$, $ABC$ đều cạnh $\sqrt3$. Tính góc giữa $SB$ và $(ABC)$.
+Hình hộp chữ nhật $AB=3$, $AD=4$, $AA'=5$. Tính góc giữa $AC'$ và $(ABCD)$.
+Hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA\perp(ABCD)$, $SA=a$. Tính góc giữa $SB$ và $(SAC)$.
+@cb
+$SA\perp(ABC)$ nên hình chiếu của $SB$ trên $(ABC)$ là $AB$.;;Góc cần tìm là $\widehat{SBA}$.;;$\tan\widehat{SBA}=\f{SA}{AB}=\f3{\sqrt3}=\sqrt3$ || $60^\circ$
+$CC'\perp(ABCD)$ nên hình chiếu của $AC'$ là $AC$. Góc cần tìm là $\widehat{C'AC}$.;;$AC=\sqrt{3^2+4^2}=5$;;$\tan\widehat{C'AC}=\f{CC'}{AC}=\f55=1$ || $45^\circ$
+Gọi $O=AC\cap BD$. $BO\perp AC$, $BO\perp SA$ nên $BO\perp(SAC)$.;;Hình chiếu của $SB$ trên $(SAC)$ là $SO$. Góc cần tìm là $\widehat{BSO}$.;;$SB=a\sqrt2,\quad BO=\f{a\sqrt2}2$;;$\sin\widehat{BSO}=\f{BO}{SB}=\f12$ || $30^\circ$
+## 11-25 | Hai mặt phẳng vuông góc | (P) ⟂ (Q)
+@bia
+Cánh cửa mở góc nào cũng vuông góc với sàn nhà.
+@mt | Học xong bài này em làm được
+- Xác định góc giữa hai mặt phẳng, góc nhị diện.
+- Chứng minh hai mặt phẳng vuông góc.
+- Nắm tính chất lăng trụ đứng, hình hộp chữ nhật, hình chóp đều.
+@kt | Ôn lại
+Chứng minh $d\perp(P)$ || $d$ vuông góc hai đường cắt nhau trong $(P)$
+Giao tuyến của $(SBC)$ và $(ABC)$ || $BC$
+$SA\perp(ABCD)$, đáy vuông: $BC\perp$? || $(SAB)$
+Góc giữa hai đường thẳng tối đa || $90^\circ$
+@kd | Vì sao cửa mở không quệt sàn? | canhcua
+Bản lề cửa thẳng đứng, vuông góc với sàn.
+? Khi cửa xoay, mặt cửa và mặt sàn tạo góc bao nhiêu?
++! Luôn $90^\circ$, vì mặt cửa luôn chứa bản lề vuông góc với sàn.
+~ Kéo góc mở cửa. Nếu bản lề lắp nghiêng thì mép cửa sẽ quệt sàn.
+@1 | Góc giữa hai mặt phẳng
+!! Góc giữa $(P)$ và $(Q)$ là góc giữa hai đường thẳng $a\perp(P)$, $b\perp(Q)$.
++# Cách xác định khi $(P)\cap(Q)=\Delta$
++- Lấy điểm $O\in\Delta$.
+&- Trong $(P)$ kẻ $a\perp\Delta$ tại $O$, trong $(Q)$ kẻ $b\perp\Delta$ tại $O$.
+&- Góc giữa $(P)$, $(Q)$ là góc giữa $a$ và $b$.
++ $(P)\perp(Q)$ khi góc đó bằng $90^\circ$.
+@2 | Điều kiện hai mặt phẳng vuông góc | canhcua
+!! Mặt phẳng này chứa một đường thẳng vuông góc với mặt phẳng kia thì hai mặt phẳng vuông góc.
++= \left.\begin{aligned}a\subset(P)\\a\perp(Q)\end{aligned}\right\}\Rightarrow(P)\perp(Q)
++!! <b>Tính chất.</b> $(P)\perp(Q)$, $(P)\cap(Q)=\Delta$, $a\subset(P)$, $a\perp\Delta$ thì $a\perp(Q)$.
++!! Hai mặt phẳng cắt nhau cùng vuông góc $(R)$ thì giao tuyến vuông góc $(R)$.
+@v1 | Chứng minh hai mặt phẳng vuông góc | savBC
+Hình chóp $S.ABCD$ đáy hình vuông, $SA\perp(ABCD)$. Chứng minh $(SAB)\perp(SBC)$ và $(SAC)\perp(SBD)$.
++ $BC\perp AB$, $BC\perp SA$ nên $BC\perp(SAB)$.
++ $BC\subset(SBC)$ nên $(SBC)\perp(SAB)$.
++ $BD\perp AC$, $BD\perp SA$ nên $BD\perp(SAC)$.
++ $BD\subset(SBD)$.
++! $(SBD)\perp(SAC)$
+@3 | Góc nhị diện | nhidien
+Hai nửa mặt phẳng chung bờ $a$ tạo thành góc nhị diện.
++!! Lấy $O\in a$, kẻ $Ox\perp a$, $Oy\perp a$ trong hai nửa mặt phẳng. Số đo $\widehat{xOy}$ là <b>số đo góc nhị diện</b>.
++- Kí hiệu $[P,a,Q]$ hoặc $[M,a,N]$.
++- Nhận giá trị từ $0^\circ$ đến $180^\circ$, có thể là góc tù.
+~ Màn hình máy tính xách tay và bàn phím là một góc nhị diện.
+@v2 | Tính góc nhị diện | savnd
+Hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA\perp(ABCD)$, $SA=a$. Tính số đo góc nhị diện $[S,BC,A]$.
++ $BC\perp(SAB)$ nên $BC\perp SB$ và $BC\perp AB$.
++ Góc phẳng nhị diện là $\widehat{SBA}$.
++= \tan\widehat{SBA}=\f{SA}{AB}=\f aa=1
++! $[S,BC,A]=45^\circ$
+@v3 | Góc giữa hai mặt phẳng | savkc
+Hình chóp $S.ABCD$ đáy hình vuông cạnh $a$ tâm $O$, $SA\perp(ABCD)$, $SA=\f{a\sqrt6}2$. Tính góc giữa $(SBD)$ và $(ABCD)$.
++ Giao tuyến là $BD$. $AO\perp BD$. $BD\perp(SAC)$ nên $SO\perp BD$.
++ Góc cần tìm là $\widehat{SOA}$.
++= \tan\widehat{SOA}=\f{SA}{OA}=\f{a\sqrt6}2:\f{a\sqrt2}2=\sqrt3
++! $((SBD),(ABCD))=60^\circ$
+@4 | Các hình đặc biệt
+⟦Hình|Đặc điểm//Lăng trụ đứng|Cạnh bên vuông góc đáy, mặt bên là hình chữ nhật//Lăng trụ đều|Lăng trụ đứng, đáy là đa giác đều//Hình hộp chữ nhật|Sáu mặt là hình chữ nhật//Hình chóp đều|Đáy đa giác đều, các cạnh bên bằng nhau//Hình chóp cụt đều|Phần chóp đều giữa đáy và mặt phẳng song song đáy⟧
++ Hộp chữ nhật kích thước $a$, $b$, $c$: đường chéo $\sqrt{a^2+b^2+c^2}$.
+@v4 | Hình chóp đều | chopgt
+Hình chóp đều $S.ABCD$ có cạnh đáy $2a$, chiều cao $a\sqrt3$. Tính góc giữa mặt bên $(SCD)$ và đáy.
++ Gọi $M$ là trung điểm $CD$. $OM\perp CD$, $SM\perp CD$.
++ Góc cần tìm là $\widehat{SMO}$.
++= OM=a,\quad\tan\widehat{SMO}=\f{SO}{OM}=\f{a\sqrt3}a=\sqrt3
++! $60^\circ$
+@sl | Hai mặt phẳng cùng vuông góc mặt thứ ba
+$(P)\perp(R)$, $(Q)\perp(R)$ nên $(P)\parallel(Q)$.
+---
+Lỗi: $(P)$ và $(Q)$ có thể cắt nhau.
+& Hai bức tường kề nhau cùng vuông góc với sàn nhưng cắt nhau ở góc phòng.
+&! Khi cắt nhau, giao tuyến vuông góc với $(R)$.
+@hn
+$S.ABC$ có $SA\perp(ABC)$, $ABC$ vuông tại $B$. Góc nhị diện $[S,BC,A]$ là
+- $\widehat{SCA}$
+* $\widehat{SBA}$
+- $\widehat{ASB}$
+- $\widehat{SAB}$
+= $BC\perp SB$ và $BC\perp AB$.
+@ln | Trả lời nhanh
+Góc nhị diện giữa hai bức tường kề nhau || $90^\circ$
+Hộp chữ nhật 2, 3, 6: đường chéo || $7$
+$(SAB)$, $(SAC)$ cùng vuông góc $(ABC)$ || $SA\perp(ABC)$
+Mặt bên của lăng trụ đứng là hình gì? || Hình chữ nhật
+@vd | Góc mở màn hình máy tính | nhidien
+Màn hình máy tính xách tay cao 20 cm, bàn phím rộng 20 cm. Khi mở, khoảng cách từ mép trên màn hình đến mép trước bàn phím là 34,6 cm. Tính góc mở.
++ Góc mở là góc phẳng nhị diện $\widehat{AOB}$ với $OA=OB=20$, $AB=34{,}6$.
++= \cos\widehat{AOB}=\f{20^2+20^2-34{,}6^2}{2\cdot20\cdot20}\approx-0{,}496
++! Góc mở khoảng $120^\circ$.
+~ Kéo góc đến 120 độ. Cho học sinh đo máy tính hoặc quyển sách mở.
+@ds
+$S.ABCD$ chóp đều, $O$ là tâm đáy.
++ $(SAC)\perp(ABCD)$ || $(SAC)$ chứa $SO\perp(ABCD)$.
++ $(SAC)\perp(SBD)$ || $AC\perp(SBD)$.
+- $(SAB)\perp(ABCD)$ || Mặt bên nghiêng so với đáy.
++ Các mặt bên tạo với đáy các góc bằng nhau. || Do tính đều.
+@tk
+## Chứng minh
+$a\subset(P)$, $a\perp(Q)$.
+## Góc
+Hai đường cùng vuông góc giao tuyến.
+## Nhị diện
+Từ $0^\circ$ đến $180^\circ$.
+@bt
+$S.ABC$ có $SA\perp(ABC)$, $ABC$ vuông cân tại $B$, $AB=a$, $SA=a\sqrt3$. Tính góc nhị diện $[S,BC,A]$.
+Hình lập phương $ABCD.A'B'C'D'$. Chứng minh $(ACC'A')\perp(BDD'B')$.
+Hình chóp đều $S.ABC$ cạnh đáy $6$, chiều cao $3$. Tính góc giữa mặt bên và mặt đáy.
+@cb
+$BC\perp AB$, $BC\perp SA$ nên $BC\perp(SAB)$, suy ra $BC\perp SB$.;;Góc phẳng nhị diện là $\widehat{SBA}$.;;$\tan\widehat{SBA}=\f{a\sqrt3}a=\sqrt3$ || $60^\circ$
+$AC\perp BD$ (hai đường chéo hình vuông).;;$AC\perp BB'$ vì $BB'\perp(ABCD)$.;;$BD\cap BB'=B$ nên $AC\perp(BDD'B')$.;;$AC\subset(ACC'A')$. || Hai mặt phẳng vuông góc, điều phải chứng minh.
+Gọi $O$ là tâm đáy, $M$ là trung điểm $BC$. $OM\perp BC$, $SM\perp BC$ nên góc là $\widehat{SMO}$.;;$OM=\f13\cdot\f{6\sqrt3}2=\sqrt3$;;$\tan\widehat{SMO}=\f{SO}{OM}=\f3{\sqrt3}=\sqrt3$ || $60^\circ$
+## 11-26 | Khoảng cách | d(M, (P))
+@bia
+Khoảng cách luôn là đoạn ngắn nhất, và đoạn ngắn nhất thì vuông góc.
+@mt | Học xong bài này em làm được
+- Tính khoảng cách từ điểm đến đường thẳng, đến mặt phẳng.
+- Tính khoảng cách giữa các đối tượng song song.
+- Tính khoảng cách giữa hai đường thẳng chéo nhau đơn giản.
+@kt | Ôn lại
+Đường cao $h$ của tam giác vuông cạnh góc vuông $b$, $c$ || $\f1{h^2}=\f1{b^2}+\f1{c^2}$
+Tam giác vuông 3, 4: đường cao || $\f{12}5$
+$AH\perp SB$, $AH\perp BC$ || $AH\perp(SBC)$
+Đường cao tam giác đều cạnh $a$ || $\f{a\sqrt3}2$
+@kd | Dây điện có đủ cao không? | cotdien
+Quy định dây điện phải cách mặt đường ít nhất một độ cao an toàn.
+? Đo độ cao của dây theo đường nào?
++ Theo phương thẳng đứng, vuông góc mặt đường.
++! Khoảng cách là độ dài đoạn vuông góc.
+~ Kéo độ cao dây.
+@1 | Khoảng cách từ một điểm
+!! Đến đường thẳng $a$: $d(M,a)=MH$, $H$ là hình chiếu của $M$ trên $a$.
++!! Đến mặt phẳng $(P)$: $d(M,(P))=MH$, $H$ là hình chiếu của $M$ trên $(P)$.
++ Với mọi điểm $N\in(P)$: $MN\ge MH$.
+@v1 | Khoảng cách từ chân đường cao đến mặt bên | savAH
+Hình chóp $S.ABCD$ đáy hình vuông cạnh 3, $SA\perp(ABCD)$, $SA=4$. Tính $d(A,(SBC))$.
++ Kẻ $AH\perp SB$. $BC\perp(SAB)$ nên $BC\perp AH$.
++ Suy ra $AH\perp(SBC)$, $d(A,(SBC))=AH$.
++= \f1{AH^2}=\f1{SA^2}+\f1{AB^2}=\f1{16}+\f19=\f{25}{144}
++! $d(A,(SBC))=\f{12}5$
+@pp | Khi điểm không phải chân đường cao
+!! <b>Dời song song.</b> $MN\parallel(P)$ thì $d(M,(P))=d(N,(P))$.
++!! <b>Dời theo tỉ số.</b> $MN$ cắt $(P)$ tại $I$ thì $\f{d(M,(P))}{d(N,(P))}=\f{MI}{NI}$.
++ Luôn cố đưa về chân đường cao của hình chóp.
+@v2 | Dời điểm để tính khoảng cách | savkc
+Với hình chóp ở ví dụ 1, tính $d(D,(SBC))$ và $d(O,(SBC))$, $O$ là tâm đáy.
++ $AD\parallel BC$ nên $AD\parallel(SBC)$.
++= d(D,(SBC))=d(A,(SBC))=\f{12}5
++ $AO$ cắt $(SBC)$ tại $C$, $\f{OC}{AC}=\f12$.
++= d(O,(SBC))=\f12\cdot\f{12}5=\f65
++! $\f{12}5$ và $\f65$
+@2 | Khoảng cách giữa các đối tượng song song
+!! $a\parallel(P)$: $d(a,(P))=d(M,(P))$ với $M$ bất kì thuộc $a$.
++!! $(P)\parallel(Q)$: $d((P),(Q))=d(M,(Q))$ với $M$ bất kì thuộc $(P)$.
++!! $a\parallel b$: $d(a,b)=d(M,b)$ với $M$ bất kì thuộc $a$.
++ Hình ảnh: chiều cao trần nhà, bề rộng con đường.
+@3 | Khoảng cách giữa hai đường thẳng chéo nhau | chungvg
+!! Đường thẳng cắt cả $a$, $b$ và vuông góc với cả hai gọi là <b>đường vuông góc chung</b>. Nếu cắt tại $M$, $N$ thì $d(a,b)=MN$.
++# Cách tính
++- $b$ và mặt phẳng chứa $a$ song song $b$.
+&- Hai mặt phẳng song song lần lượt chứa $a$, $b$.
++ Hình bên: $AD$ là đoạn vuông góc chung của $AB$ và $DD'$.
+@v3 | Hai đường chéo nhau | savAH
+Hình chóp $S.ABCD$ đáy hình vuông cạnh 3, $SA\perp(ABCD)$, $SA=4$. Tính $d(AD,SB)$.
++ $AD\parallel BC$ nên $AD\parallel(SBC)$, mà $SB\subset(SBC)$.
++= d(AD,SB)=d(AD,(SBC))=d(A,(SBC))
++! $d(AD,SB)=\f{12}5$
+@v4 | Khoảng cách trong hình lập phương | haidt
+Hình lập phương $ABCD.A'B'C'D'$ cạnh $a$. Tính $d(AC,B'D')$.
++ $AC\subset(ABCD)$, $B'D'\subset(A'B'C'D')$, hai mặt phẳng song song.
++= d(AC,B'D')=d((ABCD),(A'B'C'D'))=AA'
++! $d(AC,B'D')=a$
+@sl | Lấy nhầm đoạn
+$SA\perp(ABCD)$. Khoảng cách từ $A$ đến $(SBC)$ là $AB$ vì $AB\perp BC$.
+---
+Lỗi: $AB$ không vuông góc với $(SBC)$.
+& Phải kẻ $AH\perp SB$ để có $AH\perp(SBC)$.
+@hn
+Hình lập phương cạnh $a$. Khoảng cách giữa $AB$ và $C'D'$ bằng
+- $a$
+* $a\sqrt2$
+- $a\sqrt3$
+- $2a$
+= Hai đường song song, $AD'\perp AB$, $AD'=a\sqrt2$.
+@ln | Hình lập phương cạnh 2
+$d(A,(A'B'C'D'))$ || $2$
+$d(A,(BDD'B'))$ || $\sqrt2$
+$d(AA',CC')$ || $2\sqrt2$
+$d(AB,CC')$ || $2$
+@vd | Kiểm tra độ cao dây điện | cotdien
+Hai cột điện cao 5,5 m, dây căng ngang, song song mặt đường. Xe tải chở hàng cao 4,2 m chạy bên dưới. Tính khoảng cách từ nóc hàng đến dây.
++ Dây song song mặt đường nên mọi điểm trên dây cách mặt đường như nhau: 5,5 m.
++ Nóc hàng cách mặt đường 4,2 m.
++= 5{,}5-4{,}2=1{,}3
++! Còn cách 1,3 m.
+~ Thực tế dây võng xuống ở giữa nên phải trừ thêm độ võng.
+@ds
+$S.ABCD$ đáy hình vuông cạnh 3, $SA\perp$ đáy, $SA=4$.
++ $d(S,(ABCD))=4$ || $SA$ là đường cao.
++ $d(B,(SAC))=\frac{3\sqrt2}2$ || $BO\perp(SAC)$.
+- $d(C,(SAB))=5$ || $CB\perp(SAB)$, $CB=3$.
++ $d(CD,(SAB))=3$ || $CD\parallel(SAB)$, $DA\perp(SAB)$.
+@tk
+## Điểm đến mặt
+Kẻ vuông góc.
+Dời về chân đường cao.
+## Song song
+Lấy một điểm bất kì.
+## Chéo nhau
+Đưa về đường song song mặt phẳng.
+@bt
+$S.ABC$ có $SA\perp(ABC)$, $SA=a\sqrt3$, $ABC$ vuông tại $B$, $AB=a$. Tính $d(A,(SBC))$.
+Hình chóp đều $S.ABCD$ cạnh đáy $2a$, $SO=a\sqrt3$. Tính $d(O,(SCD))$ và $d(A,(SCD))$.
+Lăng trụ đứng $ABC.A'B'C'$ có đáy đều cạnh $a$, $AA'=a$. Tính $d(AA',BC)$.
+@cb
+$BC\perp AB$, $BC\perp SA$ nên $BC\perp(SAB)$.;;Kẻ $AH\perp SB$, khi đó $AH\perp BC$ nên $AH\perp(SBC)$.;;$\f1{AH^2}=\f1{3a^2}+\f1{a^2}=\f4{3a^2}$ || $d(A,(SBC))=\f{a\sqrt3}2$
+Gọi $M$ là trung điểm $CD$, kẻ $OH\perp SM$.;;$CD\perp(SOM)$ nên $CD\perp OH$, suy ra $OH\perp(SCD)$.;;$\f1{OH^2}=\f1{SO^2}+\f1{OM^2}=\f1{3a^2}+\f1{a^2}\Rightarrow OH=\f{a\sqrt3}2$;;$AO$ cắt $(SCD)$ tại $C$, $AC=2OC$ nên $d(A,(SCD))=2OH$. || $\f{a\sqrt3}2$ và $a\sqrt3$
+Gọi $M$ là trung điểm $BC$.;;$AM\perp BC$ vì tam giác $ABC$ đều.;;$AM\perp AA'$ vì $AA'\perp(ABC)$.;;$AM$ là đoạn vuông góc chung. || $d(AA',BC)=\f{a\sqrt3}2$
+## 11-27 | Thể tích | V = ⅓ S·h
+@bia
+Kim tự tháp, bồn nước, khuôn bánh: chứa được bao nhiêu?
+@mt | Học xong bài này em làm được
+- Tính thể tích khối chóp, khối lăng trụ, khối hộp, khối chóp cụt đều.
+- Xác định chiều cao khi chưa cho sẵn.
+- Giải bài toán thể tích trong thực tế.
+@kt | Ôn lại
+Thể tích khối lập phương cạnh 4 || $64$
+Diện tích tam giác đều cạnh $a$ || $\f{a^2\sqrt3}4$
+Khoảng cách từ đỉnh đến đáy gọi là gì? || Chiều cao
+1 m³ bằng bao nhiêu lít? || $1000$ lít
+@kd | Vì sao khối chóp bằng một phần ba? | bachop
+Lăng trụ tam giác cắt thành ba khối chóp.
+? Ba khối chóp này có thể tích bằng nhau không?
++ Từng cặp có đáy bằng nhau và chiều cao bằng nhau.
++! Thể tích khối chóp bằng $\f13$ thể tích khối lăng trụ cùng đáy, cùng chiều cao.
+~ Bấm Tách lăng trụ, xoay hình để xem từng khối.
+@1 | Công thức thể tích
+!! <b>Khối chóp:</b> $V=\f13S\cdot h$
++!! <b>Khối lăng trụ:</b> $V=S\cdot h$
++!! <b>Khối hộp chữ nhật:</b> $V=abc$
++!! <b>Khối chóp cụt đều:</b> $V=\f h3\left(S+S'+\sqrt{S\cdot S'}\right)$
++ $S$, $S'$: diện tích đáy; $h$: chiều cao.
+@v1 | Khối chóp có cạnh bên vuông góc đáy | sav
+Hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, $SA\perp(ABCD)$, góc giữa $SB$ và đáy bằng $60^\circ$. Tính thể tích.
++ Góc giữa $SB$ và đáy là $\widehat{SBA}=60^\circ$.
++= SA=AB\tan60^\circ=a\sqrt3
++= V=\f13\cdot a^2\cdot a\sqrt3
++! $V=\f{a^3\sqrt3}3$
+@v2 | Khối chóp đều | chopgt
+Hình chóp đều $S.ABCD$ có cạnh đáy 6, cạnh bên $\sqrt{34}$. Tính thể tích.
++ $SO\perp(ABCD)$, $OA=\f12AC=3\sqrt2$.
++= SO=\sqrt{SA^2-OA^2}=\sqrt{34-18}=4
++= V=\f13\cdot6^2\cdot4
++! $V=48$
+@v3 | Khối chóp có mặt bên vuông góc đáy
+Hình chóp $S.ABCD$ đáy hình vuông cạnh $a$, tam giác $SAB$ đều và nằm trong mặt phẳng vuông góc với đáy. Tính thể tích.
++ Gọi $H$ là trung điểm $AB$. $SH\perp AB$.
++ $(SAB)\perp(ABCD)$ theo giao tuyến $AB$ nên $SH\perp(ABCD)$.
++= SH=\f{a\sqrt3}2,\quad V=\f13\cdot a^2\cdot\f{a\sqrt3}2
++! $V=\f{a^3\sqrt3}6$
+@v4 | Khối lăng trụ | hopx
+Lăng trụ tam giác $ABC.A'B'C'$ có đáy đều cạnh 6, cạnh bên bằng 10 và tạo với đáy góc $60^\circ$. Tính thể tích.
++ Gọi $H$ là hình chiếu của $A'$ trên $(ABC)$. Góc $\widehat{A'AH}=60^\circ$.
++= h=A'H=10\sin60^\circ=5\sqrt3
++= S=\f{6^2\sqrt3}4=9\sqrt3
++= V=9\sqrt3\cdot5\sqrt3
++! $V=135$
+@v5 | Khối chóp cụt đều | chopcut
+Bồn hoa hình chóp cụt tứ giác đều, cạnh đáy lớn 3 m, cạnh đáy nhỏ 2 m, cao 0,6 m. Tính lượng đất cần đổ đầy.
++= S=3^2=9,\quad S'=2^2=4
++= V=\f{0{,}6}3\left(9+4+\sqrt{9\cdot4}\right)=0{,}2\cdot19
++! $V=3{,}8$ m³
+~ Kéo cạnh đáy nhỏ: bằng đáy lớn thì thành lăng trụ, rất nhỏ thì gần thành khối chóp.
+@sl | Dùng nhầm chiều cao
+Hình chóp đều cạnh đáy 6, cạnh bên $\sqrt{34}$:
+= V=\f13\cdot36\cdot\sqrt{34}
+---
+Lỗi: cạnh bên không phải chiều cao.
+&= h=SO=\sqrt{34-18}=4
+&! $V=48$
+@hn
+Khối chóp có diện tích đáy 12, thể tích 20. Chiều cao bằng
+- $\f53$
+* $5$
+- $15$
+- $\f59$
+= $h=\f{3V}S=\f{60}{12}$.
+@ln | Tính nhanh
+Lăng trụ: $S=7$, $h=3$ || $21$
+Chóp: $S=9$, $h=4$ || $12$
+Tứ diện $OABC$, ba cạnh tại $O$ đôi một vuông góc, dài 1, 2, 3 || $1$
+Cạnh đáy chóp tăng gấp đôi, giữ chiều cao || Thể tích gấp 4
+@vd | Kim tự tháp Kheops | kimtt
+Kim tự tháp Kheops là khối chóp tứ giác đều, cạnh đáy khoảng 230 m, lúc mới xây cao khoảng 147 m. Tính thể tích. Nếu xếp thành tường dày 0,3 m, cao 3 m thì tường dài bao nhiêu?
++= V=\f13\cdot230^2\cdot147\approx2\,592\,100\ (\text{m}^3)
++= L=\f V{0{,}3\cdot3}\approx2\,880\,000\ (\text{m})
++! Khoảng 2,6 triệu m³ đá, xây được bức tường dài khoảng 2880 km.
+~ Bức tường này dài hơn cả chiều bắc nam của nước ta.
+@ds
+Cho khối chóp có diện tích đáy $S$, chiều cao $h$, thể tích $V$.
++ Chiều cao gấp 3 thì thể tích gấp 3. || $V$ tỉ lệ với $h$.
+- Mọi cạnh gấp đôi thì thể tích gấp đôi. || Gấp $2^3=8$.
++ $h=\frac{3V}S$ || Từ $V=\frac13Sh$.
++ Lăng trụ cùng $S$, $h$ có thể tích $3V$. || $Sh=3V$.
+@tk
+## Khối chóp
+$V=\f13Sh$
+## Lăng trụ, hộp
+$V=Sh$
+## Chóp cụt đều
+$V=\f h3(S+S'+\sqrt{SS'})$
+@bt
+$S.ABC$ có $SA\perp(ABC)$, $SA=4$, $ABC$ vuông tại $B$, $AB=3$, $BC=5$. Tính thể tích.
+Lăng trụ đứng $ABC.A'B'C'$ có đáy đều cạnh $a$, góc giữa $A'B$ và đáy bằng $45^\circ$. Tính thể tích.
+Tứ diện đều cạnh $a$. Tính thể tích.
+Bể nước hình hộp chữ nhật dài 2 m, rộng 1,5 m, cao 1,2 m. Vòi chảy 20 lít mỗi phút. Sau bao lâu thì đầy bể?
+@cb
+$S_{ABC}=\f12\cdot3\cdot5=\f{15}2$;;$V=\f13\cdot\f{15}2\cdot4$ || $V=10$
+Hình chiếu của $A'B$ trên đáy là $AB$ nên $\widehat{A'BA}=45^\circ$.;;$AA'=AB\tan45^\circ=a$;;$V=\f{a^2\sqrt3}4\cdot a$ || $V=\f{a^3\sqrt3}4$
+Gọi $O$ là trọng tâm đáy: $OA=\f23\cdot\f{a\sqrt3}2=\f{a\sqrt3}3$.;;$h=\sqrt{a^2-\f{a^2}3}=\f{a\sqrt6}3$;;$V=\f13\cdot\f{a^2\sqrt3}4\cdot\f{a\sqrt6}3$ || $V=\f{a^3\sqrt2}{12}$
+$V=2\cdot1{,}5\cdot1{,}2=3{,}6$ (m³) $=3600$ (lít);;$3600:20=180$ (phút) || Sau 3 giờ.
+`);
+SOAN(String.raw`### Toán 11 · Chương VIII. Các quy tắc tính xác suất
+## 11-28 | Biến cố hợp, biến cố giao, biến cố độc lập | A ∪ B, AB
+@bia
+Hoặc, và, không ảnh hưởng nhau: ba cách ghép hai biến cố.
+@mt | Học xong bài này em làm được
+- Phát biểu và viết biến cố hợp, biến cố giao.
+- Nhận biết hai biến cố độc lập.
+- Mô tả bằng biểu đồ Venn.
+@kt | Ôn lại lớp 10
+Gieo một xúc xắc: không gian mẫu || $\{1;2;3;4;5;6\}$
+Xác suất ra số chẵn || $\f12$
+Biến cố đối của “ra số chẵn” || “Ra số lẻ”
+Gieo hai xúc xắc có mấy kết quả? || $36$
+@kd | Câu lạc bộ của lớp | ven2
+Lớp có 40 em. Câu lạc bộ bóng đá ($A$) 20 em, cờ vua ($B$) 15 em, 8 em tham gia cả hai.
+? Chọn ngẫu nhiên một em. “Tham gia ít nhất một câu lạc bộ” liên quan thế nào đến $A$ và $B$?
++! Đó là biến cố <b>hợp</b>: $A$ xảy ra hoặc $B$ xảy ra.
+~ Bấm từng nút để tô miền tương ứng trên biểu đồ Venn.
+@1 | Biến cố hợp | ven2
+!! Biến cố “$A$ hoặc $B$ xảy ra” gọi là biến cố hợp của $A$ và $B$, kí hiệu $A\cup B$.
++- Gồm các kết quả thuận lợi cho $A$ <b>hoặc</b> cho $B$ (hoặc cả hai).
++- Cách nói khác: “ít nhất một trong hai biến cố xảy ra”.
+@2 | Biến cố giao | ven2
+!! Biến cố “cả $A$ và $B$ đều xảy ra” gọi là biến cố giao của $A$ và $B$, kí hiệu $A\cap B$ hoặc $AB$.
++- Gồm các kết quả thuận lợi cho <b>cả</b> $A$ <b>và</b> $B$.
+~ Bấm nút A ∩ B.
+@v1 | Viết biến cố dưới dạng tập hợp
+Gieo một xúc xắc. $A$: “ra số chẵn”, $B$: “ra số lớn hơn 3”. Viết $A\cup B$, $AB$ dưới dạng tập hợp và phát biểu bằng lời.
++= A=\{2;4;6\},\quad B=\{4;5;6\}
++= A\cup B=\{2;4;5;6\}
++= AB=\{4;6\}
++! $A\cup B$: “ra số chẵn hoặc lớn hơn 3”. $AB$: “ra số chẵn lớn hơn 3”.
+@v2 | Biến cố trên bảng 36 kết quả | xx2
+Gieo hai xúc xắc. $A$: “tổng bằng 7”, $B$: “con thứ nhất ra 3”. Tìm số kết quả của $A$, $B$, $A\cup B$, $AB$.
++ $A$: $(1;6),(2;5),(3;4),(4;3),(5;2),(6;1)$, có 6 kết quả.
++ $B$: $(3;1),(3;2),\dots,(3;6)$, có 6 kết quả.
++ $AB$: $(3;4)$, có 1 kết quả.
++! $n(A\cup B)=6+6-1=11$
+@v3 | Dùng biến cố đối
+Hai xạ thủ cùng bắn. $A$: “người thứ nhất trúng”, $B$: “người thứ hai trúng”. Viết theo $A$, $B$ các biến cố: cả hai trúng; ít nhất một người trúng; cả hai trượt; đúng một người trúng.
++- Cả hai trúng: $AB$.
++- Ít nhất một người trúng: $A\cup B$.
++- Cả hai trượt: $\ov A\,\ov B$.
++- Đúng một người trúng: $A\ov B\cup\ov AB$.
+@3 | Biến cố độc lập
+!! Hai biến cố $A$ và $B$ <b>độc lập</b> nếu việc xảy ra hay không xảy ra của biến cố này không ảnh hưởng đến xác suất xảy ra của biến cố kia.
++- Gieo hai xúc xắc: kết quả con này không ảnh hưởng con kia.
++- Rút hai lá bài <b>có trả lại</b>: độc lập. <b>Không trả lại</b>: không độc lập.
++!! $A$, $B$ độc lập thì các cặp $A$ và $\ov B$, $\ov A$ và $B$, $\ov A$ và $\ov B$ cũng độc lập.
+@v4 | Độc lập hay không?
+Hộp có 5 bi đỏ, 3 bi xanh. Lấy lần lượt hai viên. $A$: “viên thứ nhất đỏ”, $B$: “viên thứ hai đỏ”. Xét tính độc lập khi có trả lại và khi không trả lại.
++ <b>Có trả lại.</b> Trước lần hai hộp luôn có 5 đỏ, 3 xanh.
+&= P(B)=\f58\ \text{dù}\ A\ \text{xảy ra hay không}
++ <b>Không trả lại.</b> Nếu $A$ xảy ra, xác suất của $B$ là $\f47$. Nếu không, là $\f57$.
++! Có trả lại: độc lập. Không trả lại: không độc lập.
+@sl | Nhầm “hoặc” với “và”
+$A$: “chia hết cho 2”, $B$: “chia hết cho 3” trên $\{1;\dots;6\}$.
+= A\cup B=\{6\}
+---
+Lỗi: $\{6\}$ là biến cố giao.
+&= A\cup B=\{2;3;4;6\}
+@hn
+Biến cố “ít nhất một trong hai bạn An, Bình làm đúng” là
+- $AB$
+* $A\cup B$
+- $\ov A\,\ov B$
+- $A\ov B$
+= “Ít nhất một” tức là $A$ hoặc $B$ xảy ra.
+@ln | Trả lời nhanh
+Biến cố đối của $A\cup B$ || $\ov A\,\ov B$
+Tung hai đồng xu: hai kết quả có độc lập? || Có
+$A=\{1;2;3\}$, $B=\{3;4\}$: $AB$ || $\{3\}$
+$n(A)=5$, $n(B)=4$, $n(AB)=2$: $n(A\cup B)$ || $7$
+@vd | Hai chiếc đèn ở cầu thang | mach
+Hai bóng đèn hoạt động độc lập. $A$: “bóng 1 tốt”, $B$: “bóng 2 tốt”. Khi nối tiếp, khi song song, mạch sáng ứng với biến cố nào?
++ <b>Nối tiếp:</b> một bóng hỏng thì cả mạch tắt. Cần cả hai bóng tốt: $AB$.
++ <b>Song song:</b> chỉ cần một bóng tốt là còn ánh sáng: $A\cup B$.
++! Cầu thang nên mắc song song để luôn có đèn sáng.
+~ Bấm Song song để xem mạch đổi. Xác suất tính ở bài 30.
+@ds
+Gieo hai đồng xu. $A$: “đồng thứ nhất ngửa”, $B$: “đồng thứ hai ngửa”.
++ $A$ và $B$ độc lập. || Hai đồng xu không ảnh hưởng nhau.
++ $AB=\{NN\}$ || Cả hai ngửa.
+- $A\cup B$ có 2 kết quả. || $\{NN;NS;SN\}$ có 3 kết quả.
++ $\overline A\,\overline B=\{SS\}$ || Cả hai sấp.
+@tk
+## Hợp $A\cup B$
+Hoặc.
+Ít nhất một.
+## Giao $AB$
+Và.
+Cả hai.
+## Độc lập
+Biến cố này không ảnh hưởng xác suất biến cố kia.
+@bt
+Chọn ngẫu nhiên một số từ 1 đến 20. $A$: “chia hết cho 4”, $B$: “chia hết cho 6”. Viết $A\cup B$ và $AB$.
+Một lớp có 40 em: 22 em thích Toán, 18 em thích Văn, 10 em thích cả hai. Có bao nhiêu em thích ít nhất một môn? Không thích môn nào?
+Ba xạ thủ bắn, $A_i$: “người thứ $i$ trúng”. Viết biến cố “có đúng hai người trúng”.
+@cb
+$A=\{4;8;12;16;20\},\quad B=\{6;12;18\}$;;$A\cup B=\{4;6;8;12;16;18;20\}$;;$AB=\{12\}$ || $A\cup B$ có 7 kết quả, $AB$ có 1 kết quả.
+Số em thích ít nhất một môn: $22+18-10=30$.;;Số em không thích môn nào: $40-30=10$. || 30 em và 10 em
+Có ba trường hợp, mỗi trường hợp đúng một người trượt:;;$A_1A_2\ov{A_3},\quad A_1\ov{A_2}A_3,\quad\ov{A_1}A_2A_3$ || $A_1A_2\ov{A_3}\cup A_1\ov{A_2}A_3\cup\ov{A_1}A_2A_3$
+## 11-29 | Công thức cộng xác suất | P(A ∪ B)
+@bia
+Cộng hai xác suất, nhớ trừ phần đếm hai lần.
+@mt | Học xong bài này em làm được
+- Nhận biết hai biến cố xung khắc.
+- Dùng công thức cộng cho hai biến cố xung khắc và hai biến cố bất kì.
+- Giải bài toán thực tế bằng biểu đồ Venn.
+@kt | Ôn lại
+$n(A\cup B)$ tính thế nào? || $n(A)+n(B)-n(AB)$
+$P(\ov A)$ || $1-P(A)$
+Xúc xắc: P(“ra 1 hoặc 2”) || $\f13$
+“Ít nhất một” là hợp hay giao? || Hợp
+@kd | Cộng xác suất có bị thừa không? | ven2
+Lớp 40 em: 20 em đá bóng, 15 em chơi cờ, 8 em cả hai.
+? $P(A\cup B)$ có bằng $\f{20}{40}+\f{15}{40}=\f{35}{40}$ không?
++ Đếm trên hình chỉ có 27 em.
++! 8 em tham gia cả hai bị đếm <b>hai lần</b>.
+~ Chỉ vào phần giao trên hình.
+@1 | Biến cố xung khắc | xung
+!! $A$ và $B$ <b>xung khắc</b> nếu không đồng thời xảy ra: $AB=\varnothing$.
++!! $A$, $B$ xung khắc: $P(A\cup B)=P(A)+P(B)$
++- Gieo một xúc xắc: “ra 1” và “ra 6” xung khắc.
++% Xung khắc khác độc lập. Xung khắc: không cùng xảy ra. Độc lập: không ảnh hưởng nhau.
+@v1 | Hai biến cố xung khắc
+Hộp có 6 bi xanh, 4 bi đỏ. Lấy ngẫu nhiên đồng thời 2 viên. Tính xác suất hai viên cùng màu.
++ $A$: “hai viên xanh”, $B$: “hai viên đỏ”. $A$, $B$ xung khắc.
++= P(A)=\f{\C_6^2}{\C_{10}^2}=\f{15}{45},\quad P(B)=\f{\C_4^2}{\C_{10}^2}=\f6{45}
++= P(A\cup B)=\f{15}{45}+\f6{45}=\f{21}{45}
++! Xác suất bằng $\f7{15}$.
+@2 | Công thức cộng xác suất | ven2
+!! $P(A\cup B)=P(A)+P(B)-P(AB)$
++# Kiểm tra với lớp học
++= P(A\cup B)=\f{20}{40}+\f{15}{40}-\f8{40}=\f{27}{40}
++ Khi $A$, $B$ xung khắc thì $P(AB)=0$, trở về công thức trước.
+@v2 | Dùng công thức cộng
+Rút một lá từ bộ bài 52 lá. Tính xác suất được lá cơ hoặc lá át.
++= P(\text{cơ})=\f{13}{52},\quad P(\text{át})=\f4{52},\quad P(\text{át cơ})=\f1{52}
++= P=\f{13}{52}+\f4{52}-\f1{52}=\f{16}{52}
++! $\f4{13}$
+@v3 | Kết hợp biến cố đối
+Một khu phố có $50\%$ số hộ nuôi chó, $30\%$ nuôi mèo, $20\%$ nuôi cả hai. Chọn ngẫu nhiên một hộ. Tính xác suất hộ đó không nuôi chó cũng không nuôi mèo.
++= P(A\cup B)=0{,}5+0{,}3-0{,}2=0{,}6
++ Biến cố cần tính là biến cố đối của $A\cup B$.
++= P(\ov A\,\ov B)=1-0{,}6
++! $0{,}4$
+@v4 | Tìm xác suất của biến cố giao
+Cho $P(A)=0{,}6$, $P(B)=0{,}5$, $P(A\cup B)=0{,}8$. Tính $P(AB)$ và $P(A\ov B)$.
++= P(AB)=P(A)+P(B)-P(A\cup B)=0{,}6+0{,}5-0{,}8=0{,}3
++= P(A\ov B)=P(A)-P(AB)=0{,}6-0{,}3
++! $P(AB)=0{,}3$; $P(A\ov B)=0{,}3$
+@sl | Quên trừ phần giao
+Chọn số từ 1 đến 20. Xác suất chia hết cho 2 hoặc 5:
+= P=\f{10}{20}+\f4{20}=\f{14}{20}
+---
+Lỗi: 10 và 20 chia hết cho cả hai, bị đếm hai lần.
+&= P=\f{10}{20}+\f4{20}-\f2{20}=\f{12}{20}=\f35
+@hn
+$P(A)=0{,}4$, $P(B)=0{,}3$, $A$ và $B$ xung khắc. $P(A\cup B)$ bằng
+- $0{,}12$
+- $0{,}58$
+* $0{,}7$
+- $0{,}1$
+= Xung khắc nên chỉ cần cộng.
+@ln | Tính nhanh
+$P(A)=0{,}5$, $P(B)=0{,}4$, $P(AB)=0{,}1$: $P(A\cup B)$ || $0{,}8$
+$A$ và $\ov A$ có xung khắc không? || Có
+$P(A\cup\ov A)$ || $1$
+Xúc xắc: chẵn hoặc lớn hơn 4 || $\f46=\f23$
+@vd | Khảo sát học trực tuyến | ven2
+Trong 40 học sinh được hỏi: 20 em học trên máy tính, 15 em học trên điện thoại, 8 em dùng cả hai. Chọn ngẫu nhiên một em. Tính xác suất em đó: có dùng ít nhất một thiết bị; chỉ dùng máy tính; không dùng thiết bị nào.
++= P(A\cup B)=\f{20+15-8}{40}=\f{27}{40}
++= P(A\ov B)=\f{20-8}{40}=\f{12}{40}=\f3{10}
++= P(\ov A\,\ov B)=1-\f{27}{40}=\f{13}{40}
++! $\f{27}{40}$; $\f3{10}$; $\f{13}{40}$
+@ds
+Cho $P(A)=0{,}3$, $P(B)=0{,}6$, $P(AB)=0{,}2$.
+- $A$ và $B$ xung khắc. || $P(AB)\ne0$.
++ $P(A\cup B)=0{,}7$ || $0{,}3+0{,}6-0{,}2$.
++ $P(\overline A\,\overline B)=0{,}3$ || $1-0{,}7$.
++ $P(\overline AB)=0{,}4$ || $0{,}6-0{,}2$.
+@tk
+## Xung khắc
+$AB=\varnothing$
+$P(A\cup B)=P(A)+P(B)$
+## Tổng quát
+$P(A\cup B)=P(A)+P(B)-P(AB)$
+## Mẹo
+Vẽ biểu đồ Venn.
+Dùng biến cố đối.
+@bt
+Chọn ngẫu nhiên một số từ 1 đến 30. Tính xác suất số đó chia hết cho 3 hoặc cho 5.
+Tổ có 5 nam, 4 nữ. Chọn 3 bạn. Tính xác suất chọn được 3 bạn cùng giới tính.
+Một hội nghị có $60\%$ đại biểu nói tiếng Anh, $35\%$ nói tiếng Pháp, $15\%$ nói cả hai. Tính tỉ lệ đại biểu không nói thứ tiếng nào trong hai thứ tiếng đó.
+@cb
+$P(A)=\f{10}{30}$ (chia hết cho 3), $P(B)=\f6{30}$ (chia hết cho 5).;;Chia hết cho cả hai là chia hết cho 15: $P(AB)=\f2{30}$.;;$P(A\cup B)=\f{10+6-2}{30}=\f{14}{30}$ || $\f7{15}$
+$A$: “3 nam”, $B$: “3 nữ”, xung khắc.;;$P(A)=\f{\C_5^3}{\C_9^3}=\f{10}{84},\quad P(B)=\f{\C_4^3}{\C_9^3}=\f4{84}$;;$P(A\cup B)=\f{14}{84}$ || $\f16$
+$P(A\cup B)=0{,}6+0{,}35-0{,}15=0{,}8$;;$P(\ov A\,\ov B)=1-0{,}8=0{,}2$ || $20\%$
+## 11-30 | Công thức nhân xác suất cho hai biến cố độc lập | P(AB) = P(A)P(B)
+@bia
+Hai việc không liên quan: nhân xác suất là xong.
+@mt | Học xong bài này em làm được
+- Dùng công thức nhân cho hai biến cố độc lập.
+- Kiểm tra tính độc lập bằng công thức.
+- Kết hợp công thức nhân, công thức cộng, sơ đồ cây.
+@kt | Ôn lại
+Độc lập nghĩa là gì? || Biến cố này không ảnh hưởng xác suất biến cố kia
+Xung khắc nghĩa là gì? || Không đồng thời xảy ra
+$P(A)=0{,}7$: $P(\ov A)$ || $0{,}3$
+$A$, $B$ độc lập thì $\ov A$, $B$ thế nào? || Cũng độc lập
+@kd | Hai cầu thủ cùng ném phạt | nem
+An ném trúng với xác suất 0,7; Bình 0,6. Mỗi người ném một quả.
+? Xác suất cả hai cùng trúng là bao nhiêu?
++ Trong 100 lượt, An trúng khoảng 70. Trong 70 lượt đó, Bình trúng khoảng $60\%$, tức 42.
++! Khoảng $0{,}42=0{,}7\cdot0{,}6$.
+~ Hình vuông cạnh 1: phần xanh lá là cả hai trúng, diện tích bằng tích hai cạnh.
+@1 | Công thức nhân xác suất | nem
+!! $A$ và $B$ độc lập $\Rightarrow P(AB)=P(A)\cdot P(B)$
++!! Nếu $P(AB)\ne P(A)\cdot P(B)$ thì $A$ và $B$ không độc lập.
++ Áp dụng cho cả $\ov A$, $\ov B$:
+&= P(A\ov B)=P(A)\cdot P(\ov B),\quad P(\ov A\,\ov B)=P(\ov A)\cdot P(\ov B)
+@v1 | Trả lời bài toán ném phạt | nem
+An ném trúng với xác suất 0,7, Bình 0,6, độc lập. Tính xác suất: cả hai trúng; cả hai trượt; đúng một người trúng; ít nhất một người trúng.
++= P(AB)=0{,}7\cdot0{,}6=0{,}42
++= P(\ov A\,\ov B)=0{,}3\cdot0{,}4=0{,}12
++= P(A\ov B)+P(\ov AB)=0{,}7\cdot0{,}4+0{,}3\cdot0{,}6=0{,}46
++= P(A\cup B)=1-0{,}12=0{,}88
++! 0,42; 0,12; 0,46; 0,88
+@pp | “Ít nhất một” thì dùng biến cố đối
+!! $P(\text{ít nhất một})=1-P(\text{không có biến cố nào})$
++# Ví dụ. Gieo một xúc xắc 4 lần, xác suất có ít nhất một lần ra 6
++= P=1-\left(\f56\right)^4\approx0{,}518
++! Lớn hơn một nửa một chút.
+~ Bài toán nổi tiếng của hiệp sĩ de Méré thế kỉ 17, mở đầu cho lí thuyết xác suất.
+@v2 | Kiểm tra tính độc lập | xx2
+Gieo hai xúc xắc. $A$: “tổng bằng 7”, $B$: “con thứ nhất ra 3”, $C$: “tổng bằng 8”. Xét tính độc lập của $A$ và $B$, của $C$ và $B$.
++= P(A)=\f6{36}=\f16,\ P(B)=\f16,\ P(AB)=\f1{36}
++ $P(AB)=P(A)\cdot P(B)$.
++= P(C)=\f5{36},\ P(CB)=\f1{36}\ne\f5{36}\cdot\f16
++! $A$ và $B$ độc lập; $C$ và $B$ không độc lập.
+@v3 | Ba biến cố độc lập
+Ba máy hoạt động độc lập, xác suất mỗi máy hỏng trong ngày là 0,1; 0,2; 0,05. Tính xác suất có ít nhất một máy chạy tốt, xác suất cả ba chạy tốt.
++= P(\text{cả ba hỏng})=0{,}1\cdot0{,}2\cdot0{,}05=0{,}001
++= P(\text{ít nhất một máy tốt})=1-0{,}001=0{,}999
++= P(\text{cả ba tốt})=0{,}9\cdot0{,}8\cdot0{,}95=0{,}684
++! $0{,}999$ và $0{,}684$
+@sl | Nhân khi không độc lập
+Hộp có 5 bi đỏ, 3 bi xanh, lấy lần lượt hai viên không trả lại. Xác suất cả hai đỏ:
+= P=\f58\cdot\f58=\f{25}{64}
+---
+Lỗi: lấy không trả lại thì hai lần lấy không độc lập.
+&= P=\f58\cdot\f47=\f5{14}
+@hn
+$A$, $B$ độc lập, $P(A)=0{,}5$, $P(B)=0{,}4$. $P(A\cup B)$ bằng
+- $0{,}9$
+- $0{,}2$
+* $0{,}7$
+- $0{,}1$
+= $0{,}5+0{,}4-0{,}5\cdot0{,}4=0{,}7$.
+@ln | Tính nhanh
+Tung 3 đồng xu, cả ba ngửa || $\f18$
+$P(A)=0{,}8$, $P(B)=0{,}5$, độc lập: $P(A\ov B)$ || $0{,}4$
+Hai xúc xắc cùng ra 6 || $\f1{36}$
+Hai biến cố xung khắc (xác suất dương) có độc lập? || Không
+@vd | Mắc đèn nối tiếp hay song song? | mach
+Hai bóng đèn hoạt động độc lập, xác suất còn tốt sau một năm là 0,9 và 0,8. Tính xác suất còn ánh sáng khi mắc nối tiếp, khi mắc song song.
++ <b>Nối tiếp:</b> cần cả hai bóng tốt.
+&= P=0{,}9\cdot0{,}8=0{,}72
++ <b>Song song:</b> chỉ tắt khi cả hai hỏng.
+&= P=1-0{,}1\cdot0{,}2=0{,}98
++! Mắc song song an toàn hơn hẳn: 0,98 so với 0,72.
+@ds
+Hai bạn làm bài độc lập, xác suất đúng là 0,9 và 0,7.
++ Cả hai đúng: 0,63. || $0{,}9\cdot0{,}7$.
+- Ít nhất một bạn đúng: 0,9. || $1-0{,}1\cdot0{,}3=0{,}97$.
++ Cả hai sai: 0,03. || $0{,}1\cdot0{,}3$.
++ Đúng một bạn làm đúng: 0,34. || $0{,}27+0{,}07$.
+@tk
+## Công thức nhân
+Độc lập: $P(AB)=P(A)P(B)$
+## Ít nhất một
+$1-P$(không có)
+## Đừng nhầm
+Xung khắc thì cộng.
+Độc lập thì nhân.
+@bt
+Hai người cùng bắn một mục tiêu, xác suất trúng là 0,8 và 0,75, độc lập. Tính xác suất mục tiêu bị trúng đạn.
+Gieo một xúc xắc 3 lần. Tính xác suất có ít nhất một lần ra mặt 1.
+Một học sinh đoán ngẫu nhiên 2 câu trắc nghiệm 4 phương án. Tính xác suất đúng ít nhất một câu.
+@cb
+Mục tiêu không trúng đạn khi cả hai bắn trượt.;;$P(\ov A\,\ov B)=0{,}2\cdot0{,}25=0{,}05$;;$P(A\cup B)=1-0{,}05$ || $0{,}95$
+Mỗi lần không ra mặt 1 có xác suất $\f56$, các lần gieo độc lập.;;$P(\text{không lần nào})=\left(\f56\right)^3=\f{125}{216}$;;$P=1-\f{125}{216}$ || $\f{91}{216}\approx0{,}421$
+Mỗi câu đoán sai với xác suất $\f34$, hai câu độc lập.;;$P(\text{sai cả hai})=\left(\f34\right)^2=\f9{16}$;;$P=1-\f9{16}$ || $\f7{16}$
+### Toán 11 · Chương IX. Đạo hàm
+## 11-31 | Định nghĩa và ý nghĩa của đạo hàm | f′(x₀)
+@bia
+Vận tốc ngay tại một khoảnh khắc là bao nhiêu?
+@mt | Học xong bài này em làm được
+- Hiểu đạo hàm là giới hạn của tỉ số.
+- Tính đạo hàm bằng định nghĩa.
+- Viết phương trình tiếp tuyến của đồ thị.
+@kt | Ôn lại
+Vận tốc trung bình || Quãng đường chia thời gian
+Hệ số góc đường thẳng qua $(x_1;y_1)$, $(x_2;y_2)$ || $\f{y_2-y_1}{x_2-x_1}$
+$\Lim{x\to2}\f{x^2-4}{x-2}$ || $4$
+Đường thẳng qua $(x_0;y_0)$, hệ số góc $k$ || $y=k(x-x_0)+y_0$
+@kd | Tốc độ tại đúng giây thứ hai | tocdo
+Viên đá rơi tự do: sau $t$ giây rơi được $s(t)=4{,}9t^2$ (m).
+? Đúng giây thứ 2, viên đá rơi nhanh bao nhiêu?
++ Tính vận tốc trung bình trên khoảng thời gian ngày càng ngắn:
++ ⟦Từ 2 s đến|3 s|2,5 s|2,1 s|2,01 s//Vận tốc (m/s)|24,5|22,05|20,09|19,649⟧
++! Tiến về 19,6 m/s: đó là <b>vận tốc tức thời</b>.
+~ Kéo khoảng thời gian về gần 0.
+@1 | Đạo hàm của hàm số tại một điểm
+!! $f'(x_0)=\Lim{x\to x_0}\f{f(x)-f(x_0)}{x-x_0}$ (nếu giới hạn hữu hạn tồn tại)
++ Đặt $h=x-x_0$:
+&= f'(x_0)=\Lim{h\to0}\f{f(x_0+h)-f(x_0)}h
++# Ý nghĩa
++- Vận tốc tức thời: $v(t_0)=s'(t_0)$.
+&- Tốc độ thay đổi tức thời của mọi đại lượng.
+@v1 | Tính đạo hàm bằng định nghĩa
+Tính đạo hàm của $f(x)=x^2+3x$ tại $x_0=1$.
++= f(1)=4
++= \f{f(x)-f(1)}{x-1}=\f{x^2+3x-4}{x-1}=\f{(x-1)(x+4)}{x-1}=x+4
++= f'(1)=\Lim{x\to1}(x+4)
++! $f'(1)=5$
+@v2 | Vận tốc tức thời
+Viên đá rơi theo $s(t)=4{,}9t^2$. Tính vận tốc tức thời tại thời điểm $t_0$ bất kì.
++= \f{s(t)-s(t_0)}{t-t_0}=\f{4{,}9(t^2-t_0^2)}{t-t_0}=4{,}9(t+t_0)
++= v(t_0)=\Lim{t\to t_0}4{,}9(t+t_0)=9{,}8t_0
++! $v(2)=19{,}6$ m/s, $v(3)=29{,}4$ m/s
+@2 | Đạo hàm của hàm số trên một khoảng
+!! $f$ có đạo hàm trên $(a;b)$ nếu có đạo hàm tại mọi điểm của khoảng. Kí hiệu $f'(x)$ hoặc $y'$.
++# Kết quả từ định nghĩa
++- $(c)'=0$ với $c$ là hằng số.
+&- $(x)'=1$, $\quad(x^2)'=2x$, $\quad(x^3)'=3x^2$.
++% Hàm số có đạo hàm tại $x_0$ thì liên tục tại $x_0$. Chiều ngược lại không đúng: $y=|x|$ tại 0.
+@3 | Ý nghĩa hình học của đạo hàm | cattuyen
+Cho $M$ tiến dần đến $M_0$: cát tuyến $M_0M$ tiến đến <b>tiếp tuyến</b> tại $M_0$.
++!! $f'(x_0)$ là <b>hệ số góc của tiếp tuyến</b> của đồ thị tại $M_0(x_0;f(x_0))$.
++!! Phương trình tiếp tuyến:<br>$y=f'(x_0)(x-x_0)+f(x_0)$
+~ Bấm nút cho h tiến về 0, đường xanh trùng dần với đường vàng.
+@v3 | Viết phương trình tiếp tuyến | gd f=x^2; tt=1
+Viết phương trình tiếp tuyến của $y=x^2$ tại điểm có hoành độ $x_0=1$; và tiếp tuyến có hệ số góc $k=-4$.
++ <b>Tại $x_0=1$:</b> $y_0=1$, $y'(1)=2$.
+&= y=2(x-1)+1=2x-1
++ <b>Hệ số góc $-4$:</b> $2x_0=-4\Leftrightarrow x_0=-2$, $y_0=4$.
+&= y=-4(x+2)+4=-4x-4
++! $y=2x-1$ và $y=-4x-4$
+@pp | Các bước viết phương trình tiếp tuyến
+!! <b>Bước 1.</b> Tìm $x_0$: cho sẵn, hoặc giải $f'(x_0)=k$.
++!! <b>Bước 2.</b> Tính $y_0=f(x_0)$ và $f'(x_0)$.
++!! <b>Bước 3.</b> Thay vào $y=f'(x_0)(x-x_0)+y_0$.
++ Tiếp tuyến song song $y=ax+b$: $f'(x_0)=a$, nhớ loại trường hợp trùng nhau.
++ Tiếp tuyến vuông góc $y=ax+b$: $f'(x_0)\cdot a=-1$.
+@v4 | Tiếp tuyến song song với đường thẳng
+Viết phương trình tiếp tuyến của $y=x^3$ song song với $y=3x+2$.
++= y'=3x^2;\quad3x_0^2=3\Leftrightarrow x_0=\pm1
++ $x_0=1$, $y_0=1$: $y=3(x-1)+1=3x-2$. Nhận.
++ $x_0=-1$, $y_0=-1$: $y=3(x+1)-1=3x+2$. Trùng đường đã cho, loại.
++! $y=3x-2$
+@sl | Nhầm $f(x_0)$ với $f'(x_0)$
+Tiếp tuyến của $y=x^2$ tại $x_0=3$:
+= y=9(x-3)+9
+---
+Lỗi: hệ số góc phải là $y'(3)=6$, không phải $y(3)=9$.
+&= y=6(x-3)+9=6x-9
+@hn
+Tiếp tuyến của đồ thị $y=f(x)$ tại $x=2$ là $y=3x-1$. Khi đó
+- $f(2)=3$, $f'(2)=5$
+* $f(2)=5$, $f'(2)=3$
+- $f(2)=-1$, $f'(2)=3$
+- $f(2)=3$, $f'(2)=-1$
+= Hệ số góc 3 là $f'(2)$; tung độ tiếp điểm $3\cdot2-1=5$.
+@ln | Tính nhanh
+$y=x^2$: $y'(5)$ || $10$
+$y=7$: $y'$ || $0$
+$y=x^3$: $y'(-1)$ || $3$
+Tiếp tuyến nằm ngang thì $f'(x_0)$ || $0$
+$s(t)=t^2$ (m): vận tốc lúc $t=4$ || $8$ m/s
+@vd | Tàu lượn siêu tốc | taucao
+Tàu chạy trên đường ray có dạng đồ thị hàm số. Thân tàu luôn nằm dọc theo tiếp tuyến của đường ray. Đường ray có đoạn $y=\f{x^2}{20}$ (m). Tại chỗ cách đáy 5 m theo phương ngang, tàu nghiêng bao nhiêu độ?
++= y'=\f{2x}{20}=\f x{10}
++= y'(5)=0{,}5=\tan\varphi
++! $\varphi\approx26{,}6^\circ$
+~ Cho tàu chạy, hỏi: lúc nào hệ số góc dương, âm, bằng 0?
+@ds
+Cho $f(x)=x^2$.
++ $f'(0)=0$ || Tiếp tuyến tại gốc là trục $Ox$.
++ $\displaystyle\lim_{h\to0}\frac{f(1+h)-f(1)}h=2$ || $f'(1)=2$.
+- Tiếp tuyến tại $x_0=-1$ là $y=-2x+1$. || $y=-2(x+1)+1=-2x-1$.
++ Không có hai tiếp tuyến nào song song với nhau. || $2x_0$ khác nhau khi $x_0$ khác nhau.
+@tk
+## Định nghĩa
+$f'(x_0)=\Lim{h\to0}\f{f(x_0+h)-f(x_0)}h$
+## Ý nghĩa
+Vận tốc tức thời.
+Hệ số góc tiếp tuyến.
+## Tiếp tuyến
+$y=f'(x_0)(x-x_0)+f(x_0)$
+@bt
+Dùng định nghĩa, tính đạo hàm của $f(x)=\f1x$ tại $x_0=2$.
+Viết phương trình tiếp tuyến của $y=x^3$ tại điểm có hoành độ $2$.
+Viết phương trình tiếp tuyến của $y=x^2$ vuông góc với $y=-\f12x+3$.
+Nhiệt độ cơ thể một người sau $t$ giờ bị sốt: $T(t)=-0{,}1t^2+1{,}2t+37$ (°C), $0\le t\le12$. Tính tốc độ thay đổi nhiệt độ lúc $t=1{,}5$.
+@cb
+$\f{f(x)-f(2)}{x-2}=\f{\f1x-\f12}{x-2}=\f{2-x}{2x(x-2)}=-\f1{2x}$;;$f'(2)=\Lim{x\to2}\left(-\f1{2x}\right)$ || $f'(2)=-\f14$
+$y'=3x^2,\quad y'(2)=12,\quad y(2)=8$;;$y=12(x-2)+8$ || $y=12x-16$
+Hệ số góc $k$ thỏa mãn $k\cdot\left(-\f12\right)=-1\Leftrightarrow k=2$.;;$2x_0=2\Leftrightarrow x_0=1,\quad y_0=1$;;$y=2(x-1)+1$ || $y=2x-1$
+$\f{T(t)-T(1{,}5)}{t-1{,}5}=-0{,}1(t+1{,}5)+1{,}2$;;$T'(1{,}5)=-0{,}1\cdot3+1{,}2=0{,}9$ || Nhiệt độ đang tăng 0,9 °C mỗi giờ.
+## 11-32 | Các quy tắc tính đạo hàm | (uv)′
+@bia
+Không cần tính giới hạn nữa: chỉ cần vài quy tắc.
+@mt | Học xong bài này em làm được
+- Thuộc đạo hàm của các hàm số sơ cấp thường gặp.
+- Dùng quy tắc tổng, hiệu, tích, thương.
+- Tính đạo hàm của hàm hợp.
+@kt | Ôn lại
+$(x^2)'$, $(x^3)'$ || $2x$, $3x^2$
+$\f1x$ viết dưới dạng lũy thừa || $x^{-1}$
+$\sqrt x$ viết dưới dạng lũy thừa || $x^{\frac12}$
+Hệ số góc tiếp tuyến tại $x_0$ || $f'(x_0)$
+@kd | Tìm quy luật
+⟦Hàm số|$x$|$x^2$|$x^3$|$x^4$//Đạo hàm|1|$2x$|$3x^2$|$4x^3$⟧
+? Đạo hàm của $x^{10}$ là gì?
++! $10x^9$: đưa số mũ xuống làm hệ số, bớt số mũ đi 1.
++ Quy luật này còn đúng cho số mũ âm, số mũ phân số.
+@1 | Đạo hàm của hàm số lũy thừa
+!! $(x^n)'=nx^{n-1}$
++!! $\left(\f1x\right)'=-\f1{x^2}$ $(x\ne0)$
++!! $(\sqrt x)'=\f1{2\sqrt x}$ $(x>0)$
++ Tổng quát: $(x^{\alpha})'=\alpha x^{\alpha-1}$ với $x>0$.
+@2 | Quy tắc tổng, hiệu, tích, thương
+!! $(u\pm v)'=u'\pm v'$, $\qquad(ku)'=ku'$
++!! $(uv)'=u'v+uv'$
++!! $\left(\f uv\right)'=\f{u'v-uv'}{v^2}$ $(v\ne0)$
++% $(uv)'\ne u'v'$. Thử: $(x\cdot x)'=2x$ nhưng $(x)'(x)'=1$.
+@nv1 | Dùng các quy tắc
+# a) $y=2x^4-3x^2+5x-7$
++= y'=2\cdot4x^3-3\cdot2x+5
++! $y'=8x^3-6x+5$
+# b) $y=(x^2+1)(2x-3)$
++= y'=2x(2x-3)+(x^2+1)\cdot2
++! $y'=6x^2-6x+2$
+# c) $y=\f{2x+1}{x-3}$
++= y'=\f{2(x-3)-(2x+1)}{(x-3)^2}
++! $y'=\f{-7}{(x-3)^2}$
+@3 | Đạo hàm của hàm hợp
+!! $y=f(u)$ với $u=g(x)$ thì $y'_x=y'_u\cdot u'_x$
++!! $(u^n)'=nu^{n-1}\cdot u'$
++!! $\left(\f1u\right)'=-\f{u'}{u^2}$, $\qquad(\sqrt u)'=\f{u'}{2\sqrt u}$
++ Nhớ: đạo hàm lớp ngoài, giữ nguyên ruột, rồi <b>nhân đạo hàm của ruột</b>.
+@nv2 | Đạo hàm của hàm hợp
+# a) $y=(3x-2)^5$
++= y'=5(3x-2)^4\cdot(3x-2)'
++! $y'=15(3x-2)^4$
+# b) $y=\sqrt{x^2+4}$
++= y'=\f{(x^2+4)'}{2\sqrt{x^2+4}}=\f{2x}{2\sqrt{x^2+4}}
++! $y'=\f x{\sqrt{x^2+4}}$
+@4 | Đạo hàm của hàm số lượng giác
+⟦Hàm số|Đạo hàm|Hàm hợp//$\sin x$|$\cos x$|$(\sin u)'=u'\cos u$//$\cos x$|$-\sin x$|$(\cos u)'=-u'\sin u$//$\tan x$|$\dfrac1{\cos^2x}$|$(\tan u)'=\dfrac{u'}{\cos^2u}$//$\cot x$|$-\dfrac1{\sin^2x}$|$(\cot u)'=-\dfrac{u'}{\sin^2u}$⟧
++ Mẹo: hàm bắt đầu bằng “co” thì đạo hàm có dấu trừ.
+@4 | Đạo hàm của hàm số mũ và hàm số lôgarit
+⟦Hàm số|Đạo hàm|Hàm hợp//$e^x$|$e^x$|$(e^u)'=u'e^u$//$a^x$|$a^x\ln a$|$(a^u)'=u'a^u\ln a$//$\ln x$|$\dfrac1x$|$(\ln u)'=\dfrac{u'}u$//$\log_ax$|$\dfrac1{x\ln a}$|$(\log_au)'=\dfrac{u'}{u\ln a}$⟧
++! $e^x$ là hàm số có đạo hàm bằng chính nó.
+@nv3 | Lượng giác, mũ, lôgarit
+# a) $y=3\sin x-2\cos2x$
++= y'=3\cos x-2\cdot(-2\sin2x)
++! $y'=3\cos x+4\sin2x$
+# b) $y=xe^x$
++= y'=1\cdot e^x+x\cdot e^x
++! $y'=(x+1)e^x$
+# c) $y=\ln(x^2+1)$
++= y'=\f{(x^2+1)'}{x^2+1}
++! $y'=\f{2x}{x^2+1}$
+@v4 | Giải phương trình chứa đạo hàm
+Cho $f(x)=x^3-3x^2-9x+1$. Giải $f'(x)=0$ và $f'(x)<0$.
++= f'(x)=3x^2-6x-9=3(x+1)(x-3)
++= f'(x)=0\Leftrightarrow x=-1\ \text{hoặc}\ x=3
++= f'(x)<0\Leftrightarrow-1<x<3
++! $x\in\{-1;3\}$; $x\in(-1;3)$
+@sl | Quên nhân đạo hàm của ruột
+= \left[(2x+1)^3\right]'=3(2x+1)^2
+---
+Lỗi: thiếu $(2x+1)'=2$.
+&= \left[(2x+1)^3\right]'=3(2x+1)^2\cdot2=6(2x+1)^2
+@hn
+Đạo hàm của $y=\cos3x$ là
+- $-\sin3x$
+- $3\sin3x$
+* $-3\sin3x$
+- $-3\cos3x$
+= $(\cos u)'=-u'\sin u$ với $u=3x$.
+@gh | Ghép hàm số với đạo hàm
+$e^{2x}$ || $2e^{2x}$
+$\ln(2x)$ || $\f1x$
+$\sin^2x$ || $\sin2x$
+$\f1{x^2}$ || $-\f2{x^3}$
+$\sqrt{2x}$ || $\f1{\sqrt{2x}}$
+@ln | Tính nhanh
+$(5x^3)'$ || $15x^2$
+$(x^2+\sin x)'$ || $2x+\cos x$
+$\left(\f1{x+1}\right)'$ || $-\f1{(x+1)^2}$
+$(2^x)'$ || $2^x\ln2$
+$(\tan2x)'$ || $\f2{\cos^22x}$
+@vd | Cà phê nguội nhanh nhất lúc nào? | cafe
+Nhiệt độ ly cà phê sau $t$ phút: $T(t)=25+65e^{-0{,}05t}$ (°C). Tính tốc độ nguội lúc mới pha và sau 20 phút.
++= T'(t)=65\cdot(-0{,}05)e^{-0{,}05t}=-3{,}25e^{-0{,}05t}
++= T'(0)=-3{,}25,\quad T'(20)=-3{,}25e^{-1}\approx-1{,}2
++! Lúc đầu giảm 3,25 °C mỗi phút, sau 20 phút chỉ còn giảm khoảng 1,2 °C mỗi phút.
+~ Đồ thị dốc lúc đầu, thoải dần: chênh lệch với nhiệt độ phòng càng nhỏ thì nguội càng chậm.
+@ds
+Cho $f(x)=x\ln x$, $x>0$.
++ $f'(x)=\ln x+1$ || $1\cdot\ln x+x\cdot\frac1x$.
+- $f'(1)=0$ || $\ln1+1=1$.
++ $f'(x)=0\Leftrightarrow x=\frac1e$ || $\ln x=-1$.
++ Tiếp tuyến tại $x_0=1$ là $y=x-1$. || $f(1)=0$, $f'(1)=1$.
+@tk
+## Quy tắc
+$(uv)'=u'v+uv'$
+$\left(\f uv\right)'=\f{u'v-uv'}{v^2}$
+## Hàm hợp
+Nhân đạo hàm của ruột.
+## Hàm đặc biệt
+$(\sin x)'=\cos x$
+$(e^x)'=e^x$
+$(\ln x)'=\f1x$
+@bt
+Tính đạo hàm: a) $y=\f{x^2-3}{x+2}$; b) $y=\sqrt{4-x^2}$.
+Tính đạo hàm: a) $y=\sin^3x$; b) $y=e^{2x}\cos x$.
+Cho $f(x)=\f{x}{x^2+1}$. Giải $f'(x)>0$.
+Số cá thể vi khuẩn: $N(t)=1000\cdot2^{\frac t{20}}$ ($t$ phút). Tính tốc độ tăng lúc $t=60$.
+@cb
+a) $y'=\f{2x(x+2)-(x^2-3)}{(x+2)^2}=\f{x^2+4x+3}{(x+2)^2}$.;;b) $y'=\f{(4-x^2)'}{2\sqrt{4-x^2}}=\f{-x}{\sqrt{4-x^2}}$. || a) $\f{x^2+4x+3}{(x+2)^2}$; b) $\f{-x}{\sqrt{4-x^2}}$
+a) $y'=3\sin^2x\cdot(\sin x)'=3\sin^2x\cos x$.;;b) $y'=2e^{2x}\cos x+e^{2x}(-\sin x)$. || a) $3\sin^2x\cos x$; b) $e^{2x}(2\cos x-\sin x)$
+$f'(x)=\f{(x^2+1)-x\cdot2x}{(x^2+1)^2}=\f{1-x^2}{(x^2+1)^2}$;;$f'(x)>0\Leftrightarrow1-x^2>0$ || $-1<x<1$
+$N'(t)=1000\cdot2^{\frac t{20}}\cdot\ln2\cdot\f1{20}=50\ln2\cdot2^{\frac t{20}}$;;$N'(60)=50\ln2\cdot8=400\ln2$ || Khoảng 277 cá thể mỗi phút.
+## 11-33 | Đạo hàm cấp hai | y″
+@bia
+Tốc độ của tốc độ: gia tốc.
+@mt | Học xong bài này em làm được
+- Tính đạo hàm cấp hai.
+- Hiểu ý nghĩa cơ học: gia tốc tức thời.
+@kt | Ôn lại
+$(\sin x)'$, $(\cos x)'$ || $\cos x$, $-\sin x$
+$(x^4)'$ || $4x^3$
+$s'(t)$ có ý nghĩa gì? || Vận tốc tức thời
+$(e^{3x})'$ || $3e^{3x}$
+@kd | Đạp ga, đạp phanh | loxo
+Con lắc lò xo lên xuống. Có lúc nó chạy nhanh, có lúc dừng lại.
+? Đại lượng nào cho biết vận tốc đang tăng hay giảm?
++ Vận tốc $v(t)=s'(t)$ cũng là một hàm số, ta lấy đạo hàm của nó.
++! $v'(t)$ là <b>gia tốc</b>: đạo hàm của đạo hàm.
+~ Bấm Cho dao động. Mũi tên xanh là vận tốc, mũi tên đỏ là gia tốc.
+@1 | Khái niệm đạo hàm cấp hai
+!! Nếu $y'=f'(x)$ có đạo hàm thì đạo hàm đó gọi là <b>đạo hàm cấp hai</b> của $f$, kí hiệu $f''(x)$ hoặc $y''$.
++= f''(x)=\left[f'(x)\right]'
++# Ví dụ
++- $y=x^3$: $y'=3x^2$, $y''=6x$.
+&- $y=e^x$: $y''=e^x$.
+&- $y=ax+b$: $y''=0$.
+@nv1 | Tính đạo hàm cấp hai
+# a) $y=x^4-2x^3+5x$
++= y'=4x^3-6x^2+5
++! $y''=12x^2-12x$
+# b) $y=\sin2x$
++= y'=2\cos2x
++! $y''=-4\sin2x$
+# c) $y=xe^x$
++= y'=(x+1)e^x
++= y''=e^x+(x+1)e^x
++! $y''=(x+2)e^x$
+@v2 | Chứng minh đẳng thức
+Cho $y=\sin x+\cos x$. Chứng minh $y''+y=0$.
++= y'=\cos x-\sin x
++= y''=-\sin x-\cos x
++= y''+y=-\sin x-\cos x+\sin x+\cos x=0
++! Điều phải chứng minh.
+@2 | Ý nghĩa cơ học | loxo
+!! Chuyển động có phương trình $s=s(t)$:<br>vận tốc $v(t)=s'(t)$, gia tốc $a(t)=v'(t)=s''(t)$
++- $v$ và $a$ cùng dấu: vật nhanh dần.
+&- $v$ và $a$ trái dấu: vật chậm dần.
++ Ở biên: $v=0$ nhưng gia tốc lớn nhất về độ lớn.
+@v3 | Vận tốc và gia tốc
+Chất điểm có $s(t)=t^3-6t^2+9t$ (m), $t$ tính bằng giây. Tính gia tốc khi vận tốc bằng 0; vận tốc khi gia tốc bằng 0.
++= v=3t^2-12t+9,\quad a=6t-12
++= v=0\Leftrightarrow t=1\ \text{hoặc}\ t=3
++= a(1)=-6,\quad a(3)=6
++= a=0\Leftrightarrow t=2,\quad v(2)=-3
++! Gia tốc $-6$ và 6 m/s²; vận tốc $-3$ m/s.
+@v4 | Con lắc lò xo | loxo
+Con lắc dao động theo $s(t)=2\cos2t$ (cm). Tính vận tốc, gia tốc lúc $t=\f{\pi}6$.
++= v(t)=-4\sin2t,\quad a(t)=-8\cos2t
++= v\left(\f{\pi}6\right)=-4\sin\f{\pi}3=-2\sqrt3
++= a\left(\f{\pi}6\right)=-8\cos\f{\pi}3=-4
++! $v=-2\sqrt3\approx-3{,}46$ cm/s; $a=-4$ cm/s²
+@sl | Bình phương đạo hàm
+$y=x^3$, $y'=3x^2$ nên $y''=(3x^2)^2=9x^4$.
+---
+Lỗi: $y''$ là đạo hàm của $y'$, không phải bình phương của $y'$.
+&= y''=(3x^2)'=6x
+@hn
+Cho $f(x)=\ln x$. $f''(2)$ bằng
+- $\f12$
+- $\f14$
+* $-\f14$
+- $-\f12$
+= $f'(x)=\f1x$, $f''(x)=-\f1{x^2}$.
+@ln | Tính $y''$
+$y=x^5$ || $20x^3$
+$y=\cos x$ || $-\cos x$
+$y=\f1x$ || $\f2{x^3}$
+$y=e^{-x}$ || $e^{-x}$
+$y=3x^2-7x$ || $6$
+@vd | Phanh xe trước đèn đỏ | dt f=20x-2.5x^2; x=0..4.4; y=0..46; bx=1; by=10; to=0..4; tx=t; ty=s
+Xe đang chạy thì phanh. Quãng đường đi được sau $t$ giây: $s(t)=20t-2{,}5t^2$ (m). Tính vận tốc lúc bắt đầu phanh, gia tốc, thời gian dừng và quãng đường phanh.
++= v(t)=s'(t)=20-5t,\quad a(t)=s''(t)=-5
++ Lúc bắt đầu phanh: $v(0)=20$ m/s, tức 72 km/h.
++ Xe dừng khi $v=0\Leftrightarrow t=4$ (giây).
++= s(4)=80-40=40
++! Gia tốc $-5$ m/s², dừng sau 4 giây, đi thêm 40 m.
+~ Liên hệ an toàn giao thông: chạy 72 km/h cần ít nhất 40 m mới dừng được, chưa kể thời gian phản xạ.
+@ds
+Chất điểm có $s(t)=t^3-3t^2+5$ (m), $t\ge0$.
++ $v(t)=3t^2-6t$ || Đạo hàm của $s$.
++ Gia tốc bằng 0 lúc $t=1$. || $a=6t-6$.
+- Lúc $t=1$ chất điểm đứng yên. || $v(1)=-3\ne0$.
++ Gia tốc lúc $t=2$ bằng 6 m/s². || $6\cdot2-6$.
+@tk
+## Định nghĩa
+$y''=(y')'$
+## Cơ học
+$v=s'$
+$a=v'=s''$
+## Chú ý
+Cùng dấu: nhanh dần.
+Trái dấu: chậm dần.
+@bt
+Tính $y''$: a) $y=\f{x-1}{x+1}$; b) $y=x\ln x$.
+Cho $y=e^{2x}\sin x$. Chứng minh $y''-4y'+5y=0$.
+Một vật ném lên thẳng đứng: $h(t)=2+14{,}7t-4{,}9t^2$ (m). Tính vận tốc, gia tốc lúc $t=1$ và lúc vật đạt độ cao lớn nhất.
+@cb
+a) $y'=\f{(x+1)-(x-1)}{(x+1)^2}=\f2{(x+1)^2}$, $\ y''=-\f4{(x+1)^3}$.;;b) $y'=\ln x+1$, $\ y''=\f1x$. || a) $-\f4{(x+1)^3}$; b) $\f1x$
+$y'=2e^{2x}\sin x+e^{2x}\cos x=e^{2x}(2\sin x+\cos x)$;;$y''=2e^{2x}(2\sin x+\cos x)+e^{2x}(2\cos x-\sin x)=e^{2x}(3\sin x+4\cos x)$;;$y''-4y'+5y=e^{2x}(3\sin x+4\cos x-8\sin x-4\cos x+5\sin x)=0$ || Điều phải chứng minh.
+$v(t)=h'(t)=14{,}7-9{,}8t,\quad a(t)=-9{,}8$;;$v(1)=4{,}9$;;Đạt độ cao lớn nhất khi $v=0\Leftrightarrow t=1{,}5$.;;$h(1{,}5)=2+22{,}05-11{,}025=13{,}025$ || $v(1)=4{,}9$ m/s, $a=-9{,}8$ m/s²; cao nhất lúc $t=1{,}5$ giây, khoảng 13 m.
 `);
 SOAN(String.raw`### Toán 12 · Chương I. Ứng dụng đạo hàm
 ## 12-1 | Tính đơn điệu và cực trị của hàm số | y′ > 0
@@ -5183,6 +6964,6 @@ $\f n4=10$: nhóm $[10;20)$. $Q_1=10+\f{10-6}{10}\cdot10=14$.;;$\f{3n}4=30$: nh�
 Bước 1: tra số liệu ở trang của cơ quan khí tượng, ghi rõ nguồn.;;Bước 2: ghép nhóm, lập bảng tần số.;;Bước 3: tính $\ov x$, $M_e$, $M_o$ và nhận xét mùa mưa, mùa khô. || Nộp bảng, kết quả, nguồn số liệu.
 `);
 
-const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
+const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]},"11-18":{"5":[{"nh":[0,1]}],"7":[{"nh":[0,1]}],"11":[{"nh":[0,1]}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-19":{"5":[{"nh":[0,1]}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-20":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":2},{"f":2,"t":4}]},"11-21":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]}],"10":[{"f":0,"t":4},{"f":4,"t":6}]},"11-22":{"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-23":{"5":[{"c":"chu6"}],"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-24":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-25":{"6":[{"c":"chu6"}]},"11-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-27":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":2},{"f":2,"t":4}],"19":[{"f":0,"t":3},{"f":3,"t":5}]},"11-29":{"13":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"doc":1}]},"11-30":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":3},{"f":3,"t":6}]},"11-31":{"9":[{"c":"chu6"}],"17":[{"doc":1}]},"11-32":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"nh":[0,1]}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}]},"11-33":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
 $('hd').innerHTML=logo('')+'<div><b>Bài giảng Toán</b><small>Thầy Trần Gia Bảo</small></div>';batDau();}
 </script></body></html>
