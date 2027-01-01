@@ -67,7 +67,7 @@ const LOGO='<path d="M29 22.500C25 18.200 20.500 16.400 17 16.600C9.600 17 6.800
 const logo=(c,nen=1)=>`<svg class="${c}" viewBox="0 0 64 64" aria-hidden="true">${nen?'<rect width="64" height="64" rx="15" fill="#5b1230"/>':''}${LOGO}</svg>`;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),R=String.raw,itDong=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tHen=0;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tHen);tHen=setTimeout(()=>t.hidden=true,2600)};
-const tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,macros:{'\\f':'\\dfrac{#1}{#2}','\\I':'\\displaystyle\\int','\\dx':'\\,\\mathrm dx','\\vt':'\\overrightarrow{#1}','\\R':'\\mathbb R','\\N':'\\mathbb N','\\Z':'\\mathbb Z','\\he':'\\begin{cases}#1\\end{cases}','\\ho':'\\left[\\begin{aligned}#1\\end{aligned}\\right.','\\Lim':'\\displaystyle\\lim_{#1}','\\C':'\\mathrm C','\\A':'\\mathrm A','\\ov':'\\overline{#1}'}});
+const tex=el=>window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,macros:{'\\f':'\\dfrac{#1}{#2}','\\I':'\\displaystyle\\int','\\dx':'\\,\\mathrm dx','\\vt':'\\overrightarrow{#1}','\\R':'\\mathbb R','\\N':'\\mathbb N','\\Z':'\\mathbb Z','\\Q':'\\mathbb Q','\\he':'\\begin{cases}#1\\end{cases}','\\ho':'\\left[\\begin{aligned}#1\\end{aligned}\\right.','\\Lim':'\\displaystyle\\lim_{#1}','\\C':'\\mathrm C','\\A':'\\mathrm A','\\ov':'\\overline{#1}'}});
 const BAI={},MH={},kho=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('bg.'+k));localStorage.setItem('bg.'+k,JSON.stringify(v))}catch{return null}};
 /* ---- khung vẽ: trục tọa độ, đường cong, miền tô; cỡ chữ theo bề rộng khung ---- */
 const MAU={act:'#7a1a42',gold:'#e2b85c',xanh:'#1f5fa8',ink:'#241019',mute:'#6d5560',line:'#eadde2',ok:'#17664b',bad:'#b3261e'};
@@ -456,6 +456,26 @@ BAI['12-13']={t:'Ứng dụng hình học của tích phân',ch:C4+' · Bài 13'
 {n:'Vận dụng',t:'Trả lời câu hỏi về chiếc bình gốm',gd:{k:'xoay',i:'tu',tx:{f:'√(4+2sin x)',g:''}},gon:1,ab:['0','2pi'],c:'hai',l:['Lòng bình sinh bởi $y=\\sqrt{4+2\\sin x}$, $0\\le x\\le2\\pi$, mỗi đơn vị dài 5 cm.','+=V=\\pi\\int_0^{2\\pi}(4+2\\sin x)\\,\\mathrm dx','+==\\pi\\left(4x-2\\cos x\\right)\\Big|_0^{2\\pi}=8\\pi^2','+Mỗi đơn vị thể tích bằng $5^3=125$ cm³.','+!$8\\pi^2\\cdot125\\approx9870$ cm³, khoảng 9,9 lít nước.'],gy:'Lưu ý đổi đơn vị: độ dài nhân 5 thì thể tích nhân $5^3$.'},
 {k:'ba',n:'Tổng kết',t:'Ba công thức của bài',o:[['Diện tích',['$S=\\displaystyle\\int_a^b|f(x)-g(x)|\\,\\mathrm dx$','Tìm giao điểm, rồi phá dấu giá trị tuyệt đối.']],['Vật thể',['$V=\\displaystyle\\int_a^bS(x)\\,\\mathrm dx$','Cần diện tích mặt cắt, không có $\\pi$.']],['Tròn xoay',['$V=\\pi\\displaystyle\\int_a^bf^2(x)\\,\\mathrm dx$','Bình phương và nhân $\\pi$.']]],gy:'Hỏi: công thức thứ ba suy ra từ công thức thứ hai thế nào?'},
 {k:'bt',n:'Về nhà',t:'Bài tập tự luyện',o:['Tính diện tích hình phẳng giới hạn bởi $y=x^3$, $y=4x$.','Tính thể tích khối tròn xoay khi quay hình giới hạn bởi $y=e^x$, $Ox$, $x=0$, $x=1$ quanh $Ox$.','Vật thể có đáy là tam giác giới hạn bởi $y=x$, $y=-x$, $x=3$; mặt cắt vuông góc với $Ox$ là hình vuông. Tính thể tích.','Chụp ảnh một vật tròn xoay trong nhà, đo và ước lượng thể tích bằng tích phân.'],gy:'Đáp số: 1) $8$. 2) $\\dfrac{\\pi}2\\left(e^2-1\\right)$. 3) $36$. Bài 4 có thể chấm điểm thường xuyên.'}]};
+V.tap=()=>ve({x:[0,10],y:[0,6.4],deu:1,nut:['A ∪ B','A ∩ B','A \\ B','Phần bù của A'].map((t,i)=>({t,nhom:1,bat:!i,f:A=>{A.S.i=i;A.ve()}})),ve:(K,S,A)=>{const i=S.i||0,c=K.c,a=[3.9,3.2],b=[6.1,3.2],r=2.1,R=Math.abs(K.X(r)-K.X(0)),O=q=>{c.beginPath();c.arc(K.X(q[0]),K.Y(q[1]),R,0,7)},H=()=>{c.beginPath();c.rect(K.X(.3),K.Y(6.1),K.X(9.7)-K.X(.3),K.Y(.3)-K.Y(6.1))};c.fillStyle='#e9c4d2';if(i===0)[a,b].forEach(q=>{O(q);c.fill()});else if(i===1){c.save();O(a);c.clip();O(b);c.fill();c.restore()}else if(i===2){O(a);c.fill();c.fillStyle='#fff';O(b);c.fill()}else{H();c.fill();c.fillStyle='#fff';O(a);c.fill()}H();c.strokeStyle=MAU.mute;c.lineWidth=2.5*K.k;c.stroke();K.tron(...a,r,'act',0,4);K.tron(...b,r,'xanh',0,4);K.ten('A',2.6,4.9,'act');K.ten('B',7.4,4.9,'xanh');K.ten('U',9.2,5.3,'mute');A.so(`<span>${['x thuộc A <b>hoặc</b> x thuộc B','x thuộc A <b>và</b> x thuộc B','x thuộc A nhưng <b>không</b> thuộc B','x thuộc U nhưng <b>không</b> thuộc A'][i]}</span>`)}});
+V.trucso=()=>ve({x:[-6,8],y:[0,6],thanh:[{k:'a',t:'A = [−3; a]',a:-2,b:7,s:.5,v:2,f:x=>'a = '+so(x,1)},{k:'b',t:'B = (b; 6]',a:-5,b:5,s:.5,v:0,f:x=>'b = '+so(x,1)}],ve:(K,S,A)=>{const V5=(y,p,q,m,l,tr,ph)=>{K.vt([-6,y],[7.9,y],'line','',2);if(q>=p){K.doan([p,y],[q,y],m,8);K.chu(tr,K.X(p),K.Y(y)+9*K.k,MM(m),{a:'center',s:28,d:700});K.chu(ph,K.X(q),K.Y(y)+9*K.k,MM(m),{a:'center',s:28,d:700});K.ten(so(p,1),p,y,'mute',0,32,{s:14});K.ten(so(q,1),q,y,'mute',0,32,{s:14})}K.ten(l,-5.4,y,m,0,-12,{s:18})};V5(5.1,-3,S.a,'act','A','[',']');V5(3.7,S.b,6,'xanh','B','(',']');const g=S.b<-3?-3:S.b,ok=S.a>g||(S.a===g&&S.b<-3),h=Math.min(S.b,-3);V5(2.2,ok?g:1,ok?S.a:0,'ok','A∩B',S.b<-3?'[':'(',']');if(S.a>=S.b)V5(.8,h,6,'gold','A∪B',S.b<-3?'(':'[',']');else{V5(.8,-3,S.a,'gold','A∪B','[',']');V5(.8,S.b,6,'gold','','(',']')}A.so(ok?`<span>A∩B = <b>${S.b<-3?'[':'('}${so(g,1)}; ${so(S.a,1)}]</b></span>`:'<b>A∩B = ∅</b>')}});
+V.nuamp=()=>ve({x:[-3,7],y:[-3,6],deu:1,truc:{vx:[-2,2,4,6],vy:[-2,2,4]},thanh:[{k:'x',t:'x',a:-3,b:6.5,s:.5,v:0},{k:'y',t:'y',a:-3,b:5.5,s:.5,v:0}],keo2:(A,x,y)=>{A.dat('x',Math.round(x*2)/2);A.dat('y',Math.round(y*2)/2)},ve:(K,S,A)=>{K.gon([[-3,7],[-3,6],[7,-.667],[7,7]],'mute',.22,0);K.doan([-4,6.667],[8,-1.333],'act',4);const v=2*S.x+3*S.y;K.cham(S.x,S.y,v<=12?MAU.ok:MAU.bad,8);K.ten('2x + 3y = 12',5,1.4,'act',24,-14,{s:16});A.so(`<span>2·(${so(S.x,1)}) + 3·(${so(S.y,1)}) = <b>${so(v,1)}</b></span><b class="${v<=12?'ok':'bad'}">${v<=12?'≤ 12: là nghiệm':'> 12: không là nghiệm'}</b>`)}});
+V.miennghiem=()=>ve({x:[-1,13],y:[-1,11],truc:{vx:[2,4,6,8,10,12],vy:[2,4,6,8,10]},thanh:[{k:'f',t:'F = 3x + 2y',a:0,b:30,s:.5,v:8,f:x=>so(x,1)}],nut:[{t:'Tăng F đến hết miền',f:A=>A.chay('f',0,28,5)}],ve:(K,S,A)=>{const P=[[0,0],[8,0],[8,1],[6,4],[0,10]];const Q=[[0,0],[8,0],[8,2],[0,10]];K.gon(Q,'ok',.22,3);Q.forEach(([x,y])=>{K.cham(x,y,MAU.act);K.ten(`(${x}; ${y})`,x,y,'act',x?32:36,-10,{s:15})});K.doan([S.f/3+2*1/3,-1],[(S.f-22)/3,11],S.f<=28?'bad':'mute',3.5);A.so(S.f<28?`<span>Còn điểm trong miền cho F = <b>${so(S.f,1)}</b></span>`:S.f===28?'<b class="ok">Lớn nhất F = 28 tại đỉnh (8; 2)</b>':'<b class="bad">Đường thẳng đã ra khỏi miền nghiệm</b>')}});
+V.nuatron=()=>ve({x:[-1.45,1.45],y:[-.25,1.3],deu:1,thanh:[{k:'a',t:'Góc α',a:0,b:180,s:5,v:50,f:x=>x+'°'}],keo2:(A,x,y)=>A.dat('a',Math.round(Math.max(0,Math.min(180,Math.atan2(Math.max(0,y),x)*180/PI))/5)*5),ve:(K,S,A)=>{const r=S.a*PI/180,c=Math.cos(r),s=Math.sin(r);K.vt([-1.3,0],[1.35,0],'ink','',2);K.vt([0,-.15],[0,1.25],'ink','',2);K.cung(0,0,1,0,PI,'act',4);K.cung(0,0,.2,0,r,'gold',4,1);K.doan([0,0],[c,s],'ink',3);K.doan([0,0],[c,0],'xanh',6);K.doan([0,0],[0,s],'bad',6);K.doan([c,0],[c,s],'mute',2,[6,5]);K.doan([0,s],[c,s],'mute',2,[6,5]);K.diem(c,s,'M','act',c<0?-15:15,-10);A.so(`<span>sin = <b style="color:var(--bad)">${so(s,3)}</b></span><span>cos = <b style="color:var(--xanh)">${so(c,3)}</b></span><span>tan = <b>${Math.abs(c)<1e-9?'không xác định':so(s/c,3)}</b></span>`)}});
+V.tamgiac=()=>ve({x:[-1,10],y:[-.9,7],deu:1,thanh:[{k:'b',t:'b = AC',a:2,b:8,s:.5,v:5},{k:'c',t:'c = AB',a:2,b:8.5,s:.5,v:7},{k:'g',t:'Góc A',a:20,b:150,s:5,v:60,f:x=>x+'°'}],ve:(K,S,A)=>{const g=S.g*PI/180,ox=S.g>90?Math.min(4,-S.b*Math.cos(g)):0,P=[ox,0],B=[ox+S.c,0],C=[ox+S.b*Math.cos(g),S.b*Math.sin(g)],k=Math.min(1,6.3/C[1],8.6/Math.max(B[0],C[0])),z=p=>p.map(v=>v*k),[p,b,c]=[z(P),z(B),z(C)],a=Math.sqrt(S.b**2+S.c**2-2*S.b*S.c*Math.cos(g));K.gon([p,b,c],'act',.12,4);K.cung(...p,.8,0,g,'bad',4);K.ten('A',...p,'ink',-12,22);K.ten('B',...b,'ink',12,22);K.ten('C',...c,'ink',0,-12);K.ten('c',(p[0]+b[0])/2,0,'mute',0,24,{i:1});K.ten('b',(p[0]+c[0])/2,(p[1]+c[1])/2,'mute',-16,-4,{i:1});K.ten('a',(b[0]+c[0])/2,(b[1]+c[1])/2,'act',16,-4,{i:1});A.so(`<span>a = <b>${so(a)}</b></span><span>S = <b>${so(S.b*S.c*Math.sin(g)/2)}</b></span><span>R = <b>${so(a/2/Math.sin(g))}</b></span>`)}});
+V.quasong=()=>ve({x:[-.5,10.5],y:[-1.2,7.2],deu:1,thanh:[{k:'a',t:'Góc A',a:40,b:80,s:1,v:62,f:DO},{k:'b',t:'Góc B',a:40,b:80,s:1,v:54,f:DO}],ve:(K,S,A)=>{const g=S.a*PI/180,h=S.b*PI/180,L=7,t=L*Math.sin(h)/Math.sin(g+h),c=[1.5+t*Math.cos(g),t*Math.sin(g)],k=Math.min(1,6.2/c[1]);K.gon([[-.5,1],[10.5,1],[10.5,c[1]*k-.25],[-.5,c[1]*k-.25]],'xanh',.22,0);K.ten('sông',9.5,(c[1]*k+.7)/2,'xanh',0,6,{s:17});const a=[1.5,0],b=[8.5,0],C=[a[0]+(c[0]-1.5)*1,c[1]*k];K.doan(a,b,'ink',5);K.doan(a,C,'act',3.5);K.doan(b,C,'act',3.5);K.cung(...a,.8,0,Math.atan2(C[1],C[0]-a[0]),'bad',4);K.cung(...b,.8,PI-Math.atan2(C[1],b[0]-C[0]),PI,'bad',4);K.tron(C[0],C[1]+.35,.42,'ok',.7,2);K.ten('A',...a,'ink',-8,26);K.ten('B',...b,'ink',8,26);K.ten('C',...C,'ink',26,-2);K.ten('70 m',5,0,'ink',0,26,{s:17});const AC=70*Math.sin(h)/Math.sin(g+h);A.so(`<span>AC = <b>${so(AC,1)} m</b></span><span>sông rộng <b>${so(AC*Math.sin(g),1)} m</b></span>`)}});
+/* vectơ phẳng */
+V.haivt=()=>ve({x:[-1,9],y:[-1,7],deu:1,thanh:[{k:'a',t:'Hướng của b',a:0,b:360,s:5,v:70,f:DO},{k:'l',t:'Độ dài b',a:.5,b:4,s:.1,v:2.6}],nut:[{t:'Hình bình hành',nhom:1,bat:1,f:A=>{A.S.i=0;A.ve()}},{t:'Ba điểm',nhom:1,f:A=>{A.S.i=1;A.ve()}}],ve:(K,S,A)=>{const o=[2.6,2.6],a=[3.4,.6],g=S.a*PI/180,b=[S.l*Math.cos(g),S.l*Math.sin(g)],P=[o[0]+a[0],o[1]+a[1]],Q=[o[0]+b[0],o[1]+b[1]],T=[P[0]+b[0],P[1]+b[1]];K.vt(o,P,'act','>a');if(S.i===1)K.vt(P,T,'xanh','>b');else{K.vt(o,Q,'xanh','>b');K.doan(P,T,'mute',2,[7,6]);K.doan(Q,T,'mute',2,[7,6])}K.vt(o,T,'bad','',5);A.so(`<span>|a| = ${so(Math.hypot(...a))}</span><span>|b| = ${so(S.l)}</span><b class="bad">|a + b| = ${so(Math.hypot(a[0]+b[0],a[1]+b[1]))}</b>`)}});
+V.thuyen=()=>ve({x:[0,10],y:[0,6.4],deu:1,thanh:[{k:'n',t:'Nước chảy',a:0,b:4,s:.1,v:2,f:x=>so(x,1)+' km/h'},{k:'t',t:'Thời gian',a:0,b:1,s:.01,v:.35,f:x=>''}],nut:[{t:'Cho chạy',f:A=>A.chay('t',0,1,4)}],ve:(K,S,A)=>{K.gon([[0,.9],[10,.9],[10,5.5],[0,5.5]],'xanh',.2,0);K.gon([[0,0],[10,0],[10,.9],[0,.9]],'ok',.35,0);K.gon([[0,5.5],[10,5.5],[10,6.4],[0,6.4]],'ok',.35,0);const v=5,o=[2,.9],T=4.6/v,p=[o[0]+S.n*T*S.t,.9+4.6*S.t];K.doan(o,[o[0]+S.n*T,5.5],'mute',2,[7,6]);K.vt(p,[p[0],p[1]+1.5],'act','');if(S.n>.05)K.vt(p,[p[0]+S.n*.3,p[1]],'xanh','');K.vt(p,[p[0]+S.n*.3,p[1]+1.5],'bad','',5);K.gon([[p[0]-.2,p[1]-.3],[p[0]+.2,p[1]-.3],[p[0]+.2,p[1]+.1],[p[0],p[1]+.4],[p[0]-.2,p[1]+.1]],'gold',1,2);A.so(`<span>Tốc độ thật <b>${so(Math.hypot(v,S.n))} km/h</b></span><span>lệch <b>${so(Math.atan(S.n/v)*180/PI,1)}°</b></span>`)}});
+V.keoco=()=>ve({x:[-6,6],y:[-2.4,2.6],deu:1,thanh:[{k:'a',t:'Đội trái',a:1,b:5,s:.5,v:3,f:x=>so(x*100,0)+' N'},{k:'b',t:'Đội phải',a:1,b:5,s:.5,v:3,f:x=>so(x*100,0)+' N'}],ve:(K,S,A)=>{K.doan([-6,-1.2],[6,-1.2],'ink',3);K.doan([-5.6,0],[5.6,0],'gold',5);K.vt([0,0],[-S.a,0],'act','',7);K.vt([0,0],[S.b,0],'xanh','',7);K.cham(0,0,MAU.bad,9);[-5.5,-4.7,-3.9,3.9,4.7,5.5].forEach(x=>{const m=x<0?'act':'xanh';K.tron(x,.75,.22,m,1,0);K.doan([x,.5],[x+(x<0?-.15:.15),-.5],m,7);K.doan([x,-.5],[x-.25,-1.2],m,5);K.doan([x,-.5],[x+.25,-1.2],m,5)});const d=S.b-S.a;A.so(d?`<b>Hợp lực ${so(Math.abs(d)*100,0)} N, dây dịch sang ${d>0?'phải':'trái'}</b>`:'<b class="ok">Hai lực đối nhau: dây đứng yên</b>')}});
+V.nhanvt=()=>ve({x:[-6.5,8.5],y:[-3,4.4],deu:1,thanh:[{k:'k',t:'Số k',a:-2.5,b:3,s:.1,v:2}],ve:(K,S,A)=>{const a=[2.4,.8];K.vt([0,2.2],[a[0],2.2+a[1]],'act','>a',5);K.vt([0,-.6],[a[0]*S.k,-.6+a[1]*S.k],S.k<0?'bad':'xanh','',5.5);K.cham(0,-.6,MAU.ink);K.ten('k·a',a[0]*S.k/2,-.6+a[1]*S.k/2,S.k<0?'bad':'xanh',0,30,{i:1});A.so(`<span>Độ dài gấp <b>${so(Math.abs(S.k),1)}</b> lần</span><b>${Math.abs(S.k)<.05?'vectơ-không':S.k>0?'cùng hướng':'ngược hướng'}</b>`)}});
+V.bapbenh=()=>ve({x:[-5,5],y:[-1.6,3],deu:1,thanh:[{k:'m',t:'Em bé trái',a:10,b:50,s:1,v:20,f:x=>x+' kg'},{k:'n',t:'Em bé phải',a:10,b:50,s:1,v:30,f:x=>x+' kg'}],ve:(K,S,A)=>{const d1=6.4*S.n/(S.m+S.n),d2=6.4-d1;K.gon([[-.5,-1.3],[.5,-1.3],[0,0]],'gold',.9,2);K.doan([-d1-.4,.08],[d2+.4,.08],'ink',8);[[-d1,S.m,'act'],[d2,S.n,'xanh']].forEach(([x,m,c])=>{const r=.35+m/70;K.tron(x,.15+r,r,c,.8,0);K.ten(m+' kg',x,.15+2*r,c,0,-8,{s:16})});K.ten(so(d1/2,2)+' m',-d1/2,0,'act',0,26,{s:16});K.ten(so(d2/2,2)+' m',d2/2,0,'xanh',0,26,{s:16});A.so(`<span>Thăng bằng khi ${S.m}·GA + ${S.n}·GB = 0</span>`)}});
+V.vtoxy=()=>ve({x:[-3.4,6.4],y:[-2.6,5.4],deu:1,truc:{vx:[-3,-2,-1,1,2,3,4,5,6],vy:[-2,-1,1,2,3,4,5]},thanh:[{k:'x',t:'x',a:-3,b:6,s:.5,v:4},{k:'y',t:'y',a:-2,b:5,s:.5,v:3}],keo2:(A,x,y)=>{A.dat('x',Math.round(Math.max(-3,Math.min(6,x))*2)/2);A.dat('y',Math.round(Math.max(-2,Math.min(5,y))*2)/2)},ve:(K,S,A)=>{K.vt([0,0],[S.x,0],'xanh','',4);K.vt([0,0],[0,S.y],'ok','',4);K.doan([S.x,0],[S.x,S.y],'mute',2,[6,5]);K.doan([0,S.y],[S.x,S.y],'mute',2,[6,5]);K.vt([0,0],[S.x,S.y],'act','',5);K.diem(S.x,S.y,'M','act',14,-8);K.vt([0,0],[1,0],'bad','',5);K.vt([0,0],[0,1],'bad','',5);A.so(`<span>OM = <b>${so(S.x,1)}</b>i + <b>${so(S.y,1)}</b>j</span><span>|OM| = <b>${so(Math.hypot(S.x,S.y))}</b></span>`)}});
+V.tau=()=>ve({x:[-1,10],y:[-1,7.4],deu:1,truc:{vx:[2,4,6,8],vy:[2,4,6]},thanh:[{k:'t',t:'Thời gian',a:0,b:3,s:.05,v:1,f:x=>so(x)+' giờ'}],nut:[{t:'Cho chạy',f:A=>A.chay('t',0,3,5)}],ve:(K,S,A)=>{const a=[1+2.5*S.t,1+1.5*S.t],b=[8-S.t*1.5,S.t*2];K.doan([1,1],[8.5,5.5],'act',2,[7,6]);K.doan([8,0],[3.5,6],'xanh',2,[7,6]);K.doan(a,b,'gold',3);K.diem(...a,'A','act',0,-14);K.diem(...b,'B','xanh',0,-14);A.so(`<span>A(${so(a[0],1)}; ${so(a[1],1)}), B(${so(b[0],1)}; ${so(b[1],1)})</span><span>cách nhau <b>${so(Math.hypot(a[0]-b[0],a[1]-b[1]))}</b></span>`)}});
+V.keovali=()=>ve({x:[-.5,10],y:[-.8,5.6],deu:1,thanh:[{k:'g',t:'Góc kéo',a:0,b:90,s:5,v:40,f:DO},{k:'s',t:'Quãng đường',a:0,b:5,s:.1,v:3,f:x=>so(x*10,0)+' m'}],ve:(K,S,A)=>{const g=S.g*PI/180,x=1+S.s;K.doan([-.5,0],[10,0],'ink',4);K.gon([[x-.5,.2],[x+.5,.2],[x+.5,1.9],[x-.5,1.9]],'act',.8,0);K.tron(x-.35,.13,.13,'ink',1,0);K.tron(x+.35,.13,.13,'ink',1,0);const o=[x+.5,1.9],F=2.6;K.vt(o,[o[0]+F*Math.cos(g),o[1]+F*Math.sin(g)],'bad','>F',5);K.vt(o,[o[0]+F*Math.cos(g),o[1]],'ok','',5);K.doan([o[0]+F*Math.cos(g),o[1]],[o[0]+F*Math.cos(g),o[1]+F*Math.sin(g)],'mute',2,[6,5]);if(S.s>.1)K.vt([1,-.45],[x,-.45],'xanh','');A.so(`<span>A = 50·${so(S.s*10,0)}·cos${S.g}° = <b>${so(500*S.s*Math.cos(g),0)} J</b></span>`)}});
+V.luatxe=()=>ve({x:[0,10],y:[0,6],nut:[{t:'Lật thẻ cần hỏi',f:A=>{A.S.i=A.S.i?0:1}}],ve:(K,S,A)=>{[['1','Đi xe','máy điện',1],['2','Đi bộ','',0],['3','Đội mũ','',0],['4','Không','đội mũ',1]].forEach(([n,a,b,k],i)=>{const x=.3+i*2.45,o=S.i&&k;K.gon([[x,1.1],[x+2.1,1.1],[x+2.1,4.9],[x,4.9]],o?'bad':S.i?'mute':'act',o?.3:.12,3.5);K.ten(n,x+1.05,4.1,o?'bad':'act',0,6,{s:22});K.ten(a,x+1.05,3,'ink',0,0,{s:17});if(b)K.ten(b,x+1.05,2.4,'ink',0,0,{s:17});if(S.i)K.ten(k?'phải hỏi':'bỏ qua',x+1.05,1.5,k?'bad':'mute',0,0,{s:15})});A.so(S.i?'<b>Chỉ người 1 và người 4 có thể vi phạm</b>':'<span>Mỗi thẻ là một người, chỉ biết một thông tin</span>')}});
+V.sxban=()=>ve({x:[-1,13.5],y:[-1,13],truc:{vx:[2,4,6,8,10,12],vy:[2,4,6,8,10,12],tx:'bàn',ty:'ghế'},thanh:[{k:'f',t:'Lãi F',a:0,b:3000,s:50,v:1000,f:x=>so(x,0)}],ve:(K,S,A)=>{const Q=[[0,0],[6,0],[4,4],[0,8]];K.doan([0,12],[6.5,-1],'xanh',2.4);K.doan([-1,9],[9,-1],'gold',2.4);K.ten('mộc',1.2,10.6,'xanh',18,0,{s:15});K.ten('sơn',7.6,.9,'gold',16,-4,{s:15});K.gon(Q,'ok',.25,3);Q.forEach(([x,y])=>{K.cham(x,y,MAU.act);K.ten(`(${x}; ${y})`,x,y,'act',34,-8,{s:15})});const X=y=>(S.f-250*y)/400;K.doan([X(-1),-1],[X(13),13],S.f<=2600?'bad':'mute',3.5);A.so(S.f<2600?`<span>Lãi <b>${so(S.f,0)}</b> nghìn: làm được</span>`:S.f===2600?'<b class="ok">Lãi nhiều nhất 2600 nghìn tại (4; 4)</b>':'<b class="bad">Không đủ giờ để lãi chừng này</b>')}});
+V.barie=()=>ve({x:[-4.6,5],y:[-.4,5.6],deu:1,thanh:[{k:'a',t:'Góc mở',a:0,b:180,s:5,v:30,f:x=>x+'°'}],nut:[{t:'Nâng lên',f:A=>A.chay('a',0,120,3)}],ve:(K,S,A)=>{const r=S.a*PI/180,c=4*Math.cos(r),s=4*Math.sin(r);K.doan([-4.6,0],[5,0],'ink',4);K.gon([[-.2,0],[.2,0],[.2,1],[-.2,1]],'mute',.7,2);K.cung(0,1,4,0,PI,'line',2);for(let i=0;i<8;i++)K.doan([c*i/8,1+s*i/8],[c*(i+1)/8,1+s*(i+1)/8],i%2?'gold':'bad',9);K.doan([c,1+s],[c,0],'xanh',2.4,[7,6]);K.cung(0,1,.7,0,r,'act',4);K.cham(0,1,MAU.ink);A.so(`<span>h = 1 + 4·sin${S.a}° = <b>${so(1+s)} m</b></span>`)}});
+V.giobao=()=>ve({x:[-3.4,3.4],y:[-3,3],deu:1,thanh:[{k:'a',t:'Hướng gió',a:0,b:355,s:5,v:30,f:x=>{const H=['đông','đông bắc','bắc','tây bắc','tây','tây nam','nam','đông nam'];return 'về '+H[Math.round(x/45)%8]}},{k:'v',t:'Tốc độ',a:5,b:50,s:5,v:40,f:x=>x+' km/h'}],ve:(K,S,A)=>{K.tron(0,0,2.55,'xanh',.1,2);[['Đ',2.8,0],['B',0,2.75],['T',-2.8,0],['N',0,-2.75]].forEach(([t,x,y])=>K.ten(t,x,y,'mute',0,6,{s:18}));const r=S.a*PI/180,l=S.v/20;K.doan([-2.4,0],[2.4,0],'line',1.5);K.doan([0,-2.4],[0,2.4],'line',1.5);K.vt([0,0],[l*Math.cos(r),l*Math.sin(r)],'act','',8);for(const[x,y]of[[-1.3,.9],[.6,-1.5],[-1,-1.2]])K.vt([x,y],[x+l*.4*Math.cos(r),y+l*.4*Math.sin(r)],'gold','',3);A.so(`<span>Hướng và độ lớn: cần <b>cả hai</b> mới đủ</span>`)}});
 const DO=x=>x+'°';
 /* đường tròn lượng giác: kéo điểm */
 V.vtlg=()=>ve({x:[-1.5,1.5],y:[-1.35,1.35],deu:1,thanh:[{k:'a',t:'Góc α',a:-360,b:720,s:5,v:40,f:DO}],keo2:(A,x,y)=>{let g=Math.atan2(y,x)*180/PI;if(g<0)g+=360;A.dat('a',Math.round(g/5)*5)},ve:(K,S,A)=>{const r=S.a*PI/180,c=Math.cos(r),s=Math.sin(r);K.vt([-1.4,0],[1.45,0],'ink','',2);K.vt([0,-1.25],[0,1.3],'ink','',2);K.tron(0,0,1,'act',0,4);K.cung(0,0,.22,0,r,'gold',4,1);K.doan([0,0],[c,s],'ink',3);K.doan([0,0],[c,0],'xanh',6);K.doan([0,0],[0,s],'bad',6);K.doan([c,0],[c,s],'mute',2,[6,5]);K.doan([0,s],[c,s],'mute',2,[6,5]);K.diem(c,s,'M','act',c<0?-16:16,s<0?24:-12);K.ten('A',1,0,'ink',14,22);K.ten('cos',c/2,0,'xanh',0,s<0?-10:24,{s:16});K.ten('sin',0,s/2,'bad',c<0?26:-26,6,{s:16});const T=Math.abs(c)<1e-9?'không xác định':so(s/c);A.so(`<span>sin = <b style="color:var(--bad)">${so(s,3)}</b></span><span>cos = <b style="color:var(--xanh)">${so(c,3)}</b></span><span>tan = <b>${T}</b></span>`)}});
@@ -611,6 +631,1165 @@ V.mainha=()=>kg(()=>{const P={A:[0,0,3],B:[6,0,3],C:[0,4,5],_D:[6,4,5],_e:[6,8,3
 V.phusong=()=>kg(S=>{const t=S.t,p=[5+3*t,5+2*t,0],d=Math.hypot(p[0]-2,p[1]-3,.05),co=d<=4;return{P:{I:[2,3,.05],A:[5,5,0],B:[8,7,0],_p:p},m:[[[[-2.5,-1.5,0],[9,-1.5,0],[9,8,0],[-2.5,8,0]],'ok',.1]],cau:[['I',4,'xanh']],caumo:.2,d:[['AB','gold',0,4],[['I','_p'],co?'ok':'bad',1,3],[[[2,3,0],[2,3,1.2]],'ink',0,5]],ch:[['_p','📱','ink',0,-4]],so:`<span>Cách trạm <b>${so(d)} km</b></span><b class="${co?'ok':'bad'}">${co?'có sóng':'mất sóng'}</b>`}},{so:1,tam:[3.2,3.2,.6],R:6.4,goc:[-.7,.5],thanh:[{k:'t',t:'Đi từ A đến B',a:0,b:1,s:.01,v:0,f:x=>Math.round(x*100)+'%'}],nut:[{t:'Cho đi',f:A=>A.chay('t',0,1,4)}]});
 V.lohang=()=>{const R5=()=>{const L=Array.from({length:20},(_,i)=>i<4);for(let i=19;i;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L};return ve({x:[0,5],y:[0,4],nut:[{t:'Bốc 2 sản phẩm',f:A=>{const L=R5();A.S.a=L[0];A.S.c=L[1];A.S.i=Math.floor(Math.random()*20);do A.S.j=Math.floor(Math.random()*20);while(A.S.j===A.S.i);A.S.n=(A.S.n||0)+1;A.S.t=(A.S.t||0)+(!L[0]&&!L[1]?1:0);A.ve()}},{t:'Bốc 200 lần',f:A=>{for(let k=0;k<200;k++){const L=R5();A.S.n=(A.S.n||0)+1;A.S.t=(A.S.t||0)+(!L[0]&&!L[1]?1:0)}A.S.i=-1;A.S.j=-1;A.ve()}}],ve:(K,S,A)=>{for(let i=0;i<20;i++){const x=i%5,y=3-(i-x)/5,o=S.n&&(i===S.i||i===S.j),h=i===S.i?S.a:S.c,m=o?(h?'bad':'ok'):'gold';K.gon([[x+.12,y+.14],[x+.88,y+.14],[x+.88,y+.86],[x+.12,y+.86]],m,o?.75:.25,2.5);K.doan([x+.5,y+.14],[x+.5,y+.86],m,2);if(o)K.ten(h?'hỏng':'tốt',x+.5,y+.5,'#fff',0,6,{s:17})}const n=S.n||0;A.so(n?`<span>Đã thử <b>${n}</b> lần</span><span>cả hai tốt: <b>${so(S.t/n*100,1)}%</b></span>`:'<span class="mute">20 hộp, 4 hộp hỏng bên trong</span>')}})};
 V.muhiem=()=>ve({x:[0,1],y:[0,1],thanh:[{k:'p',t:'Không đội mũ',a:1,b:30,s:1,v:5,f:x=>x+'%'}],ve:(K,S,A)=>{const c=K.c,n=40,m=25,w=Math.min(K.W*.94/n,K.H*.9/m),x0=(K.W-n*w)/2,y0=(K.H-m*w)/2,B=S.p*10,D=Math.round(B*.98),E=Math.round((1000-B)*.01);for(let i=0;i<1000;i++){const r=i%m,q=(i-r)/m;c.fillStyle=i<D?MAU.bad:i<B?'#f0a8a2':i<B+E?MAU.gold:'#dfe7e3';c.beginPath();c.arc(x0+(q+.5)*w,y0+(r+.5)*w,w*.38,0,7);c.fill()}A.so(`<span style="color:var(--bad)">vi phạm, bị báo: <b>${D}</b></span><span style="color:#8a6310">báo nhầm: <b>${E}</b></span><span>P(vi phạm | báo) = <b>${so(D/(D+E)*100,1)}%</b></span>`)}});
+SOAN(String.raw`### Toán 10 · Chương I. Mệnh đề và tập hợp
+## 10-1 | Mệnh đề | P ⇒ Q
+@bia
+Câu nào đúng, câu nào sai, câu nào không thể nói đúng hay sai?
+@mt | Học xong bài này em làm được
+- Nhận biết mệnh đề, mệnh đề chứa biến.
+- Lập mệnh đề phủ định, kéo theo, đảo, tương đương.
+- Dùng đúng kí hiệu “với mọi” và “tồn tại”.
+@kt | Câu nào đúng?
+$\pi$ là số hữu tỉ || Sai
+Số 2 là số nguyên tố || Đúng
+Tam giác có hai góc $60^\circ$ thì đều || Đúng
+$x+1=3$ || Chưa biết, tùy $x$
+@kd | Lời hứa của bố
+Bố nói: “Nếu con được 9 điểm thì bố cho đi biển.”
+? Trường hợp nào bố thất hứa?
++ ⟦Con được 9 điểm?|Đi biển?|Bố có thất hứa?//Có|Có|Không//Có|Không|<b>Có</b>//Không|Có|Không//Không|Không|Không⟧
++! Chỉ thất hứa khi điều kiện xảy ra mà kết quả không xảy ra.
+~ Cho học sinh tranh luận dòng thứ ba: không được 9 điểm mà vẫn đi biển thì bố không hề nói dối.
+@1 | Mệnh đề, mệnh đề chứa biến
+!! Mệnh đề là một khẳng định <b>đúng</b> hoặc <b>sai</b>, không thể vừa đúng vừa sai.
++- “Hà Nội là thủ đô của Việt Nam”: mệnh đề đúng.
+&- “$5>8$”: mệnh đề sai.
+&- “Mấy giờ rồi?”, “Học bài đi!”: không phải mệnh đề.
++!! Mệnh đề chứa biến: chưa đúng chưa sai, thay giá trị vào thì thành mệnh đề.
++ $P(n)$: “$n$ chia hết cho 3”. $P(6)$ đúng, $P(7)$ sai.
+@v1 | Nhận biết mệnh đề
+Câu nào là mệnh đề? Xét tính đúng sai: a) $\sqrt2$ là số vô tỉ. b) Hôm nay trời đẹp quá! c) $2+3=6$. d) $x^2\ge4$.
++- a) Mệnh đề đúng.
++- b) Câu cảm thán, không phải mệnh đề.
++- c) Mệnh đề sai.
++- d) Mệnh đề chứa biến, chưa là mệnh đề.
+@2 | Mệnh đề phủ định
+!! Phủ định của $P$ là “không phải $P$”, kí hiệu $\ov P$.<br>$P$ đúng thì $\ov P$ sai, $P$ sai thì $\ov P$ đúng.
++# Ví dụ
++- $P$: “$7$ là số chẵn”. $\ov P$: “$7$ không là số chẵn”.
+&- $Q$: “$5>3$”. $\ov Q$: “$5\le3$”.
++% Phủ định của “$>$” là “$\le$”, không phải “$<$”.
+@3 | Mệnh đề kéo theo, mệnh đề đảo
+!! “Nếu $P$ thì $Q$”, kí hiệu $P\Rightarrow Q$. Chỉ <b>sai</b> khi $P$ đúng và $Q$ sai.
++!! $Q\Rightarrow P$ gọi là mệnh đề đảo của $P\Rightarrow Q$.
++- Định lí thường có dạng $P\Rightarrow Q$.
+&- $P$ là <b>điều kiện đủ</b> để có $Q$.
+&- $Q$ là <b>điều kiện cần</b> để có $P$.
+@v2 | Lập mệnh đề đảo
+Cho định lí: “Nếu một tứ giác là hình thoi thì hai đường chéo vuông góc.” Phát biểu dạng điều kiện cần, điều kiện đủ. Mệnh đề đảo đúng hay sai?
++ Tứ giác là hình thoi là điều kiện <b>đủ</b> để hai đường chéo vuông góc.
++ Hai đường chéo vuông góc là điều kiện <b>cần</b> để tứ giác là hình thoi.
++ Mệnh đề đảo: “Nếu hai đường chéo vuông góc thì tứ giác là hình thoi.”
++! Mệnh đề đảo sai: hình diều có hai đường chéo vuông góc mà không là hình thoi.
+@4 | Mệnh đề tương đương
+!! Nếu $P\Rightarrow Q$ và $Q\Rightarrow P$ đều đúng thì $P\Leftrightarrow Q$: “$P$ khi và chỉ khi $Q$”.
++# Ví dụ
++- Tam giác $ABC$ vuông tại $A$ khi và chỉ khi $AB^2+AC^2=BC^2$.
+&- Số tự nhiên chia hết cho 3 khi và chỉ khi tổng các chữ số chia hết cho 3.
++ $P$ là điều kiện <b>cần và đủ</b> để có $Q$.
+@5 | Kí hiệu $\forall$ và $\exists$
+!! $\forall$: với mọi. $\quad\exists$: tồn tại, có ít nhất một.
++⟦Mệnh đề|Phủ định//$\forall x\in X,\ P(x)$|$\exists x\in X,\ \overline{P(x)}$//$\exists x\in X,\ P(x)$|$\forall x\in X,\ \overline{P(x)}$⟧
++- Muốn chứng tỏ “$\forall$” sai: chỉ cần một phản ví dụ.
+&- Muốn chứng tỏ “$\exists$” đúng: chỉ cần chỉ ra một giá trị.
+@v3 | Xét đúng sai và lập phủ định
+Xét tính đúng sai và viết phủ định: a) $\forall x\in\R,\ x^2>0$. b) $\exists n\in\N,\ n^2=n$.
++ a) Sai, vì $x=0$ cho $0^2=0$.
+&= \text{Phủ định: }\exists x\in\R,\ x^2\le0
++ b) Đúng, vì $n=1$ cho $1^2=1$.
+&= \text{Phủ định: }\forall n\in\N,\ n^2\ne n
+@sl | Phủ định của “mọi”
+$P$: “Mọi học sinh lớp 10A đều biết bơi.” Phủ định: “Mọi học sinh lớp 10A đều không biết bơi.”
+---
+Lỗi: chỉ cần một bạn không biết bơi là $P$ đã sai.
+&! $\ov P$: “Có ít nhất một học sinh lớp 10A không biết bơi.”
+@hn
+Phủ định của “$\exists x\in\R,\ x^2+1=0$” là
+- $\exists x\in\R,\ x^2+1\ne0$
+* $\forall x\in\R,\ x^2+1\ne0$
+- $\forall x\in\R,\ x^2+1=0$
+- $\exists x\in\R,\ x^2+1>0$
+= Đổi $\exists$ thành $\forall$, đổi “$=$” thành “$\ne$”.
+@ln | Đúng hay sai?
+$\forall n\in\N,\ n\ge0$ || Đúng
+$\exists x\in\Q,\ x^2=2$ || Sai
+$2$ chẵn $\Rightarrow5$ lẻ || Đúng
+$1>2\Rightarrow3=4$ || Đúng, vì giả thiết sai
+@vd | Cảnh sát giao thông kiểm tra ai? | luatxe
+Luật: “Nếu đi xe máy điện thì phải đội mũ bảo hiểm.” Có bốn người: 1) đi xe máy điện; 2) đi bộ; 3) đang đội mũ; 4) không đội mũ. Với mỗi người ta chỉ biết một thông tin đó. Cần hỏi thêm ai để biết có vi phạm?
++ Mệnh đề $P\Rightarrow Q$ chỉ sai khi $P$ đúng, $Q$ sai: đi xe mà không đội mũ.
++ Người 1 đi xe: phải xem có đội mũ không.
++ Người 4 không đội mũ: phải xem có đi xe không.
++ Người 2 và 3 không thể vi phạm.
++! Chỉ cần hỏi người 1 và người 4.
+@ds
+Cho $P$: “$n$ chia hết cho 6”, $Q$: “$n$ chia hết cho 3”, $n\in\mathbb N$.
++ $P\Rightarrow Q$ đúng với mọi $n$. || Chia hết cho 6 thì chia hết cho 3.
+- $Q\Rightarrow P$ đúng với mọi $n$. || $n=9$ là phản ví dụ.
++ $P$ là điều kiện đủ để có $Q$. || Từ $P$ suy ra $Q$.
+- $P\Leftrightarrow Q$ || Chiều ngược lại sai.
+@tk
+## Kéo theo
+$P\Rightarrow Q$ chỉ sai khi $P$ đúng, $Q$ sai.
+## Cần và đủ
+$P$ đủ, $Q$ cần.
+## Phủ định
+$\forall$ đổi thành $\exists$.
+$\exists$ đổi thành $\forall$.
+@bt
+Lập mệnh đề phủ định và xét đúng sai: a) $\f{1}{3}<0{,}3$; b) $\forall x\in\R,\ x^2-2x+2>0$.
+Phát biểu mệnh đề đảo của “Nếu $a=b$ thì $a^2=b^2$” và xét tính đúng sai.
+Dùng “điều kiện cần và đủ” để phát biểu: phương trình $ax^2+bx+c=0$ $(a\ne0)$ có hai nghiệm phân biệt khi và chỉ khi $\Delta>0$.
+@cb
+a) Mệnh đề sai vì $\f13\approx0{,}333>0{,}3$. Phủ định: $\f13\ge0{,}3$, đúng.;;b) $x^2-2x+2=(x-1)^2+1>0$ nên mệnh đề đúng. Phủ định: $\exists x\in\R,\ x^2-2x+2\le0$, sai. || a) sai, phủ định đúng; b) đúng, phủ định sai
+Mệnh đề đảo: “Nếu $a^2=b^2$ thì $a=b$”.;;Lấy $a=1$, $b=-1$: $a^2=b^2$ nhưng $a\ne b$. || Mệnh đề đảo sai.
+Gọi $P$: “phương trình có hai nghiệm phân biệt”, $Q$: “$\Delta>0$”. $P\Leftrightarrow Q$. || $\Delta>0$ là điều kiện cần và đủ để phương trình có hai nghiệm phân biệt.
+## 10-2 | Tập hợp và các phép toán trên tập hợp | A ∩ B
+@bia
+Gom các đối tượng lại, rồi ghép, giao, bớt.
+@mt | Học xong bài này em làm được
+- Viết tập hợp, xác định tập con, hai tập bằng nhau.
+- Dùng kí hiệu khoảng, đoạn, nửa khoảng.
+- Tìm giao, hợp, hiệu, phần bù; giải toán bằng biểu đồ Venn.
+@kt | Ôn lại
+$-2\in\N$? || Sai
+$\f12\in\Q$? || Đúng
+Liệt kê các ước dương của 6 || $1;2;3;6$
+Các số nguyên $x$ với $-1<x\le2$ || $0;1;2$
+@kd | Lớp có bao nhiêu bạn? | tap
+Lớp 10A: 20 bạn đăng kí đá bóng, 15 bạn đăng kí cầu lông, 7 bạn đăng kí cả hai, 10 bạn không đăng kí môn nào.
+? Lớp có bao nhiêu bạn? Có phải $20+15+10$ không?
++ Không: 7 bạn đăng kí cả hai bị đếm hai lần.
++! Biểu đồ Venn giúp đếm đúng. Ta giải ở cuối bài.
+~ Bấm bốn nút để tô bốn miền.
+@1 | Các khái niệm cơ bản
+Hai cách cho tập hợp:
++- Liệt kê: $A=\{1;2;3;6\}$.
+&- Nêu tính chất: $A=\{n\in\N\mid n\text{ là ước của }6\}$.
++!! $A\subset B$: mọi phần tử của $A$ đều thuộc $B$.
++!! $A=B$: $A\subset B$ và $B\subset A$.
++- Tập rỗng $\varnothing$ là tập con của mọi tập hợp.
+&- Tập có $n$ phần tử có $2^n$ tập con.
+@v1 | Viết tập hợp và tập con
+Cho $A=\{x\in\R\mid x^2-3x+2=0\}$. Liệt kê phần tử và viết tất cả tập con của $A$.
++= x^2-3x+2=0\Leftrightarrow x=1\ \text{hoặc}\ x=2
++= A=\{1;2\}
++! Các tập con: $\varnothing$, $\{1\}$, $\{2\}$, $\{1;2\}$ (có $2^2=4$ tập).
+@2 | Các tập hợp số
+!! $\N\subset\Z\subset\Q\subset\R$
++⟦Kí hiệu|Nghĩa//$(a;b)$|$a<x<b$//$[a;b]$|$a\le x\le b$//$[a;b)$|$a\le x<b$//$(a;+\infty)$|$x>a$//$(-\infty;b]$|$x\le b$⟧
++% Ở $\pm\infty$ luôn dùng ngoặc tròn.
+@3 | Giao và hợp của hai tập hợp | tap
+!! $A\cap B=\{x\mid x\in A\ \text{và}\ x\in B\}$
++!! $A\cup B=\{x\mid x\in A\ \text{hoặc}\ x\in B\}$
++ Số phần tử: $n(A\cup B)=n(A)+n(B)-n(A\cap B)$
+@3 | Hiệu và phần bù | tap
+!! $A\setminus B=\{x\mid x\in A\ \text{và}\ x\notin B\}$
++!! Nếu $A\subset U$: $C_UA=U\setminus A$ gọi là phần bù của $A$ trong $U$.
++# Ví dụ
++- $C_{\R}(-\infty;3]=(3;+\infty)$
+&- Tập các số vô tỉ là $C_{\R}\Q$.
+@v2 | Phép toán trên tập hữu hạn
+Cho $A=\{1;2;3;4;5\}$, $B=\{2;4;6;8\}$. Tìm $A\cap B$, $A\cup B$, $A\setminus B$, $B\setminus A$.
++= A\cap B=\{2;4\}
++= A\cup B=\{1;2;3;4;5;6;8\}
++= A\setminus B=\{1;3;5\}
++= B\setminus A=\{6;8\}
+@pp | Giao, hợp của các khoảng trên trục số | trucso
+!! <b>Giao:</b> phần được cả hai tập phủ.
++!! <b>Hợp:</b> phần được ít nhất một tập phủ.
++ Đầu mút: giao lấy khi cả hai cùng lấy, hợp lấy khi một trong hai lấy.
+~ Kéo $a$, $b$ để hai tập rời nhau: giao rỗng, hợp gồm hai mảnh.
+@v3 | Phép toán trên các khoảng | trucso
+Cho $A=[-3;2]$, $B=(0;6]$. Tìm $A\cap B$, $A\cup B$, $A\setminus B$, $C_{\R}A$.
++= A\cap B=(0;2]
++= A\cup B=[-3;6]
++= A\setminus B=[-3;0]
++= C_{\R}A=(-\infty;-3)\cup(2;+\infty)
+@v4 | Tìm tham số
+Cho $A=[m;m+2]$, $B=(1;4]$. Tìm $m$ để $A\subset B$; để $A\cap B=\varnothing$.
++ $A\subset B$ khi $m>1$ và $m+2\le4$.
+&= 1<m\le2
++ $A\cap B=\varnothing$ khi $m+2\le1$ hoặc $m>4$.
+&= m\le-1\ \text{hoặc}\ m>4
++! $1<m\le2$; $m\in(-\infty;-1]\cup(4;+\infty)$
+@sl | Đầu mút của hiệu
+= [-3;2]\setminus(0;6]=[-3;0)
+---
+Lỗi: $0\notin(0;6]$ nên 0 vẫn được giữ lại.
+&! $[-3;2]\setminus(0;6]=[-3;0]$
+@hn
+Cho $A=(-\infty;5)$, $B=[2;+\infty)$. $A\cap B$ bằng
+- $(2;5)$
+* $[2;5)$
+- $[2;5]$
+- $\R$
+= 2 thuộc cả hai tập; 5 không thuộc $A$.
+@ln | Trả lời nhanh
+$\{1;2;3\}$ có mấy tập con? || $8$
+$(-1;3)\cup[3;5)$ || $(-1;5)$
+$\R\setminus(0;+\infty)$ || $(-\infty;0]$
+$A\cap\varnothing$ || $\varnothing$
+$n(A)=12$, $n(B)=9$, $n(A\cap B)=4$: $n(A\cup B)$ || $17$
+@vd | Sĩ số của lớp 10A | tap
+Lớp có 20 bạn đăng kí đá bóng, 15 bạn đăng kí cầu lông, 7 bạn đăng kí cả hai, 10 bạn không đăng kí. Tính sĩ số và số bạn chỉ đăng kí đúng một môn.
++ Gọi $A$, $B$ là tập các bạn đăng kí đá bóng, cầu lông.
++= n(A\cup B)=20+15-7=28
++= \text{Sĩ số: }28+10=38
++= \text{Đúng một môn: }(20-7)+(15-7)=21
++! Lớp có 38 bạn, 21 bạn đăng kí đúng một môn.
+@ds
+Cho $A=[0;4)$, $B=(1;7]$.
++ $A\cap B=(1;4)$ || Hai đầu mút đều không lấy.
++ $A\cup B=[0;7]$ || Phủ liền từ 0 đến 7.
+- $A\setminus B=[0;1)$ || $1\notin B$ nên $A\setminus B=[0;1]$.
+- $A\subset B$ || $0\in A$ nhưng $0\notin B$.
+@tk
+## Giao $\cap$
+Và.
+## Hợp $\cup$
+Hoặc.
+## Hiệu, phần bù
+Thuộc tập này, không thuộc tập kia.
+Vẽ trục số, kiểm tra đầu mút.
+@bt
+Cho $A=\{x\in\Z\mid-2\le x<3\}$, $B=\{x\in\N\mid x\le4\}$. Tìm $A\cap B$, $A\cup B$, $A\setminus B$.
+Cho $A=(-2;3]$, $B=[1;+\infty)$. Tìm $A\cap B$, $A\cup B$, $B\setminus A$, $C_{\R}B$.
+Trong 45 học sinh có 25 em giỏi Toán, 20 em giỏi Anh, 8 em không giỏi môn nào. Có bao nhiêu em giỏi cả hai môn?
+@cb
+$A=\{-2;-1;0;1;2\},\quad B=\{0;1;2;3;4\}$;;$A\cap B=\{0;1;2\}$;;$A\cup B=\{-2;-1;0;1;2;3;4\}$ || $A\setminus B=\{-2;-1\}$ và hai kết quả trên.
+Vẽ hai tập trên trục số.;;$A\cap B=[1;3],\quad A\cup B=(-2;+\infty)$;;$B\setminus A=(3;+\infty),\quad C_{\R}B=(-\infty;1)$ || Bốn kết quả như trên.
+Số em giỏi ít nhất một môn: $45-8=37$.;;$n(A\cap B)=n(A)+n(B)-n(A\cup B)=25+20-37$ || $8$ em
+### Toán 10 · Chương II. Bất phương trình và hệ bất phương trình bậc nhất hai ẩn
+## 10-3 | Bất phương trình bậc nhất hai ẩn | ax + by ≤ c
+@bia
+Có 120 nghìn đồng, mua được những cách nào?
+@mt | Học xong bài này em làm được
+- Nhận biết bất phương trình bậc nhất hai ẩn và nghiệm của nó.
+- Biểu diễn miền nghiệm trên mặt phẳng tọa độ.
+- Lập bất phương trình từ tình huống thực tế.
+@kt | Ôn lại
+Đường thẳng $2x+3y=12$ cắt $Ox$ tại || $(6;0)$
+Cắt $Oy$ tại || $(0;4)$
+Điểm $(3;2)$ có thuộc đường thẳng đó? || Có
+$2\cdot1+3\cdot5\le12$? || Sai, vì $17>12$
+@kd | Đi chợ với 120 nghìn đồng | nuamp
+Cam giá 20 nghìn đồng một cân, nho 30 nghìn đồng một cân. Mang theo 120 nghìn đồng.
+? Mua $x$ cân cam, $y$ cân nho thì điều kiện là gì?
++= 20x+30y\le120\Leftrightarrow2x+3y\le12
++! Mỗi cách mua là một cặp $(x;y)$: một <b>điểm</b> trên mặt phẳng.
+~ Chạm vào hình để thử các điểm: xanh là đủ tiền, đỏ là thiếu tiền.
+@1 | Bất phương trình bậc nhất hai ẩn
+!! Dạng $ax+by\le c$ (hoặc $\ge$, $<$, $>$), với $a$, $b$ không đồng thời bằng 0.
++!! $(x_0;y_0)$ là nghiệm nếu $ax_0+by_0\le c$ là mệnh đề đúng.
++ Bất phương trình loại này luôn có vô số nghiệm.
+@v1 | Kiểm tra nghiệm
+Cặp số nào là nghiệm của $x-2y\ge3$: $(5;0)$, $(1;1)$, $(3;0)$?
++- $(5;0)$: $5-0=5\ge3$, đúng.
++- $(1;1)$: $1-2=-1\ge3$, sai.
++- $(3;0)$: $3\ge3$, đúng.
++! $(5;0)$ và $(3;0)$ là nghiệm.
+@2 | Miền nghiệm | nuamp
+Đường thẳng $d$: $ax+by=c$ chia mặt phẳng thành hai nửa.
++!! Miền nghiệm của $ax+by\le c$ là một <b>nửa mặt phẳng</b> bờ $d$.
++- Dấu $\le$, $\ge$: kể cả bờ, vẽ nét liền.
+&- Dấu $<$, $>$: không kể bờ, vẽ nét đứt.
++ Quy ước: gạch bỏ phần <b>không</b> là miền nghiệm.
+@pp | Biểu diễn miền nghiệm của $ax+by\le c$
+!! <b>Bước 1.</b> Vẽ đường thẳng $d$: $ax+by=c$.
++!! <b>Bước 2.</b> Lấy một điểm $M_0\notin d$, thường là gốc $O$ khi $c\ne0$.
++!! <b>Bước 3.</b> Thay tọa độ vào. Đúng: miền nghiệm chứa $M_0$. Sai: miền nghiệm là nửa còn lại.
+@v2 | Biểu diễn miền nghiệm | nuamp
+Biểu diễn miền nghiệm của $2x+3y\le12$.
++ Vẽ $d$: $2x+3y=12$ qua $(6;0)$ và $(0;4)$.
++ Lấy $O(0;0)$: $2\cdot0+3\cdot0=0\le12$, đúng.
++! Miền nghiệm là nửa mặt phẳng bờ $d$ chứa gốc $O$, kể cả bờ.
+@v3 | Trường hợp đường thẳng qua gốc
+Xác định miền nghiệm của $x-2y>0$.
++ $d$: $x-2y=0$ đi qua $O(0;0)$ và $(2;1)$, vẽ nét đứt.
++ Không lấy được $O$, lấy $M(1;0)$: $1-0=1>0$, đúng.
++! Miền nghiệm là nửa mặt phẳng bờ $d$ chứa $M(1;0)$, không kể bờ.
+@v4 | Đọc hình viết bất phương trình
+Miền nghiệm là nửa mặt phẳng chứa $O$, kể cả bờ là đường thẳng qua $A(4;0)$, $B(0;-2)$. Viết bất phương trình.
++ Đường thẳng $AB$: $\f x4+\f y{-2}=1\Leftrightarrow x-2y=4$.
++ Tại $O$: $0-0=0<4$.
++! $x-2y\le4$
+@sl | Nhìn dấu để chọn nửa mặt phẳng
+$-x+y\le2$ có dấu $\le$ nên miền nghiệm nằm phía dưới, bên trái đường thẳng.
+---
+Lỗi: không suy từ dấu, phải thử điểm.
+& $O(0;0)$: $0\le2$ đúng nên miền nghiệm chứa $O$.
+& Thử $(5;0)$: $-5\le2$ đúng, tức là bên phải cũng thuộc miền nghiệm.
+@hn
+Điểm nào thuộc miền nghiệm của $3x-y<6$?
+- $(3;1)$
+- $(2;0)$
+* $(1;2)$
+- $(4;5)$
+= $3-2=1<6$. Với $(2;0)$: $6<6$ sai.
+@ln | Trả lời nhanh
+$O(0;0)$ là nghiệm của $2x-5y\ge-1$? || Có
+Bờ của $x+y<3$ vẽ nét gì? || Nét đứt
+$x\ge2$ có miền nghiệm là gì? || Nửa mặt phẳng bên phải $x=2$, kể cả bờ
+Số nghiệm của $2x+y\le5$ || Vô số
+@vd | Mua hoa quả trong khả năng | nuamp
+Cam 20 nghìn đồng một cân, nho 30 nghìn đồng một cân, có 120 nghìn đồng. Mua 3 cân cam và 2 cân nho được không? Mua 2 cân nho thì mua thêm được nhiều nhất bao nhiêu cân cam?
++ Điều kiện: $2x+3y\le12$, $x\ge0$, $y\ge0$.
++= (3;2):\quad2\cdot3+3\cdot2=12\le12
++ Mua được, vừa hết tiền.
++= y=2:\quad2x+6\le12\Leftrightarrow x\le3
++! Mua được; thêm nhiều nhất 3 cân cam.
+@ds
+Cho bất phương trình $x+2y\le6$.
++ $(2;2)$ là nghiệm. || $2+4=6\le6$.
+- $(4;2)$ là nghiệm. || $4+4=8>6$.
++ Miền nghiệm chứa gốc tọa độ. || $0\le6$.
++ Mọi điểm trên đường thẳng $x+2y=6$ đều thuộc miền nghiệm. || Dấu $\le$ lấy cả bờ.
+@tk
+## Nghiệm
+Cặp $(x_0;y_0)$ làm bất phương trình đúng.
+## Miền nghiệm
+Một nửa mặt phẳng.
+## Cách làm
+Vẽ bờ, thử một điểm.
+@bt
+Biểu diễn miền nghiệm của $3x-2y\ge6$.
+Tìm $m$ để $(1;2)$ là nghiệm của $mx+y\le5$.
+Gói cước điện thoại: gọi nội mạng 1 nghìn đồng mỗi phút, ngoại mạng 2 nghìn đồng mỗi phút. Muốn tốn không quá 200 nghìn đồng mỗi tháng. Lập bất phương trình và cho hai nghiệm.
+@cb
+Vẽ $d$: $3x-2y=6$ qua $(2;0)$ và $(0;-3)$, nét liền.;;Thay $O(0;0)$: $0\ge6$, sai. || Miền nghiệm là nửa mặt phẳng bờ $d$ không chứa $O$, kể cả bờ.
+Thay $x=1$, $y=2$: $m+2\le5$. || $m\le3$
+Gọi $x$, $y$ là số phút gọi nội mạng, ngoại mạng; $x\ge0$, $y\ge0$.;;$x+2y\le200$;;$(100;50)$: $100+100=200\le200$, đúng. $(50;20)$: $90\le200$, đúng. || $x+2y\le200$; hai nghiệm $(100;50)$, $(50;20)$
+## 10-4 | Hệ bất phương trình bậc nhất hai ẩn | miền đa giác
+@bia
+Trồng gì, trồng bao nhiêu để lãi nhiều nhất?
+@mt | Học xong bài này em làm được
+- Biểu diễn miền nghiệm của hệ bất phương trình.
+- Tìm giá trị lớn nhất, nhỏ nhất của $F=ax+by$ trên miền đa giác.
+- Giải bài toán tối ưu trong thực tế.
+@kt | Ôn lại
+$O$ có thuộc miền nghiệm của $x+y\le10$? || Có
+Giao của $x=8$ và $x+y=10$ || $(8;2)$
+$x\ge0$, $y\ge0$ là phần nào của mặt phẳng? || Góc phần tư thứ nhất
+$F=3x+2y$ tại $(8;2)$ || $28$
+@kd | Bác nông dân nên trồng gì? | miennghiem
+Có 10 sào đất. Cà chua lãi 3 triệu đồng mỗi sào, rau lãi 2 triệu đồng mỗi sào. Chỉ đủ giống cho nhiều nhất 8 sào cà chua.
+? Trồng mỗi loại bao nhiêu sào để lãi nhiều nhất?
++ Gọi $x$, $y$ là số sào cà chua, rau.
++= \he{x+y\le10\\x\le8\\x\ge0,\ y\ge0}
++! Cần tìm điểm trong miền tô màu cho $F=3x+2y$ lớn nhất.
+~ Để học sinh đoán trước, chưa bấm nút.
+@1 | Hệ bất phương trình và miền nghiệm | miennghiem
+!! Hệ gồm hai hay nhiều bất phương trình bậc nhất hai ẩn. Nghiệm chung là nghiệm của hệ.
++!! Miền nghiệm của hệ là <b>phần giao</b> các miền nghiệm.
++# Cách vẽ
++- Vẽ từng bờ trên cùng hệ trục.
+&- Gạch bỏ phần không là nghiệm của mỗi bất phương trình.
+&- Phần còn lại không bị gạch là miền nghiệm.
+@v1 | Biểu diễn miền nghiệm của hệ | miennghiem
+Biểu diễn miền nghiệm của hệ $\he{x+y\le10\\x\le8\\x\ge0,\ y\ge0}$ và tìm các đỉnh.
++ $x+y=10$ qua $(10;0)$, $(0;10)$; $O$ thỏa mãn nên lấy phía chứa $O$.
++ $x\le8$: bên trái đường thẳng $x=8$.
++ $x\ge0$, $y\ge0$: góc phần tư thứ nhất.
++! Miền tứ giác với các đỉnh $(0;0)$, $(8;0)$, $(8;2)$, $(0;10)$.
+@2 | Giá trị lớn nhất, nhỏ nhất của $F=ax+by$ | miennghiem
+!! Trên miền đa giác, $F$ đạt giá trị lớn nhất, nhỏ nhất tại một trong các <b>đỉnh</b>.
++ Vì sao? Các điểm có cùng giá trị $F$ nằm trên một đường thẳng. Tịnh tiến đường đó, điểm cuối cùng còn chạm miền là một đỉnh.
+~ Bấm nút, xem đường đỏ rời miền ở đâu.
+@pp | Giải bài toán tối ưu
+!! <b>Bước 1.</b> Đặt ẩn, lập hệ bất phương trình và biểu thức $F$.
++!! <b>Bước 2.</b> Vẽ miền nghiệm, tìm tọa độ các đỉnh.
++!! <b>Bước 3.</b> Tính $F$ tại các đỉnh.
++!! <b>Bước 4.</b> So sánh và trả lời.
+@v2 | Trả lời bài toán trồng trọt | miennghiem
+Tìm giá trị lớn nhất của $F=3x+2y$ trên miền nghiệm ở ví dụ 1.
++ ⟦Đỉnh|(0;0)|(8;0)|(8;2)|(0;10)//$F=3x+2y$|0|24|<b>28</b>|20⟧
++! Trồng 8 sào cà chua và 2 sào rau, lãi nhiều nhất 28 triệu đồng.
+@v3 | Tìm giá trị nhỏ nhất
+Mỗi ngày cần ít nhất 8 đơn vị vitamin A và 6 đơn vị vitamin C. Mỗi phần thức ăn I chứa 2 đơn vị A, 1 đơn vị C, giá 10 nghìn đồng. Mỗi phần thức ăn II chứa 1 đơn vị A, 2 đơn vị C, giá 12 nghìn đồng. Mua thế nào để rẻ nhất?
++ Gọi $x$, $y$ là số phần thức ăn I, II.
++= \he{2x+y\ge8\\x+2y\ge6\\x\ge0,\ y\ge0}\qquad F=10x+12y
++ Các đỉnh: $(0;8)$, $\left(\f{10}3;\f43\right)$, $(6;0)$.
++ ⟦Đỉnh|(0;8)|$\left(\dfrac{10}3;\dfrac43\right)$|(6;0)//$F$|96|$\dfrac{148}3\approx49{,}3$|60⟧
++! Rẻ nhất khoảng 49,3 nghìn đồng với $x=\f{10}3$, $y=\f43$.
+~ Nếu phải mua số phần nguyên: thử các điểm nguyên gần đó, $(3;2)$ cho 54, $(4;1)$ cho 52, chọn $(4;1)$.
+@v4 | Hệ có miền tam giác
+Tìm giá trị lớn nhất, nhỏ nhất của $F=x-y$ trên miền $\he{x+y\ge2\\x\le3\\y\le3}$.
++ Các đỉnh: $(3;-1)$, $(-1;3)$, $(3;3)$.
++ ⟦Đỉnh|(3;−1)|(−1;3)|(3;3)//$F=x-y$|4|−4|0⟧
++! Lớn nhất 4 tại $(3;-1)$, nhỏ nhất $-4$ tại $(-1;3)$.
+@sl | Bỏ quên điều kiện thực tế
+Chỉ lập $x+y\le10$ và $x\le8$ rồi kết luận miền nghiệm.
+---
+Lỗi: số sào đất không âm.
+&! Phải thêm $x\ge0$, $y\ge0$.
+@hn
+Điểm nào thuộc miền nghiệm của $\he{x-y<2\\x+y>1}$?
+- $(3;0)$
+- $(0;0)$
+* $(1;1)$
+- $(4;1)$
+= $1-1=0<2$ và $1+1=2>1$.
+@ln | Miền tam giác đỉnh $(0;0)$, $(4;0)$, $(0;3)$
+Lớn nhất của $F=x+y$ || $4$
+Lớn nhất của $F=x+2y$ || $6$
+Nhỏ nhất của $F=5x+y$ || $0$
+$(1;1)$ có thuộc miền? || Có
+@vd | Sản xuất bàn và ghế | sxban
+Làm một chiếc bàn cần 2 giờ mộc, 1 giờ sơn, lãi 400 nghìn đồng. Một chiếc ghế cần 1 giờ mộc, 1 giờ sơn, lãi 250 nghìn đồng. Mỗi ngày có 12 giờ mộc, 8 giờ sơn. Nên làm bao nhiêu bàn, ghế?
++ Gọi $x$, $y$ là số bàn, số ghế.
++= \he{2x+y\le12\\x+y\le8\\x\ge0,\ y\ge0}\qquad F=400x+250y
++ ⟦Đỉnh|(0;0)|(6;0)|(4;4)|(0;8)//$F$ (nghìn đồng)|0|2400|<b>2600</b>|2000⟧
++! Làm 4 bàn và 4 ghế, lãi 2,6 triệu đồng mỗi ngày.
+@ds
+Cho hệ $\begin{cases}x+y\le4\\x\ge1\\y\ge0\end{cases}$.
++ $(2;1)$ là nghiệm của hệ. || Thỏa mãn cả ba.
++ Miền nghiệm là miền tam giác. || Đỉnh $(1;0)$, $(4;0)$, $(1;3)$.
+- $O(0;0)$ thuộc miền nghiệm. || $0\ge1$ sai.
++ Giá trị lớn nhất của $F=x+2y$ là 7. || Tại $(1;3)$.
+@tk
+## Miền nghiệm của hệ
+Giao của các nửa mặt phẳng.
+## Tối ưu
+Lớn nhất, nhỏ nhất tại đỉnh.
+## Thực tế
+Nhớ $x\ge0$, $y\ge0$.
+Trả lời bằng lời.
+@bt
+Biểu diễn miền nghiệm của $\he{x+2y\le8\\x-y\le2\\x\ge0,\ y\ge0}$ và tìm các đỉnh.
+Với miền trên, tìm giá trị lớn nhất của $F=2x+3y$.
+Một xưởng bánh có 9 kg bột và 4 kg đường. Mỗi khay bánh loại A cần 1,5 kg bột, 0,5 kg đường, lãi 60 nghìn đồng. Mỗi khay loại B cần 1 kg bột, 0,5 kg đường, lãi 50 nghìn đồng. Nên làm bao nhiêu khay mỗi loại?
+@cb
+Vẽ các bờ $x+2y=8$ và $x-y=2$, lấy phía chứa $O$, trong góc phần tư thứ nhất.;;Giao của $x+2y=8$ và $x-y=2$: $x=4$, $y=2$. || Miền tứ giác đỉnh $(0;0)$, $(2;0)$, $(4;2)$, $(0;4)$
+Tính $F$ tại các đỉnh:;;⟦Đỉnh|(0;0)|(2;0)|(4;2)|(0;4)//$F=2x+3y$|0|4|14|12⟧ || Giá trị lớn nhất 14 tại $(4;2)$
+Gọi $x$, $y$ là số khay loại A, B. $F=60x+50y$.;;$\he{1{,}5x+y\le9\\0{,}5x+0{,}5y\le4\\x\ge0,\ y\ge0}$;;⟦Đỉnh|(0;0)|(6;0)|(2;6)|(0;8)//$F$|0|360|420|400⟧ || 2 khay loại A, 6 khay loại B, lãi 420 nghìn đồng
+### Toán 10 · Chương III. Hệ thức lượng trong tam giác
+## 10-5 | Giá trị lượng giác của một góc từ 0° đến 180° | sin, cos
+@bia
+Góc tù cũng có sin, cos: nhờ nửa đường tròn đơn vị.
+@mt | Học xong bài này em làm được
+- Tính giá trị lượng giác của góc từ $0^\circ$ đến $180^\circ$.
+- Dùng quan hệ giữa hai góc bù nhau, phụ nhau.
+- Dùng các hệ thức cơ bản để tính và chứng minh.
+@kt | Ôn lại lớp 9
+$\sin$ góc nhọn || Đối chia huyền
+$\sin30^\circ$, $\cos60^\circ$ || $\f12$, $\f12$
+$\tan45^\circ$ || $1$
+Trong tam giác vuông, $\sin$ của góc này bằng || $\cos$ của góc kia
+@kd | Góc tù không có trong tam giác vuông | nuatron
+Lớp 9 chỉ định nghĩa sin, cos cho góc nhọn.
+? $\sin120^\circ$, $\cos120^\circ$ tính thế nào?
++ Đưa góc vào nửa đường tròn bán kính 1, dùng <b>tọa độ</b> thay cho tỉ số cạnh.
++! Với góc nhọn, hai cách cho cùng kết quả.
+~ Kéo điểm $M$ trên nửa đường tròn.
+@1 | Định nghĩa | nuatron
+Nửa đường tròn đơn vị: tâm $O$, bán kính 1, nằm phía trên $Ox$. Điểm $M(x_0;y_0)$ sao cho $\widehat{xOM}=\alpha$.
++!! $\sin\alpha=y_0$, $\quad\cos\alpha=x_0$
++!! $\tan\alpha=\f{y_0}{x_0}$ $(x_0\ne0)$, $\quad\cot\alpha=\f{x_0}{y_0}$ $(y_0\ne0)$
++- $\alpha$ tù: $\sin\alpha>0$, $\cos\alpha<0$, $\tan\alpha<0$.
+@1 | Bảng giá trị đặc biệt
+⟦$\alpha$|$0^\circ$|$30^\circ$|$45^\circ$|$60^\circ$|$90^\circ$|$120^\circ$|$135^\circ$|$150^\circ$|$180^\circ$//$\sin\alpha$|0|$\dfrac12$|$\dfrac{\sqrt2}2$|$\dfrac{\sqrt3}2$|1|$\dfrac{\sqrt3}2$|$\dfrac{\sqrt2}2$|$\dfrac12$|0//$\cos\alpha$|1|$\dfrac{\sqrt3}2$|$\dfrac{\sqrt2}2$|$\dfrac12$|0|$-\dfrac12$|$-\dfrac{\sqrt2}2$|$-\dfrac{\sqrt3}2$|$-1$//$\tan\alpha$|0|$\dfrac{\sqrt3}3$|1|$\sqrt3$||$-\sqrt3$|$-1$|$-\dfrac{\sqrt3}3$|0⟧
+@2 | Góc bù nhau, góc phụ nhau | nuatron
+!! <b>Bù nhau:</b> $\sin(180^\circ-\alpha)=\sin\alpha$<br>$\cos(180^\circ-\alpha)=-\cos\alpha$<br>$\tan(180^\circ-\alpha)=-\tan\alpha$
++!! <b>Phụ nhau:</b> $\sin(90^\circ-\alpha)=\cos\alpha$, $\tan(90^\circ-\alpha)=\cot\alpha$
+~ Kéo từ 50 độ sang 130 độ: hai điểm đối xứng qua trục $Oy$.
+@v1 | Tính giá trị biểu thức
+Tính $A=\sin150^\circ+\cos120^\circ-\tan135^\circ$.
++= \sin150^\circ=\sin30^\circ=\f12
++= \cos120^\circ=-\cos60^\circ=-\f12
++= \tan135^\circ=-\tan45^\circ=-1
++! $A=\f12-\f12+1=1$
+@v2 | Dùng góc bù để rút gọn
+Tính $B=\cos20^\circ+\cos80^\circ+\cos100^\circ+\cos160^\circ$.
++= \cos160^\circ=-\cos20^\circ,\quad\cos100^\circ=-\cos80^\circ
++= B=\cos20^\circ+\cos80^\circ-\cos80^\circ-\cos20^\circ
++! $B=0$
+@3 | Hệ thức cơ bản
+!! $\sin^2\alpha+\cos^2\alpha=1$
++!! $1+\tan^2\alpha=\f1{\cos^2\alpha}$ $(\alpha\ne90^\circ)$
++!! $1+\cot^2\alpha=\f1{\sin^2\alpha}$ $(0^\circ<\alpha<180^\circ)$
++ Chứng minh hệ thức đầu: $M$ thuộc đường tròn bán kính 1 nên $x_0^2+y_0^2=OM^2=1$.
+@v3 | Biết một giá trị, tính các giá trị khác
+Cho góc tù $\alpha$ có $\sin\alpha=\f35$. Tính $\cos\alpha$, $\tan\alpha$.
++= \cos^2\alpha=1-\f9{25}=\f{16}{25}
++ $\alpha$ tù nên $\cos\alpha<0$.
++= \cos\alpha=-\f45,\quad\tan\alpha=\f{\sin\alpha}{\cos\alpha}=-\f34
++! $\cos\alpha=-\f45$; $\tan\alpha=-\f34$
+@v4 | Tính biểu thức theo $\tan$
+Cho $\tan\alpha=2$. Tính $P=\f{3\sin\alpha-\cos\alpha}{\sin\alpha+\cos\alpha}$.
++ $\cos\alpha\ne0$, chia cả tử và mẫu cho $\cos\alpha$:
++= P=\f{3\tan\alpha-1}{\tan\alpha+1}=\f{6-1}{2+1}
++! $P=\f53$
+@sl | Quên dấu âm
+$\cos150^\circ=\cos30^\circ=\f{\sqrt3}2$ vì $150^\circ$ và $30^\circ$ bù nhau.
+---
+Lỗi: hai góc bù nhau có cos <b>đối nhau</b>.
+&! $\cos150^\circ=-\f{\sqrt3}2$
+@hn
+Cho $\alpha$ là góc tù. Khẳng định nào đúng?
+- $\sin\alpha<0$
+* $\cos\alpha<0$
+- $\tan\alpha>0$
+- $\sin\alpha+\cos\alpha=1$
+= Góc tù có $M$ nằm bên trái trục $Oy$.
+@ln | Tính nhanh
+$\sin135^\circ$ || $\f{\sqrt2}2$
+$\cos180^\circ$ || $-1$
+$\sin^2 20^\circ+\cos^2 20^\circ$ || $1$
+$\tan150^\circ$ || $-\f{\sqrt3}3$
+$\cos\alpha=-\f12$: $\alpha$ || $120^\circ$
+@vd | Chiều cao cánh cổng nâng | barie
+Thanh chắn đường dài 4 m quay quanh một đầu, trục quay cách mặt đất 1 m. Khi thanh mở góc $\alpha$, đầu thanh cao bao nhiêu? Tính với $\alpha=30^\circ$ và $\alpha=120^\circ$.
++= h=1+4\sin\alpha
++= \alpha=30^\circ:\ h=1+4\cdot\f12=3
++= \alpha=120^\circ:\ h=1+4\cdot\f{\sqrt3}2\approx4{,}46
++! 3 m và khoảng 4,46 m.
+~ Công thức vẫn đúng khi góc tù: đó là lợi ích của định nghĩa mới.
+@ds
+Cho tam giác $ABC$.
++ $\sin(A+B)=\sin C$ || $A+B=180^\circ-C$.
+- $\cos(A+B)=\cos C$ || Bằng $-\cos C$.
++ $\sin A>0$ || $0^\circ<A<180^\circ$.
++ Nếu $\cos A<0$ thì $A$ tù. || Góc tù có cos âm.
+@tk
+## Định nghĩa
+$\sin$ là tung độ, $\cos$ là hoành độ.
+## Góc bù
+sin bằng nhau.
+cos, tan đối nhau.
+## Hệ thức
+$\sin^2\alpha+\cos^2\alpha=1$
+@bt
+Tính $A=2\sin120^\circ+\cos150^\circ-\tan120^\circ$.
+Cho $\cos\alpha=-\f5{13}$, $0^\circ<\alpha<180^\circ$. Tính $\sin\alpha$, $\tan\alpha$.
+Chứng minh $(\sin\alpha+\cos\alpha)^2+(\sin\alpha-\cos\alpha)^2=2$.
+@cb
+$\sin120^\circ=\f{\sqrt3}2,\quad\cos150^\circ=-\f{\sqrt3}2,\quad\tan120^\circ=-\sqrt3$;;$A=\sqrt3-\f{\sqrt3}2+\sqrt3$ || $A=\f{3\sqrt3}2$
+$\sin^2\alpha=1-\f{25}{169}=\f{144}{169}$;;$0^\circ<\alpha<180^\circ$ nên $\sin\alpha>0$.;;$\sin\alpha=\f{12}{13},\quad\tan\alpha=\f{12}{13}:\left(-\f5{13}\right)$ || $\sin\alpha=\f{12}{13}$; $\tan\alpha=-\f{12}5$
+$(\sin\alpha+\cos\alpha)^2=1+2\sin\alpha\cos\alpha$;;$(\sin\alpha-\cos\alpha)^2=1-2\sin\alpha\cos\alpha$;;Cộng hai vế: tổng bằng $1+1=2$. || Điều phải chứng minh.
+## 10-6 | Hệ thức lượng trong tam giác | a² = b² + c² − 2bc cos A
+@bia
+Đo bề rộng con sông mà không cần bơi qua.
+@mt | Học xong bài này em làm được
+- Dùng định lí cosin, định lí sin.
+- Tính diện tích, bán kính đường tròn nội tiếp, ngoại tiếp.
+- Giải tam giác và ứng dụng đo đạc.
+@kt | Ôn lại
+Định lí Pythagore || $a^2=b^2+c^2$ (vuông tại $A$)
+Tổng ba góc tam giác || $180^\circ$
+$\cos120^\circ$ || $-\f12$
+Diện tích tam giác || Nửa đáy nhân đường cao
+@kd | Con sông rộng bao nhiêu? | quasong
+Đứng ở bờ này, có thước dây và dụng cụ đo góc. Bên kia sông có một cái cây.
+? Không qua sông, làm sao biết sông rộng bao nhiêu?
++ Chọn hai điểm $A$, $B$ trên bờ, đo $AB$ và hai góc nhìn cây.
++! Biết một cạnh, hai góc của tam giác thì tính được các cạnh còn lại.
+~ Kéo hai góc để thấy vị trí cây thay đổi.
+@1 | Định lí cosin | tamgiac
+Trong tam giác $ABC$, $BC=a$, $CA=b$, $AB=c$:
++!! $a^2=b^2+c^2-2bc\cos A$
++!! $\cos A=\f{b^2+c^2-a^2}{2bc}$
++- $A=90^\circ$: trở về định lí Pythagore.
+&- $A$ tù: $\cos A<0$ nên $a^2>b^2+c^2$.
+~ Kéo góc A đến 90 độ rồi vượt qua.
+@v1 | Tính cạnh và góc | tamgiac
+Tam giác $ABC$ có $b=5$, $c=7$, $A=60^\circ$. Tính $a$ và $\cos C$.
++= a^2=25+49-2\cdot5\cdot7\cdot\f12=39\Rightarrow a=\sqrt{39}
++= \cos C=\f{a^2+b^2-c^2}{2ab}=\f{39+25-49}{2\cdot5\sqrt{39}}=\f{15}{10\sqrt{39}}
++! $a=\sqrt{39}\approx6{,}24$; $\cos C\approx0{,}24$, $C\approx76{,}1^\circ$
+@2 | Định lí sin | tamgiac
+!! $\f a{\sin A}=\f b{\sin B}=\f c{\sin C}=2R$
++ $R$ là bán kính đường tròn ngoại tiếp.
++# Khi nào dùng?
++- Biết một cạnh và hai góc: định lí sin.
+&- Biết hai cạnh và góc xen giữa, hoặc ba cạnh: định lí cosin.
+@v2 | Dùng định lí sin
+Tam giác $ABC$ có $B=45^\circ$, $C=75^\circ$, $a=6$. Tính $b$, $R$.
++= A=180^\circ-45^\circ-75^\circ=60^\circ
++= 2R=\f a{\sin A}=\f6{\f{\sqrt3}2}=4\sqrt3\Rightarrow R=2\sqrt3
++= b=2R\sin B=4\sqrt3\cdot\f{\sqrt2}2=2\sqrt6
++! $b=2\sqrt6\approx4{,}9$; $R=2\sqrt3\approx3{,}46$
+@3 | Các công thức diện tích
+!! $S=\f12ah_a=\f12bc\sin A$
++!! $S=\f{abc}{4R}=pr$, $\quad p=\f{a+b+c}2$
++!! $S=\sqrt{p(p-a)(p-b)(p-c)}$ (công thức Heron)
++ $r$: bán kính đường tròn nội tiếp.
+@v3 | Tam giác biết ba cạnh
+Tam giác có ba cạnh 13, 14, 15. Tính $S$, $r$, $R$.
++= p=\f{13+14+15}2=21
++= S=\sqrt{21\cdot8\cdot7\cdot6}=84
++= r=\f Sp=\f{84}{21}=4
++= R=\f{abc}{4S}=\f{13\cdot14\cdot15}{336}=\f{65}8
++! $S=84$; $r=4$; $R=8{,}125$
+@4 | Giải tam giác
+Giải tam giác: tìm các cạnh và các góc còn lại.
++⟦Biết|Dùng//Hai cạnh và góc xen giữa|Định lí cosin tìm cạnh thứ ba//Ba cạnh|Định lí cosin tìm góc//Một cạnh và hai góc|Tổng ba góc, rồi định lí sin⟧
++% Biết hai cạnh và góc không xen giữa: có thể có hai đáp số.
+@v4 | Tính độ dài đường trung tuyến
+Tam giác $ABC$ có $a=7$, $b=8$, $c=6$. Tính độ dài trung tuyến $AM$.
++ Trong tam giác $ABC$: $\cos B=\f{a^2+c^2-b^2}{2ac}=\f{49+36-64}{84}=\f14$.
++ Trong tam giác $ABM$, $BM=\f72$:
++= AM^2=36+\f{49}4-2\cdot6\cdot\f72\cdot\f14=\f{151}4
++! $AM=\f{\sqrt{151}}2\approx6{,}14$
+@sl | Nhầm góc xen giữa
+$b=5$, $c=7$, $B=60^\circ$:
+= a^2=5^2+7^2-2\cdot5\cdot7\cos60^\circ
+---
+Lỗi: góc xen giữa $b$ và $c$ là $A$, không phải $B$.
+& Viết định lí cho cạnh $b$:
+&= 5^2=a^2+7^2-2\cdot a\cdot7\cos60^\circ
+& $a^2-7a+24=0$, $\Delta=-47<0$.
+&! Không có tam giác nào như vậy.
+@hn
+Tam giác $ABC$ có $a=7$, $b=5$, $c=3$. Góc $A$ bằng
+- $60^\circ$
+- $90^\circ$
+* $120^\circ$
+- $150^\circ$
+= $\cos A=\f{25+9-49}{30}=-\f12$.
+@ln | Tính nhanh
+$b=4$, $c=5$, $A=30^\circ$: $S$ || $5$
+Tam giác đều cạnh 6: $R$ || $2\sqrt3$
+$a=10$, $A=30^\circ$: $R$ || $10$
+Cạnh 3, 4, 5: $r$ || $1$
+@vd | Đo bề rộng con sông | quasong
+$AB=70$ m, $\widehat{CAB}=62^\circ$, $\widehat{CBA}=54^\circ$, $C$ là gốc cây bên kia sông. Tính bề rộng con sông.
++= C=180^\circ-62^\circ-54^\circ=64^\circ
++= AC=\f{AB\sin B}{\sin C}=\f{70\sin54^\circ}{\sin64^\circ}\approx63{,}0
++ Bề rộng là đường cao kẻ từ $C$:
++= h=AC\sin A\approx63{,}0\cdot\sin62^\circ\approx55{,}6
++! Con sông rộng khoảng 55,6 m.
+@ds
+Tam giác $ABC$ có $AB=5$, $AC=8$, $A=60^\circ$.
++ $BC=7$ || $25+64-40=49$.
++ $S=10\sqrt3$ || $\frac12\cdot5\cdot8\cdot\frac{\sqrt3}2$.
+- $R=7$ || $R=\frac{7}{2\sin60^\circ}=\frac{7\sqrt3}3$.
++ $r=\sqrt3$ || $p=10$, $r=\frac Sp$.
+@tk
+## Định lí cosin
+Hai cạnh, góc xen giữa; ba cạnh.
+## Định lí sin
+Một cạnh, hai góc; tìm $R$.
+## Diện tích
+$\f12bc\sin A$, $pr$, $\f{abc}{4R}$, Heron.
+@bt
+Tam giác $ABC$ có $a=8$, $b=5$, $C=60^\circ$. Tính $c$, $S$, $R$.
+Tam giác $ABC$ có $A=75^\circ$, $B=45^\circ$, $c=10$. Tính $b$.
+Hai tàu rời cảng cùng lúc, theo hai hướng tạo góc $60^\circ$, tốc độ 30 km/h và 40 km/h. Sau 2 giờ hai tàu cách nhau bao xa?
+@cb
+$c^2=64+25-2\cdot8\cdot5\cdot\f12=49\Rightarrow c=7$;;$S=\f12\cdot8\cdot5\cdot\f{\sqrt3}2=10\sqrt3$;;$R=\f{c}{2\sin C}=\f7{\sqrt3}$ || $c=7$; $S=10\sqrt3$; $R=\f{7\sqrt3}3$
+$C=180^\circ-75^\circ-45^\circ=60^\circ$;;$b=\f{c\sin B}{\sin C}=\f{10\cdot\f{\sqrt2}2}{\f{\sqrt3}2}$ || $b=\f{10\sqrt6}3\approx8{,}16$
+Sau 2 giờ, hai tàu đi được 60 km và 80 km.;;$d^2=60^2+80^2-2\cdot60\cdot80\cdot\cos60^\circ=5200$ || $d=20\sqrt{13}\approx72{,}1$ km
+### Toán 10 · Chương IV. Vectơ
+## 10-7 | Các khái niệm mở đầu | vectơ AB
+@bia
+Có những đại lượng, chỉ nói độ lớn thì chưa đủ.
+@mt | Học xong bài này em làm được
+- Hiểu vectơ, độ dài, vectơ-không.
+- Nhận biết hai vectơ cùng phương, cùng hướng, bằng nhau.
+- Biểu diễn lực, vận tốc bằng vectơ.
+@kt | Khởi động
+Khối lượng, nhiệt độ có hướng không? || Không
+Lực, vận tốc có hướng không? || Có
+Hình bình hành có cặp cạnh nào song song? || Hai cặp cạnh đối
+Trung điểm $M$ của $AB$ || $MA=MB$, $M$ nằm giữa
+@kd | Gió thổi bao nhiêu là đủ thông tin? | giobao
+Bản tin: “Gió mạnh 40 km/h.”
+? Thuyền buồm đã đủ thông tin để đi chưa?
++ Chưa: cần biết gió thổi về <b>hướng nào</b>.
++! Đại lượng có cả độ lớn và hướng được biểu diễn bằng <b>vectơ</b>.
+~ Kéo hướng gió và tốc độ gió.
+@1 | Khái niệm vectơ
+!! Vectơ là một đoạn thẳng <b>có hướng</b>: đã chọn điểm đầu, điểm cuối.
++- $\vt{AB}$: điểm đầu $A$, điểm cuối $B$. Viết gọn $\vec a$, $\vec b$.
++- Độ dài của $\vt{AB}$: $|\vt{AB}|=AB$.
++- Vectơ-không $\vec0=\vt{AA}$: độ dài 0, cùng hướng với mọi vectơ.
++% $\vt{AB}$ và $\vt{BA}$ là hai vectơ khác nhau.
+@2 | Cùng phương, cùng hướng, bằng nhau | haivt
+- <b>Giá</b> của vectơ: đường thẳng đi qua điểm đầu và điểm cuối.
++!! Hai vectơ <b>cùng phương</b>: giá song song hoặc trùng nhau.
++!! Cùng phương thì hoặc <b>cùng hướng</b>, hoặc <b>ngược hướng</b>.
++!! $\vec a=\vec b$ khi cùng hướng và cùng độ dài.
++ $A$, $B$, $C$ thẳng hàng khi và chỉ khi $\vt{AB}$, $\vt{AC}$ cùng phương.
+@v1 | Tìm vectơ bằng nhau
+Hình bình hành $ABCD$ tâm $O$. Tìm các vectơ khác $\vec0$, có điểm đầu và điểm cuối là các đỉnh hoặc $O$: a) bằng $\vt{AB}$; b) bằng $\vt{AO}$; c) ngược hướng với $\vt{OB}$.
++- a) $\vt{DC}$
++- b) $\vt{OC}$
++- c) $\vt{BO}$, $\vt{OD}$, $\vt{BD}$
+~ Nhắc: $\vt{CD}$ không bằng $\vt{AB}$ vì ngược hướng.
+@v2 | Chứng minh bằng vectơ
+Tứ giác $ABCD$ có $\vt{AB}=\vt{DC}$, $A$, $B$, $C$ không thẳng hàng. Chứng minh $ABCD$ là hình bình hành.
++ $\vt{AB}=\vt{DC}$ nên $AB\parallel DC$ (hoặc trùng) và $AB=DC$.
++ $A$, $B$, $C$ không thẳng hàng nên hai đường thẳng không trùng nhau.
++ Tứ giác có một cặp cạnh đối song song và bằng nhau.
++! $ABCD$ là hình bình hành.
+@v3 | Tính độ dài vectơ
+Hình vuông $ABCD$ cạnh 4, tâm $O$. Tính $|\vt{AC}|$, $|\vt{OB}|$, $|\vt{CD}|$.
++= |\vt{AC}|=AC=4\sqrt2
++= |\vt{OB}|=\f12BD=2\sqrt2
++= |\vt{CD}|=4
+@v4 | Dùng đường trung bình
+Tam giác $ABC$, $M$, $N$, $P$ là trung điểm $AB$, $AC$, $BC$. Tìm các vectơ bằng $\vt{MN}$.
++ $MN$ là đường trung bình: $MN\parallel BC$, $MN=\f12BC=BP=PC$.
++ Các vectơ cùng hướng với $\vt{MN}$: $\vt{BP}$, $\vt{PC}$.
++! $\vt{MN}=\vt{BP}=\vt{PC}$
+@sl | So sánh hai vectơ
+$|\vec a|=|\vec b|$ nên $\vec a=\vec b$.
+---
+Lỗi: mới có cùng độ dài.
+& Hai cạnh kề của hình vuông bằng nhau nhưng $\vt{AB}\ne\vt{AD}$.
+&! Cần thêm điều kiện cùng hướng.
+@hn
+Hình bình hành $ABCD$. Khẳng định nào đúng?
+- $\vt{AB}=\vt{CD}$
+* $\vt{AD}=\vt{BC}$
+- $\vt{AC}=\vt{BD}$
+- $\vt{AB}=\vt{BC}$
+= $\vt{AD}$ và $\vt{BC}$ cùng hướng, cùng độ dài.
+@ln | Trả lời nhanh
+Từ 2 điểm phân biệt lập được mấy vectơ khác $\vec0$? || $2$
+Từ 3 điểm phân biệt? || $6$
+Độ dài của $\vt{AA}$ || $0$
+$M$ là trung điểm $AB$: $\vt{AM}$ bằng vectơ nào? || $\vt{MB}$
+@vd | Bản tin gió cho tàu cá | giobao
+Lúc 8 giờ gió thổi về hướng đông với tốc độ 20 km/h, lúc 14 giờ gió thổi về hướng đông với tốc độ 40 km/h, lúc 20 giờ gió thổi về hướng tây với tốc độ 20 km/h. Biểu diễn bằng ba vectơ $\vec a$, $\vec b$, $\vec c$. So sánh hướng và độ dài.
++ Lấy tỉ xích: 1 cm ứng với 10 km/h. $|\vec a|=2$ cm, $|\vec b|=4$ cm, $|\vec c|=2$ cm.
++ $\vec a$ và $\vec b$ cùng hướng, $|\vec b|=2|\vec a|$.
++ $\vec a$ và $\vec c$ ngược hướng, $|\vec a|=|\vec c|$.
++! Không có hai vectơ nào bằng nhau: gió đã đổi về tốc độ hoặc đổi hướng.
+@ds
+Cho tam giác đều $ABC$ cạnh $a$.
+- $\overrightarrow{AB}=\overrightarrow{AC}$ || Cùng độ dài nhưng khác hướng.
++ $|\overrightarrow{AB}|=|\overrightarrow{BC}|$ || Cùng bằng $a$.
++ $\overrightarrow{AB}$ và $\overrightarrow{BA}$ ngược hướng. || Đổi điểm đầu, điểm cuối.
+- $\overrightarrow{AB}$ và $\overrightarrow{BC}$ cùng phương. || Giá cắt nhau.
+@tk
+## Vectơ
+Đoạn thẳng có hướng.
+## Cùng phương
+Giá song song hoặc trùng.
+## Bằng nhau
+Cùng hướng và cùng độ dài.
+@bt
+Lục giác đều $ABCDEF$ tâm $O$. Tìm các vectơ bằng $\vt{AB}$ có điểm đầu, điểm cuối là các đỉnh hoặc $O$.
+Hình thoi $ABCD$ cạnh $a$, $\widehat{BAD}=60^\circ$. Tính $|\vt{BD}|$, $|\vt{AC}|$.
+Cho tứ giác $ABCD$, $M$, $N$, $P$, $Q$ là trung điểm $AB$, $BC$, $CD$, $DA$. Chứng minh $\vt{MN}=\vt{QP}$.
+@cb
+Lục giác đều có $OABC$, $FABO$, … là các hình thoi.;;Các đoạn song song và bằng $AB$: $FO$, $OC$, $ED$. || $\vt{AB}=\vt{FO}=\vt{OC}=\vt{ED}$
+Tam giác $ABD$ có $AB=AD=a$, góc $60^\circ$ nên đều: $BD=a$.;;$AO$ là đường cao tam giác đều: $AO=\f{a\sqrt3}2$.;;$AC=2AO=a\sqrt3$ || $|\vt{BD}|=a$; $|\vt{AC}|=a\sqrt3$
+$MN$ là đường trung bình của tam giác $ABC$: $MN\parallel AC$, $MN=\f12AC$.;;$QP$ là đường trung bình của tam giác $ADC$: $QP\parallel AC$, $QP=\f12AC$.;;Hai vectơ cùng hướng với $\vt{AC}$, cùng độ dài. || $\vt{MN}=\vt{QP}$, điều phải chứng minh.
+## 10-8 | Tổng và hiệu của hai vectơ | a + b
+@bia
+Thuyền chèo thẳng mà vẫn trôi chéo: hai vận tốc cộng lại.
+@mt | Học xong bài này em làm được
+- Cộng, trừ vectơ bằng quy tắc ba điểm, quy tắc hình bình hành.
+- Dùng tính chất trung điểm, trọng tâm.
+- Tìm hợp lực, vận tốc tổng hợp.
+@kt | Ôn lại
+Hai vectơ bằng nhau khi nào? || Cùng hướng, cùng độ dài
+Hình bình hành $ABCD$: $\vt{DC}$ bằng || $\vt{AB}$
+$|\vt{AB}|$ là gì? || Độ dài $AB$
+$M$ là trung điểm $AB$: $\vt{MA}$, $\vt{MB}$ || Ngược hướng, cùng độ dài
+@kd | Chèo thẳng mà đi chéo | thuyen
+Người chèo thuyền hướng thẳng sang bờ bên kia với tốc độ 5 km/h, nước chảy 2 km/h.
+? Thuyền thực sự đi theo hướng nào?
++! Theo đường chéo của hình bình hành tạo bởi hai vectơ vận tốc.
+~ Kéo tốc độ nước về 0 rồi tăng dần.
+@1 | Tổng của hai vectơ | haivt
+!! <b>Quy tắc ba điểm:</b> $\vt{AB}+\vt{BC}=\vt{AC}$
++!! <b>Quy tắc hình bình hành:</b> $ABCD$ là hình bình hành thì $\vt{AB}+\vt{AD}=\vt{AC}$
++= \vec a+\vec b=\vec b+\vec a;\quad(\vec a+\vec b)+\vec c=\vec a+(\vec b+\vec c)
++% Nói chung $|\vec a+\vec b|\ne|\vec a|+|\vec b|$.
+~ Bấm hai nút để so sánh hai quy tắc.
+@2 | Hiệu của hai vectơ
+Vectơ đối của $\vec a$: cùng độ dài, ngược hướng, kí hiệu $-\vec a$. $-\vt{AB}=\vt{BA}$.
++!! $\vec a-\vec b=\vec a+(-\vec b)$
++!! <b>Quy tắc hiệu:</b> $\vt{OB}-\vt{OA}=\vt{AB}$
++ Đọc: “cuối trừ đầu”, hai vectơ phải cùng gốc.
+@v1 | Rút gọn biểu thức vectơ
+Rút gọn $\vec u=\vt{AB}+\vt{CD}+\vt{BC}$ và $\vec v=\vt{AB}-\vt{AC}+\vt{DC}$.
++= \vec u=(\vt{AB}+\vt{BC})+\vt{CD}=\vt{AC}+\vt{CD}=\vt{AD}
++= \vec v=\vt{CB}+\vt{DC}=\vt{DC}+\vt{CB}=\vt{DB}
++! $\vec u=\vt{AD}$; $\vec v=\vt{DB}$
+@3 | Trung điểm và trọng tâm
+!! $M$ là trung điểm $AB$ $\Leftrightarrow\vt{MA}+\vt{MB}=\vec0$
++!! $G$ là trọng tâm tam giác $ABC$ $\Leftrightarrow\vt{GA}+\vt{GB}+\vt{GC}=\vec0$
++ Ý nghĩa vật lí: trọng tâm là điểm đặt ngón tay để tấm bìa tam giác nằm thăng bằng.
+@v2 | Chứng minh đẳng thức vectơ
+Cho bốn điểm $A$, $B$, $C$, $D$. Chứng minh $\vt{AB}+\vt{CD}=\vt{AD}+\vt{CB}$.
++ Chèn điểm $D$ vào $\vt{AB}$: $\vt{AB}=\vt{AD}+\vt{DB}$.
++= \vt{AB}+\vt{CD}=\vt{AD}+\vt{DB}+\vt{CD}
++= =\vt{AD}+(\vt{CD}+\vt{DB})=\vt{AD}+\vt{CB}
++! Điều phải chứng minh.
+@v3 | Tính độ dài của tổng, hiệu
+Tam giác đều $ABC$ cạnh $a$. Tính $|\vt{AB}+\vt{AC}|$ và $|\vt{AB}-\vt{AC}|$.
++ Dựng hình bình hành $ABDC$: $\vt{AB}+\vt{AC}=\vt{AD}$, $AD=2AM$ với $M$ là trung điểm $BC$.
++= |\vt{AB}+\vt{AC}|=2\cdot\f{a\sqrt3}2=a\sqrt3
++= |\vt{AB}-\vt{AC}|=|\vt{CB}|=a
++! $a\sqrt3$ và $a$
+@sl | Cộng độ dài
+Tam giác đều cạnh $a$: $|\vt{AB}+\vt{AC}|=a+a=2a$.
+---
+Lỗi: chỉ cộng được độ dài khi hai vectơ cùng hướng.
+&! Dùng hình bình hành: $|\vt{AB}+\vt{AC}|=a\sqrt3$
+@hn
+Hình bình hành $ABCD$ tâm $O$. $\vt{OA}+\vt{OB}+\vt{OC}+\vt{OD}$ bằng
+- $4\vt{OA}$
+* $\vec0$
+- $\vt{AC}$
+- $\vt{BD}$
+= $\vt{OA}+\vt{OC}=\vec0$, $\vt{OB}+\vt{OD}=\vec0$.
+@ln | Rút gọn nhanh
+$\vt{MN}+\vt{NP}$ || $\vt{MP}$
+$\vt{AB}-\vt{AD}$ || $\vt{DB}$
+$\vt{AB}+\vt{BA}$ || $\vec0$
+$\vt{AB}+\vt{BC}+\vt{CA}$ || $\vec0$
+Hình vuông cạnh 1: $|\vt{AB}+\vt{AD}|$ || $\sqrt2$
+@vd | Thuyền qua sông | thuyen
+Thuyền hướng thẳng sang bờ bên kia với tốc độ 5 km/h so với nước. Nước chảy 2 km/h song song bờ. Tính tốc độ thật của thuyền và góc lệch.
++ $\vec v=\vec v_1+\vec v_2$, hai vectơ vuông góc.
++= |\vec v|=\sqrt{5^2+2^2}=\sqrt{29}\approx5{,}39
++= \tan\varphi=\f25\Rightarrow\varphi\approx21{,}8^\circ
++! Khoảng 5,39 km/h, lệch $21{,}8^\circ$ so với phương vuông góc bờ.
+@vd | Kéo co | keoco
+Hai đội kéo một sợi dây về hai phía với lực 300 N và 350 N. Sợi dây dịch về phía nào? Hợp lực bao nhiêu? Khi nào dây đứng yên?
++ Hai lực cùng phương, ngược hướng.
++= |\vec F_1+\vec F_2|=350-300=50
++ Hợp lực 50 N, hướng về đội kéo mạnh hơn.
++! Dây đứng yên khi $\vec F_1+\vec F_2=\vec0$, tức hai lực đối nhau.
+@ds
+Cho hình vuông $ABCD$ cạnh 1.
++ $\overrightarrow{AB}+\overrightarrow{AD}=\overrightarrow{AC}$ || Quy tắc hình bình hành.
+- $\overrightarrow{AB}-\overrightarrow{AD}=\overrightarrow{BD}$ || Bằng $\overrightarrow{DB}$.
++ $|\overrightarrow{AB}-\overrightarrow{AD}|=\sqrt2$ || Độ dài đường chéo.
++ $\overrightarrow{AB}+\overrightarrow{CD}=\vec0$ || Hai vectơ đối nhau.
+@tk
+## Tổng
+Ba điểm: nối tiếp.
+Hình bình hành: chung gốc.
+## Hiệu
+Chung gốc, cuối trừ đầu.
+## Cân bằng
+Trung điểm, trọng tâm: tổng bằng $\vec0$.
+@bt
+Hình chữ nhật $ABCD$ có $AB=3$, $AD=4$. Tính $|\vt{AB}+\vt{AD}|$, $|\vt{AB}+\vt{AC}|$.
+Hình bình hành $ABCD$, $M$ là điểm bất kì. Chứng minh $\vt{MA}+\vt{MC}=\vt{MB}+\vt{MD}$.
+Hai lực cùng độ lớn 50 N tác dụng vào một vật, tạo với nhau góc $60^\circ$. Tính độ lớn hợp lực.
+@cb
+$|\vt{AB}+\vt{AD}|=|\vt{AC}|=\sqrt{3^2+4^2}=5$;;$\vt{AB}+\vt{AC}=\vt{AE}$ với $ABEC$ là hình bình hành; $AE=2AM$, $M$ là trung điểm $BC$.;;$AM=\sqrt{3^2+2^2}=\sqrt{13}$ || $5$ và $2\sqrt{13}$
+$\vt{MA}-\vt{MB}=\vt{BA},\quad\vt{MD}-\vt{MC}=\vt{CD}$;;$ABCD$ là hình bình hành nên $\vt{BA}=\vt{CD}$.;;Suy ra $\vt{MA}-\vt{MB}=\vt{MD}-\vt{MC}$. || $\vt{MA}+\vt{MC}=\vt{MB}+\vt{MD}$, điều phải chứng minh.
+Hai lực bằng nhau tạo thành hình thoi có góc $60^\circ$.;;Hợp lực là đường chéo dài: $F=2\cdot50\cdot\cos30^\circ=50\sqrt3$. || $F\approx86{,}6$ N
+## 10-9 | Tích của một vectơ với một số | k·a
+@bia
+Kéo dài, thu ngắn, quay ngược một vectơ.
+@mt | Học xong bài này em làm được
+- Xác định vectơ $k\vec a$.
+- Chứng minh ba điểm thẳng hàng.
+- Biểu diễn một vectơ theo hai vectơ không cùng phương.
+@kt | Ôn lại
+$\vt{AB}+\vt{BC}$ || $\vt{AC}$
+$\vec a+\vec a$ có hướng, độ dài thế nào? || Cùng hướng, gấp đôi
+$M$ trung điểm $AB$ || $\vt{MA}+\vt{MB}=\vec0$
+$G$ trọng tâm || $\vt{GA}+\vt{GB}+\vt{GC}=\vec0$
+@kd | Em nặng hơn ngồi đâu? | bapbenh
+Hai em bé 20 kg và 30 kg chơi bập bênh dài 3,2 m.
+? Đặt trục ở đâu để bập bênh thăng bằng?
++ Gần em nặng hơn.
++! Điều kiện thăng bằng viết bằng vectơ: $20\vt{GA}+30\vt{GB}=\vec0$.
+~ Kéo cân nặng để thấy khoảng cách thay đổi.
+@1 | Định nghĩa | nhanvt
+!! $k\vec a$ $(k\ne0,\ \vec a\ne\vec0)$ là vectơ:<br>cùng hướng $\vec a$ nếu $k>0$, ngược hướng nếu $k<0$;<br>có độ dài $|k|\cdot|\vec a|$.
++ Quy ước $0\cdot\vec a=\vec0$, $k\cdot\vec0=\vec0$.
++= k(\vec a+\vec b)=k\vec a+k\vec b;\quad(k+h)\vec a=k\vec a+h\vec a
++= k(h\vec a)=(kh)\vec a;\quad1\cdot\vec a=\vec a;\quad(-1)\vec a=-\vec a
+@1 | Trung điểm, trọng tâm với điểm bất kì
+Với mọi điểm $O$:
++!! $M$ là trung điểm $AB$: $\vt{OA}+\vt{OB}=2\vt{OM}$
++!! $G$ là trọng tâm tam giác $ABC$: $\vt{OA}+\vt{OB}+\vt{OC}=3\vt{OG}$
++ Chứng minh: $\vt{OA}+\vt{OB}=(\vt{OM}+\vt{MA})+(\vt{OM}+\vt{MB})=2\vt{OM}+\vec0$.
+@v1 | Chia đoạn thẳng
+Cho đoạn $AB$, điểm $M$ nằm trên đoạn $AB$ với $MA=\f13AB$. Tìm $k$ trong các đẳng thức $\vt{AM}=k\vt{AB}$, $\vt{MA}=k\vt{MB}$.
++ $\vt{AM}$ cùng hướng $\vt{AB}$, $AM=\f13AB$: $k=\f13$.
++ $\vt{MA}$ ngược hướng $\vt{MB}$, $MA=\f12MB$: $k=-\f12$.
++! $\vt{AM}=\f13\vt{AB}$; $\vt{MA}=-\f12\vt{MB}$
+@2 | Điều kiện cùng phương
+!! $\vec a$ và $\vec b$ $(\vec b\ne\vec0)$ cùng phương $\Leftrightarrow$ có số $k$ để $\vec a=k\vec b$.
++!! $A$, $B$, $C$ thẳng hàng $\Leftrightarrow$ có số $k$ để $\vt{AB}=k\vt{AC}$.
++!! Nếu $\vec a$, $\vec b$ không cùng phương thì mọi vectơ $\vec u$ viết được <b>duy nhất</b> dưới dạng $\vec u=x\vec a+y\vec b$.
+@v2 | Biểu diễn theo hai vectơ
+Tam giác $ABC$, $M$ trên cạnh $BC$ với $MB=2MC$. Biểu diễn $\vt{AM}$ theo $\vt{AB}$, $\vt{AC}$.
++= \vt{AM}=\vt{AB}+\vt{BM},\quad\vt{BM}=\f23\vt{BC}
++= \vt{AM}=\vt{AB}+\f23(\vt{AC}-\vt{AB})
++! $\vt{AM}=\f13\vt{AB}+\f23\vt{AC}$
+~ Điểm gần $C$ hơn nên hệ số của $\vt{AC}$ lớn hơn.
+@v3 | Chứng minh thẳng hàng
+Tam giác $ABC$, $I$ là trung điểm trung tuyến $AM$, $K$ trên cạnh $AC$ với $AK=\f13AC$. Chứng minh $B$, $I$, $K$ thẳng hàng.
++= \vt{BI}=\f12(\vt{BA}+\vt{BM})=\f12\vt{BA}+\f14\vt{BC}
++= \vt{BK}=\vt{BA}+\f13\vt{AC}=\vt{BA}+\f13(\vt{BC}-\vt{BA})=\f23\vt{BA}+\f13\vt{BC}
++= \vt{BK}=\f43\left(\f12\vt{BA}+\f14\vt{BC}\right)=\f43\vt{BI}
++! $B$, $I$, $K$ thẳng hàng.
+@v4 | Tìm điểm thỏa mãn đẳng thức
+Cho hai điểm $A$, $B$. Tìm $K$ sao cho $\vt{KA}+3\vt{KB}=\vec0$.
++= \vt{KA}+3(\vt{KA}+\vt{AB})=\vec0
++= 4\vt{KA}=-3\vt{AB}\Leftrightarrow\vt{AK}=\f34\vt{AB}
++! $K$ nằm trên đoạn $AB$, $AK=\f34AB$.
+@sl | Dấu của $k$
+$M$ nằm giữa $A$ và $B$, $MA=2MB$ nên $\vt{MA}=2\vt{MB}$.
+---
+Lỗi: $\vt{MA}$ và $\vt{MB}$ ngược hướng.
+&! $\vt{MA}=-2\vt{MB}$
+@hn
+$G$ là trọng tâm tam giác $ABC$, $M$ là trung điểm $BC$. $\vt{AG}$ bằng
+- $\f12\vt{AM}$
+* $\f23\vt{AM}$
+- $2\vt{GM}+\vt{AM}$
+- $\f32\vt{AM}$
+= $AG=\f23AM$, cùng hướng.
+@ln | Trả lời nhanh
+$|\vec a|=3$: $|-2\vec a|$ || $6$
+$2(\vec a-\vec b)+3\vec b$ || $2\vec a+\vec b$
+$B$ là trung điểm $AC$: $\vt{AC}=\dots\vt{AB}$ || $2\vt{AB}$
+$\vec a=-3\vec b$: cùng hay ngược hướng? || Ngược hướng
+@vd | Điểm tựa của bập bênh | bapbenh
+Hai em nặng 20 kg (ở $A$) và 30 kg (ở $B$), $AB=3{,}2$ m. Tìm vị trí điểm tựa $G$ để thăng bằng, biết $20\vt{GA}+30\vt{GB}=\vec0$.
++= 20\vt{GA}+30(\vt{GA}+\vt{AB})=\vec0
++= 50\vt{AG}=30\vt{AB}\Leftrightarrow\vt{AG}=\f35\vt{AB}
++= AG=\f35\cdot3{,}2=1{,}92
++! Trục đặt cách em nhẹ 1,92 m, cách em nặng 1,28 m.
+~ Kiểm tra: $20\cdot1{,}92=30\cdot1{,}28=38{,}4$.
+@ds
+Tam giác $ABC$ có trọng tâm $G$, $M$ là trung điểm $BC$.
++ $\overrightarrow{AB}+\overrightarrow{AC}=2\overrightarrow{AM}$ || Tính chất trung điểm.
++ $\overrightarrow{GA}=-2\overrightarrow{GM}$ || Ngược hướng, gấp đôi.
+- $\overrightarrow{AB}+\overrightarrow{AC}=\overrightarrow{AG}$ || Bằng $3\overrightarrow{AG}$.
++ $\overrightarrow{OA}+\overrightarrow{OB}+\overrightarrow{OC}=3\overrightarrow{OG}$ với mọi $O$. || Tính chất trọng tâm.
+@tk
+## $k\vec a$
+Độ dài $|k||\vec a|$.
+Dấu của $k$ quyết định hướng.
+## Thẳng hàng
+$\vt{AB}=k\vt{AC}$
+## Biểu diễn
+$\vec u=x\vec a+y\vec b$, duy nhất.
+@bt
+Hình bình hành $ABCD$, $M$ là trung điểm $CD$. Biểu diễn $\vt{AM}$ theo $\vt{AB}$, $\vt{AD}$.
+Tam giác $ABC$. Tìm điểm $M$ thỏa mãn $\vt{MA}+\vt{MB}+2\vt{MC}=\vec0$.
+Tứ giác $ABCD$, $M$, $N$ là trung điểm $AB$, $CD$. Chứng minh $\vt{AC}+\vt{BD}=2\vt{MN}$.
+@cb
+$\vt{AM}=\vt{AD}+\vt{DM}$;;$\vt{DM}=\f12\vt{DC}=\f12\vt{AB}$ || $\vt{AM}=\f12\vt{AB}+\vt{AD}$
+Gọi $I$ là trung điểm $AB$: $\vt{MA}+\vt{MB}=2\vt{MI}$.;;$2\vt{MI}+2\vt{MC}=\vec0\Leftrightarrow\vt{MI}+\vt{MC}=\vec0$ || $M$ là trung điểm của $CI$.
+$\vt{AC}=\vt{AM}+\vt{MN}+\vt{NC}$;;$\vt{BD}=\vt{BM}+\vt{MN}+\vt{ND}$;;Cộng lại, $\vt{AM}+\vt{BM}=\vec0$ và $\vt{NC}+\vt{ND}=\vec0$. || $\vt{AC}+\vt{BD}=2\vt{MN}$, điều phải chứng minh.
+## 10-10 | Vectơ trong mặt phẳng tọa độ | (x; y)
+@bia
+Biến hình học thành phép tính với các cặp số.
+@mt | Học xong bài này em làm được
+- Tìm tọa độ của vectơ, của điểm.
+- Dùng biểu thức tọa độ của các phép toán.
+- Tính độ dài, tọa độ trung điểm, trọng tâm.
+@kt | Ôn lại
+Điểm $M(3;-2)$: hoành độ, tung độ || $3$ và $-2$
+$\vt{OB}-\vt{OA}$ || $\vt{AB}$
+Điều kiện cùng phương || $\vec a=k\vec b$
+Khoảng cách từ $O$ đến $(3;4)$ || $5$
+@kd | Hai con tàu trên bản đồ | tau
+Ra-đa ghi vị trí hai tàu bằng tọa độ.
+? Làm sao biết hai tàu cách nhau bao xa, có nguy cơ va chạm không?
++! Biểu diễn vị trí, vận tốc bằng tọa độ rồi tính.
+~ Bấm Cho chạy, hỏi học sinh: lúc nào gần nhau nhất?
+@1 | Tọa độ của vectơ | vtoxy
+Hai vectơ đơn vị $\vec i=(1;0)$, $\vec j=(0;1)$.
++!! $\vec u=x\vec i+y\vec j\Leftrightarrow\vec u=(x;y)$
++!! $\vec u=\vec v\Leftrightarrow$ hoành độ bằng nhau và tung độ bằng nhau.
++!! Tọa độ điểm $M$ là tọa độ của $\vt{OM}$.
+~ Kéo điểm $M$.
+@2 | Biểu thức tọa độ
+Cho $\vec u=(x;y)$, $\vec v=(x';y')$:
++!! $\vec u\pm\vec v=(x\pm x';y\pm y')$, $\quad k\vec u=(kx;ky)$
++!! $\vec u$, $\vec v$ cùng phương $\Leftrightarrow x=kx'$, $y=ky'$ (hay $xy'-x'y=0$)
++!! $|\vec u|=\sqrt{x^2+y^2}$
+@2 | Điểm và vectơ
+Cho $A(x_A;y_A)$, $B(x_B;y_B)$, $C(x_C;y_C)$:
++!! $\vt{AB}=(x_B-x_A;y_B-y_A)$
++!! $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$
++!! Trung điểm $M\left(\f{x_A+x_B}2;\f{y_A+y_B}2\right)$
++!! Trọng tâm $G\left(\f{x_A+x_B+x_C}3;\f{y_A+y_B+y_C}3\right)$
+@v1 | Phép toán với tọa độ
+Cho $\vec a=(2;-1)$, $\vec b=(-3;4)$. Tính $\vec a+\vec b$, $2\vec a-3\vec b$, $|\vec b|$.
++= \vec a+\vec b=(-1;3)
++= 2\vec a-3\vec b=(4;-2)-(-9;12)=(13;-14)
++= |\vec b|=\sqrt{9+16}=5
+@v2 | Tam giác trong mặt phẳng tọa độ
+Cho $A(1;1)$, $B(4;3)$, $C(-1;4)$. Chứng minh $ABC$ là tam giác vuông cân tại $A$. Tìm trung điểm $BC$ và trọng tâm.
++= \vt{AB}=(3;2),\ AB=\sqrt{13};\quad\vt{AC}=(-2;3),\ AC=\sqrt{13}
++= \vt{BC}=(-5;1),\ BC=\sqrt{26}
++= AB^2+AC^2=13+13=26=BC^2
++! Vuông cân tại $A$; trung điểm $BC$: $\left(\f32;\f72\right)$; trọng tâm $\left(\f43;\f83\right)$.
+@v3 | Tìm đỉnh thứ tư của hình bình hành
+Cho $A(-1;2)$, $B(3;1)$, $C(2;5)$. Tìm $D$ để $ABCD$ là hình bình hành.
++= \vt{AB}=(4;-1),\quad\vt{DC}=(2-x;5-y)
++= \vt{DC}=\vt{AB}\Leftrightarrow\he{2-x=4\\5-y=-1}
++! $D(-2;6)$
+@v4 | Ba điểm thẳng hàng
+Tìm $m$ để $A(1;2)$, $B(3;5)$, $C(m;11)$ thẳng hàng.
++= \vt{AB}=(2;3),\quad\vt{AC}=(m-1;9)
++= \f{m-1}2=\f93\Leftrightarrow m-1=6
++! $m=7$
+@sl | Lấy đầu trừ cuối
+$A(1;4)$, $B(3;-2)$:
+= \vt{AB}=(1-3;4-(-2))=(-2;6)
+---
+Lỗi: phải lấy tọa độ điểm cuối trừ điểm đầu.
+&= \vt{AB}=(3-1;-2-4)=(2;-6)
+@hn
+Vectơ nào cùng phương với $\vec u=(2;-3)$?
+- $(2;3)$
+- $(3;-2)$
+* $(-4;6)$
+- $(4;6)$
+= $(-4;6)=-2(2;-3)$.
+@ln | Tính nhanh
+$A(2;0)$, $B(0;-4)$: trung điểm || $(1;-2)$
+$|(6;-8)|$ || $10$
+$3\vec i-\vec j$ || $(3;-1)$
+$A(1;1)$, $B(4;5)$: $AB$ || $5$
+@vd | Hai tàu trên ra-đa | tau
+Sau $t$ giờ, tàu $A$ ở $(1+2{,}5t;1+1{,}5t)$, tàu $B$ ở $(8-1{,}5t;2t)$ (đơn vị 10 km). Tính khoảng cách hai tàu lúc $t=1$ và $t=2$.
++= t=1:\ A(3{,}5;2{,}5),\ B(6{,}5;2),\ AB=\sqrt{3^2+0{,}5^2}\approx3{,}04
++= t=2:\ A(6;4),\ B(5;4),\ AB=1
++ Một đơn vị ứng với 10 km.
++! Sau 1 giờ cách khoảng 30,4 km; sau 2 giờ chỉ còn 10 km.
+@ds
+Cho $A(0;2)$, $B(4;0)$, $C(6;4)$.
++ $\overrightarrow{AB}=(4;-2)$ || Cuối trừ đầu.
++ Tam giác $ABC$ vuông tại $B$. || $AB^2=20$, $BC^2=20$, $AC^2=40$.
+- Trọng tâm là $(5;3)$. || $\left(\frac{10}3;2\right)$.
++ $D(2;6)$ thì $ABCD$ là hình vuông. || $\overrightarrow{AD}=(2;4)=\overrightarrow{BC}$.
+@tk
+## Vectơ
+$\vt{AB}=(x_B-x_A;y_B-y_A)$
+## Độ dài
+$\sqrt{x^2+y^2}$
+## Trung điểm, trọng tâm
+Trung bình cộng các tọa độ.
+@bt
+Cho $\vec a=(1;2)$, $\vec b=(-1;3)$, $\vec c=(3;1)$. Tìm $x$, $y$ để $\vec c=x\vec a+y\vec b$.
+Cho $A(1;-2)$, $B(5;0)$. Tìm điểm $M$ trên $Oy$ cách đều $A$ và $B$.
+Cho $A(2;1)$, $B(-1;4)$. Tìm điểm $C$ để $G(1;2)$ là trọng tâm tam giác $ABC$.
+@cb
+$x\vec a+y\vec b=(x-y;2x+3y)$;;$\he{x-y=3\\2x+3y=1}\Leftrightarrow\he{x=2\\y=-1}$ || $\vec c=2\vec a-\vec b$
+Gọi $M(0;y)$. $MA^2=1+(y+2)^2$, $MB^2=25+y^2$.;;$MA=MB\Leftrightarrow1+y^2+4y+4=25+y^2\Leftrightarrow4y=20$ || $M(0;5)$
+$\he{2-1+x_C=3\\1+4+y_C=6}$ || $C(2;1)$
+## 10-11 | Tích vô hướng của hai vectơ | a · b
+@bia
+Kéo vali chếch lên: phần lực nào thực sự làm vali đi tới?
+@mt | Học xong bài này em làm được
+- Xác định góc giữa hai vectơ.
+- Tính tích vô hướng bằng định nghĩa và bằng tọa độ.
+- Tính góc, chứng minh vuông góc, tính công của lực.
+@kt | Ôn lại
+$\cos60^\circ$, $\cos120^\circ$ || $\f12$, $-\f12$
+Định lí cosin || $a^2=b^2+c^2-2bc\cos A$
+$|(3;4)|$ || $5$
+$\vt{AB}$ với $A(1;2)$, $B(4;0)$ || $(3;-2)$
+@kd | Kéo vali nên kéo thế nào? | keovali
+Kéo vali với lực không đổi 50 N.
+? Góc kéo lớn hay nhỏ thì đỡ tốn sức hơn?
++ Chỉ phần lực nằm ngang làm vali đi tới: $|\vec F|\cos\varphi$.
++! Công $A=|\vec F|\cdot|\vec s|\cdot\cos\varphi$: nhân hai độ dài và cosin của góc.
+~ Kéo góc đến 90 độ: công bằng 0, vali không nhúc nhích.
+@1 | Góc giữa hai vectơ
+!! Từ điểm $O$ vẽ $\vt{OA}=\vec a$, $\vt{OB}=\vec b$. Góc $\widehat{AOB}$ gọi là góc giữa $\vec a$ và $\vec b$, kí hiệu $(\vec a,\vec b)$.
++- Từ $0^\circ$ đến $180^\circ$.
++- Cùng hướng: $0^\circ$. Ngược hướng: $180^\circ$. Vuông góc: $90^\circ$.
++% Hai vectơ phải <b>chung gốc</b>. Trong tam giác đều: $(\vt{AB},\vt{BC})=120^\circ$, không phải $60^\circ$.
+@2 | Định nghĩa tích vô hướng
+!! $\vec a\cdot\vec b=|\vec a|\cdot|\vec b|\cdot\cos(\vec a,\vec b)$
++- Kết quả là một <b>số</b>, không phải vectơ.
++- $\vec a\cdot\vec b=0\Leftrightarrow\vec a\perp\vec b$ (hai vectơ khác $\vec0$).
++- $\vec a^2=|\vec a|^2$.
++- Góc nhọn: tích dương. Góc tù: tích âm.
+@v1 | Tính bằng định nghĩa
+Tam giác đều $ABC$ cạnh 4. Tính $\vt{AB}\cdot\vt{AC}$ và $\vt{AB}\cdot\vt{BC}$.
++= \vt{AB}\cdot\vt{AC}=4\cdot4\cdot\cos60^\circ=8
++ $(\vt{AB},\vt{BC})=180^\circ-60^\circ=120^\circ$.
++= \vt{AB}\cdot\vt{BC}=4\cdot4\cdot\cos120^\circ=-8
++! $8$ và $-8$
+@3 | Biểu thức tọa độ
+Cho $\vec u=(x;y)$, $\vec v=(x';y')$:
++!! $\vec u\cdot\vec v=xx'+yy'$
++!! $\cos(\vec u,\vec v)=\f{xx'+yy'}{\sqrt{x^2+y^2}\cdot\sqrt{x'^2+y'^2}}$
++!! $\vec u\perp\vec v\Leftrightarrow xx'+yy'=0$
+@v2 | Tính góc trong mặt phẳng tọa độ
+Cho $A(1;1)$, $B(4;2)$, $C(2;4)$. Tính $\cos A$ và chứng minh $ABC$ cân tại $A$.
++= \vt{AB}=(3;1),\quad\vt{AC}=(1;3)
++= AB=\sqrt{10},\quad AC=\sqrt{10}
++= \cos A=\f{3\cdot1+1\cdot3}{\sqrt{10}\cdot\sqrt{10}}=\f6{10}
++! Tam giác cân tại $A$, $\cos A=0{,}6$, $A\approx53{,}1^\circ$.
+@4 | Tính chất
+!! $\vec a\cdot\vec b=\vec b\cdot\vec a$
++!! $\vec a\cdot(\vec b+\vec c)=\vec a\cdot\vec b+\vec a\cdot\vec c$
++!! $(k\vec a)\cdot\vec b=k(\vec a\cdot\vec b)$
++= (\vec a\pm\vec b)^2=\vec a^2\pm2\vec a\cdot\vec b+\vec b^2
++= (\vec a+\vec b)(\vec a-\vec b)=\vec a^2-\vec b^2
+@v3 | Tính độ dài nhờ tích vô hướng
+Cho $|\vec a|=2$, $|\vec b|=3$, $(\vec a,\vec b)=60^\circ$. Tính $|\vec a+2\vec b|$.
++= \vec a\cdot\vec b=2\cdot3\cdot\f12=3
++= |\vec a+2\vec b|^2=\vec a^2+4\vec a\cdot\vec b+4\vec b^2=4+12+36=52
++! $|\vec a+2\vec b|=2\sqrt{13}$
+@v4 | Tìm trực tâm tam giác
+Cho $A(-1;3)$, $B(1;-1)$, $C(5;1)$. Tìm trực tâm $H$.
++ Gọi $H(x;y)$. $\vt{AH}\perp\vt{BC}$ và $\vt{BH}\perp\vt{AC}$.
++= \vt{BC}=(4;2):\ 4(x+1)+2(y-3)=0
++= \vt{AC}=(6;-2):\ 6(x-1)-2(y+1)=0
++= \he{2x+y=1\\3x-y=4}\Leftrightarrow\he{x=1\\y=-1}
++! $H(1;-1)$ trùng $B$: tam giác vuông tại $B$.
+~ Kiểm tra: $\vt{BA}\cdot\vt{BC}=(-2)\cdot4+4\cdot2=0$.
+@sl | Lấy nhầm góc
+Tam giác đều cạnh $a$: $\vt{AB}\cdot\vt{BC}=a\cdot a\cdot\cos60^\circ=\f{a^2}2$
+---
+Lỗi: $\vt{AB}$ và $\vt{BC}$ không chung gốc.
+& Góc giữa chúng là $120^\circ$.
+&! $\vt{AB}\cdot\vt{BC}=-\f{a^2}2$
+@hn
+Cho $\vec a=(m;2)$, $\vec b=(3;-6)$. $\vec a\perp\vec b$ khi
+- $m=-1$
+* $m=4$
+- $m=-4$
+- $m=1$
+= $3m-12=0$.
+@ln | Tính nhanh
+$(2;3)\cdot(4;-1)$ || $5$
+$\vec i\cdot\vec j$ || $0$
+Hình vuông cạnh 2: $\vt{AB}\cdot\vt{AC}$ || $4$
+$|\vec a|=5$: $\vec a^2$ || $25$
+$\vec a\cdot\vec b=-|\vec a|\cdot|\vec b|$: hai vectơ || Ngược hướng
+@vd | Công khi kéo vali | keovali
+Kéo vali với lực 50 N, tay kéo tạo góc $40^\circ$ với phương ngang, đi 30 m. Tính công của lực kéo. Nếu góc là $60^\circ$ thì công thay đổi thế nào?
++= A=\vec F\cdot\vec s=50\cdot30\cdot\cos40^\circ\approx1149\ (\text J)
++= A'=50\cdot30\cdot\cos60^\circ=750\ (\text J)
++! Khoảng 1149 J. Góc $60^\circ$ chỉ còn 750 J: cùng lực nhưng kém hiệu quả hơn.
+@ds
+Cho hình vuông $ABCD$ cạnh $a$.
++ $\overrightarrow{AB}\cdot\overrightarrow{AD}=0$ || Vuông góc.
++ $\overrightarrow{AC}\cdot\overrightarrow{BD}=0$ || Hai đường chéo vuông góc.
+- $\overrightarrow{AB}\cdot\overrightarrow{CD}=a^2$ || Ngược hướng nên bằng $-a^2$.
++ $\overrightarrow{AB}\cdot\overrightarrow{AC}=a^2$ || $a\cdot a\sqrt2\cdot\frac{\sqrt2}2$.
+@tk
+## Định nghĩa
+$|\vec a||\vec b|\cos(\vec a,\vec b)$
+## Tọa độ
+$xx'+yy'$
+## Ứng dụng
+Góc, vuông góc, độ dài, công của lực.
+@bt
+Tam giác $ABC$ vuông tại $A$, $AB=3$, $AC=4$. Tính $\vt{BA}\cdot\vt{BC}$ và $\vt{AC}\cdot\vt{CB}$.
+Cho $A(2;3)$, $B(-1;1)$. Tìm $M$ trên $Ox$ để tam giác $MAB$ vuông tại $M$.
+Cho $|\vec a|=3$, $|\vec b|=2$, $|\vec a-\vec b|=\sqrt7$. Tính góc giữa $\vec a$ và $\vec b$.
+@cb
+$BC=5$, $\cos B=\f35$.;;$\vt{BA}\cdot\vt{BC}=3\cdot5\cdot\f35=9$;;$\vt{AC}\cdot\vt{CB}=-\vt{CA}\cdot\vt{CB}=-4\cdot5\cdot\f45=-16$ || $9$ và $-16$
+Gọi $M(x;0)$: $\vt{MA}=(2-x;3)$, $\vt{MB}=(-1-x;1)$.;;$\vt{MA}\cdot\vt{MB}=(2-x)(-1-x)+3=x^2-x+1$;;$x^2-x+1=0$ có $\Delta=-3<0$. || Không có điểm $M$ nào trên $Ox$.
+$|\vec a-\vec b|^2=9-2\vec a\cdot\vec b+4=7\Rightarrow\vec a\cdot\vec b=3$;;$\cos(\vec a,\vec b)=\f3{3\cdot2}=\f12$ || $60^\circ$
+`);
 SOAN(String.raw`### Toán 11 · Chương I. Hàm số lượng giác và phương trình lượng giác
 ## 11-1 | Giá trị lượng giác của góc lượng giác | sin, cos
 @bia
@@ -6964,6 +8143,6 @@ $\f n4=10$: nhóm $[10;20)$. $Q_1=10+\f{10-6}{10}\cdot10=14$.;;$\f{3n}4=30$: nh�
 Bước 1: tra số liệu ở trang của cơ quan khí tượng, ghi rõ nguồn.;;Bước 2: ghép nhóm, lập bảng tần số.;;Bước 3: tính $\ov x$, $M_e$, $M_o$ và nhận xét mùa mưa, mùa khô. || Nộp bảng, kết quả, nguồn số liệu.
 `);
 
-const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]},"11-18":{"5":[{"nh":[0,1]}],"7":[{"nh":[0,1]}],"11":[{"nh":[0,1]}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-19":{"5":[{"nh":[0,1]}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-20":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":2},{"f":2,"t":4}]},"11-21":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]}],"10":[{"f":0,"t":4},{"f":4,"t":6}]},"11-22":{"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-23":{"5":[{"c":"chu6"}],"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-24":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-25":{"6":[{"c":"chu6"}]},"11-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-27":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":2},{"f":2,"t":4}],"19":[{"f":0,"t":3},{"f":3,"t":5}]},"11-29":{"13":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"doc":1}]},"11-30":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":3},{"f":3,"t":6}]},"11-31":{"9":[{"c":"chu6"}],"17":[{"doc":1}]},"11-32":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"nh":[0,1]}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}]},"11-33":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
+const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]},"11-18":{"5":[{"nh":[0,1]}],"7":[{"nh":[0,1]}],"11":[{"nh":[0,1]}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-19":{"5":[{"nh":[0,1]}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-20":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":2},{"f":2,"t":4}]},"11-21":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]}],"10":[{"f":0,"t":4},{"f":4,"t":6}]},"11-22":{"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-23":{"5":[{"c":"chu6"}],"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-24":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-25":{"6":[{"c":"chu6"}]},"11-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-27":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":2},{"f":2,"t":4}],"19":[{"f":0,"t":3},{"f":3,"t":5}]},"11-29":{"13":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"doc":1}]},"11-30":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":3},{"f":3,"t":6}]},"11-31":{"9":[{"c":"chu6"}],"17":[{"doc":1}]},"11-32":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"nh":[0,1]}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}]},"11-33":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-1":{"15":[{"f":0,"t":3},{"f":3,"t":6}]},"10-2":{"16":[{"f":0,"t":4},{"f":4,"t":6}]},"10-3":{"14":[{"f":0,"t":4},{"f":4,"t":6}]},"10-4":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":6}],"10":[{"f":0,"t":2},{"f":2,"t":4}],"14":[{"f":0,"t":3},{"f":3,"t":5,"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}]},"10-6":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}]},"10-7":{"13":[{"f":0,"t":3},{"f":3,"t":5}]},"10-9":{"9":[{"f":0,"t":3},{"f":3,"t":5}]},"10-10":{"14":[{"c":"chu6"}]},"10-11":{"11":[{"f":0,"t":4},{"f":4,"t":6}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
 $('hd').innerHTML=logo('')+'<div><b>Bài giảng Toán</b><small>Thầy Trần Gia Bảo</small></div>';batDau();}
 </script></body></html>
