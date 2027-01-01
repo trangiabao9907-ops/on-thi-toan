@@ -501,6 +501,8 @@ V.bia2=()=>{const L=[[7,1],[8,3],[9,4],[10,2]],M=[[7,3],[8,2],[9,0],[10,5]];retu
 V.quan2=()=>ve({x:[0,6.8],y:[0,22],truc:{vx:[1,2,3,4,5,6],vy:[5,10,15,20],tx:'lần',ty:'phút'},ve:(K,S,A)=>{K.gon([[0,15],[6.8,15],[6.8,22],[0,22]],'bad',.12,0);K.ten('quá giờ nghỉ',5.7,20.6,'bad',0,0,{s:15});[[[9,10,10,11,10,10],'act'],[[4,5,18,6,20,7],'xanh']].forEach(([L,m])=>{L.forEach((v,i)=>{if(i)K.doan([i,L[i-1]],[i+1,v],m,3.5)});L.forEach((v,i)=>K.cham(i+1,v,MAU[m],7))});A.so('<b style="color:var(--act)">quán X</b><b style="color:var(--xanh)">quán Y</b>')}});
 V.giay10=()=>ve({x:[36.5,43.2],y:[0,36],truc:{vx:[38,39,40,41,42],vy:[10,20,30],tx:'cỡ',ty:'đôi'},ve:(K,S,A)=>{[12,25,31,18,6].forEach((v,i)=>K.cot(37.6+i,.8,v,i===2?'gold':'act',.85,v));A.so(A.b>=1?'<span>Mốt là cỡ <b>40</b></span>':'<span class="mute">số đôi bán trong tháng</span>')}});
 V.cuaso=()=>ve({x:[-.9,3.1],y:[-.5,2.6],deu:1,thanh:[{k:'d',t:'Sai số mỗi cạnh',a:0,b:.1,s:.005,v:.05,f:x=>so(x*100,1)+' cm'}],ve:(K,S,A)=>{const d=S.d,a=1.5,b=2;K.gon([[0,0],[a+d,0],[a+d,b+d],[0,b+d]],'gold',.5,1.5);K.gon([[0,0],[a-d,0],[a-d,b-d],[0,b-d]],'xanh',.45,1.5);K.doan([(a)/2,0],[a/2,b],'ink',4);K.doan([0,b/2],[a,b/2],'ink',4);K.ten('1,50 m',a/2,0,'ink',0,24,{s:16});K.ten('2,00 m',0,b/2,'ink',-36,6,{s:16});A.so(`<span>từ <b>${so((a-d)*(b-d),4)}</b> đến <b>${so((a+d)*(b+d),4)}</b> m²</span>`)}});
+V.bienso=()=>ve({x:[0,10],y:[0,5],nut:[{t:'Biển khác',f:A=>{A.S.r=Math.random();A.ve()}}],ve:(K,S,A)=>{const q=S.r||.37,R=(i,n)=>Math.floor((q*7919*(i+1)**2%1)*n),t=['ABCDEFGHKLMNPSTUVXYZ'[R(0,20)],1+R(1,9),...[2,3,4,5,6].map(i=>R(i,10))];K.gon([[.3,1.2],[9.7,1.2],[9.7,4.1],[.3,4.1]],'#fff',1,0);K.gon([[.3,1.2],[9.7,1.2],[9.7,4.1],[.3,4.1]],'ink',.02,5);t.forEach((c,i)=>{const x=1+i*1.33;K.gon([[x-.55,1.7],[x+.55,1.7],[x+.55,3.6],[x-.55,3.6]],i===0?'act':i===1?'gold':'xanh',.2,2);K.ten(String(c),x,2.6,'ink',0,13,{s:36});K.ten([20,9,10,10,10,10,10][i]+' cách',x,1.2,'mute',0,26,{s:14})});A.so('<span>20 · 9 · 10 · 10 · 10 · 10 · 10 = <b>18 triệu</b></span>')}});
+V.veso=()=>ve({x:[0,10],y:[0,5],thanh:[{k:'n',t:'Mua mỗi ngày trong',a:0,b:100,s:1,v:50,f:x=>x+' năm'}],ve:(K,S,A)=>{const p=1-Math.pow(1-1e-6,S.n*365);K.gon([[.6,2],[9.4,2],[9.4,3.2],[.6,3.2]],'mute',.25,2);const w=8.8*p;if(w>.02)K.gon([[.6,2],[.6+w,2],[.6+w,3.2],[.6,3.2]],'bad',.95,0);K.ten('trúng ít nhất một lần',.6+w/2,3.2,'bad',84,-12,{s:16});K.ten('không bao giờ trúng giải đặc biệt',5.4,2.6,'ink',0,6,{s:18});A.so(`<span>Đã mua <b>${(S.n*365).toLocaleString('vi')}</b> vé</span><span>xác suất từng trúng: <b>${so(p*100,2)}%</b></span>`)}});
 const DO=x=>x+'°';
 /* đường tròn lượng giác: kéo điểm */
 V.vtlg=()=>ve({x:[-1.5,1.5],y:[-1.35,1.35],deu:1,thanh:[{k:'a',t:'Góc α',a:-360,b:720,s:5,v:40,f:DO}],keo2:(A,x,y)=>{let g=Math.atan2(y,x)*180/PI;if(g<0)g+=360;A.dat('a',Math.round(g/5)*5)},ve:(K,S,A)=>{const r=S.a*PI/180,c=Math.cos(r),s=Math.sin(r);K.vt([-1.4,0],[1.45,0],'ink','',2);K.vt([0,-1.25],[0,1.3],'ink','',2);K.tron(0,0,1,'act',0,4);K.cung(0,0,.22,0,r,'gold',4,1);K.doan([0,0],[c,s],'ink',3);K.doan([0,0],[c,0],'xanh',6);K.doan([0,0],[0,s],'bad',6);K.doan([c,0],[c,s],'mute',2,[6,5]);K.doan([0,s],[c,s],'mute',2,[6,5]);K.diem(c,s,'M','act',c<0?-16:16,s<0?24:-12);K.ten('A',1,0,'ink',14,22);K.ten('cos',c/2,0,'xanh',0,s<0?-10:24,{s:16});K.ten('sin',0,s/2,'bad',c<0?26:-26,6,{s:16});const T=Math.abs(c)<1e-9?'không xác định':so(s/c);A.so(`<span>sin = <b style="color:var(--bad)">${so(s,3)}</b></span><span>cos = <b style="color:var(--xanh)">${so(c,3)}</b></span><span>tan = <b>${T}</b></span>`)}});
@@ -2538,6 +2540,944 @@ Một chiếc thang dài 6,5 m dựa vào tường. Chân thang cách tường �
 $x^2-4x+5=2x^2-2x+2\Leftrightarrow x^2+2x-3=0$;;$x=1$ hoặc $x=-3$.;;Thử lại: $x=1$: hai vế $\sqrt2$. $x=-3$: hai vế $\sqrt{26}$. || $S=\{1;-3\}$
 a) $x^2+3x-2=x^2+2x+1\Leftrightarrow x=3$. Thử lại: $\sqrt{16}=4$, đúng.;;b) $\sqrt{5-x}=3-x\Rightarrow5-x=x^2-6x+9\Leftrightarrow x^2-5x+4=0$.;;$x=1$: $\sqrt4=2$, đúng. $x=4$: $1\ne-1$, loại. || a) $S=\{3\}$; b) $S=\{1\}$
 Gọi $x$ (m) là khoảng cách từ chân thang đến tường, $x>0$. Đỉnh cao $x+3{,}5$.;;$\sqrt{x^2+(x+3{,}5)^2}=6{,}5\Leftrightarrow2x^2+7x-30=0$;;$x=2{,}5$ hoặc $x=-6$ (loại). || 2,5 m
+`);
+SOAN(String.raw`### Toán 10 · Chương VII. Phương pháp tọa độ trong mặt phẳng
+## 10-19 | Phương trình đường thẳng | ax + by + c = 0
+@bia
+Một điểm và một phương là đủ để viết ra cả đường thẳng.
+@mt | Học xong bài này em làm được
+- Nhận biết vectơ pháp tuyến, vectơ chỉ phương.
+- Viết phương trình tổng quát, phương trình tham số.
+- Chuyển đổi giữa hai dạng; ứng dụng vào thực tế.
+@kt | Ôn lại
+$\vec u\perp\vec v\Leftrightarrow$ || $xx'+yy'=0$
+$A(1;2)$, $B(4;-1)$: $\vt{AB}$ || $(3;-3)$
+Vectơ vuông góc với $(2;3)$ || $(3;-2)$ hoặc $(-3;2)$
+$y=2x+1$: hệ số góc || $2$
+@kd | Máy bay hạ cánh | nhaydu
+Máy bay ở độ cao 3 km, cách điểm chạm đất 10 km theo phương ngang, bay thẳng đều xuống.
+? Ở vị trí bất kì, độ cao là bao nhiêu? Sau $t$ phút máy bay ở đâu?
++! Hai câu hỏi, hai cách viết phương trình của cùng một đường thẳng.
+~ Bấm Hạ cánh, đọc tọa độ máy bay.
+@1 | Vectơ pháp tuyến, phương trình tổng quát | dth
+!! $\vec n\ne\vec0$ có giá <b>vuông góc</b> với $\Delta$ gọi là vectơ pháp tuyến của $\Delta$.
++!! $\Delta$ qua $A(x_0;y_0)$, pháp tuyến $\vec n=(a;b)$:<br>$a(x-x_0)+b(y-y_0)=0$
++!! Dạng tổng quát: $ax+by+c=0$, $\vec n=(a;b)$.
+~ Kéo hướng của $\vec n$, đường thẳng quay theo.
+@v1 | Viết phương trình tổng quát
+Viết phương trình tổng quát của đường thẳng qua $A(2;-1)$, có vectơ pháp tuyến $\vec n=(3;4)$.
++= 3(x-2)+4(y+1)=0
++! $3x+4y-2=0$
++ Thử lại: $3\cdot2+4\cdot(-1)-2=0$, đúng.
+@2 | Vectơ chỉ phương, phương trình tham số | dth
+!! $\vec u\ne\vec0$ có giá <b>song song hoặc trùng</b> với $\Delta$ gọi là vectơ chỉ phương của $\Delta$.
++!! $\Delta$ qua $A(x_0;y_0)$, chỉ phương $\vec u=(a;b)$: $\he{x=x_0+at\\y=y_0+bt}$
++ Mỗi giá trị $t$ cho một điểm trên $\Delta$.
+~ Kéo $t$ để điểm vàng chạy trên đường thẳng.
+@2 | Liên hệ giữa hai vectơ
+!! $\vec n=(a;b)\Rightarrow\vec u=(-b;a)$ hoặc $(b;-a)$
++⟦Cho biết|Viết ngay được//Điểm và pháp tuyến|Phương trình tổng quát//Điểm và chỉ phương|Phương trình tham số//Hai điểm $A$, $B$|$\vec u=\overrightarrow{AB}$//Hệ số góc $k$|$\vec u=(1;k)$, $\vec n=(k;-1)$⟧
+@nv2 | Đường thẳng qua hai điểm
+# a) Phương trình tham số qua $A(1;2)$, $B(4;-1)$
++= \vec u=\vt{AB}=(3;-3)\text{, chọn }(1;-1)
++! $\he{x=1+t\\y=2-t}$
+# b) Phương trình tổng quát của $AB$
++= \vec n=(1;1)
++= 1(x-1)+1(y-2)=0
++! $x+y-3=0$
+@v3 | Đường thẳng song song, vuông góc
+Cho $d$: $2x-3y+5=0$. Viết phương trình đường thẳng qua $M(1;4)$: a) song song với $d$; b) vuông góc với $d$.
++ a) Cùng pháp tuyến $\vec n=(2;-3)$:
+&= 2(x-1)-3(y-4)=0\Leftrightarrow2x-3y+10=0
++ b) Nhận $\vec n'=(3;2)$ làm pháp tuyến:
+&= 3(x-1)+2(y-4)=0\Leftrightarrow3x+2y-11=0
+@v4 | Các đường trong tam giác
+Tam giác $ABC$ có $A(1;3)$, $B(-1;-1)$, $C(5;1)$. Viết phương trình đường cao $AH$ và trung tuyến $AM$.
++ $AH\perp BC$: nhận $\vt{BC}=(6;2)$, chọn $(3;1)$ làm pháp tuyến.
+&= 3(x-1)+1(y-3)=0\Leftrightarrow3x+y-6=0
++ $M(2;0)$, $\vt{AM}=(1;-3)$, pháp tuyến $(3;1)$.
+&= 3(x-1)+1(y-3)=0\Leftrightarrow3x+y-6=0
++! Đường cao trùng trung tuyến: tam giác cân tại $A$.
+~ Kiểm tra: $AB^2=4+16=20$, $AC^2=16+4=20$.
+@3 | Hai dạng đặc biệt
+!! Đường thẳng cắt hai trục tại $A(a;0)$, $B(0;b)$, $ab\ne0$: $\f xa+\f yb=1$
++!! Hệ số góc $k$ qua $A(x_0;y_0)$: $y=k(x-x_0)+y_0$
++- $x=m$: song song hoặc trùng $Oy$, không có hệ số góc.
+&- $y=m$: song song hoặc trùng $Ox$, hệ số góc bằng 0.
+@sl | Nhầm hai loại vectơ
+Đường thẳng qua $A(1;2)$, chỉ phương $\vec u=(3;1)$:
+= 3(x-1)+1(y-2)=0
+---
+Lỗi: công thức này dùng vectơ pháp tuyến.
+& $\vec n=(1;-3)$.
+&= (x-1)-3(y-2)=0\Leftrightarrow x-3y+5=0
+@hn
+Một vectơ chỉ phương của $2x-5y+1=0$ là
+- $(2;-5)$
+* $(5;2)$
+- $(-5;2)$
+- $(2;5)$
+= $(5;2)\cdot(2;-5)=0$.
+@ln | Trả lời nhanh
+$\he{x=2-t\\y=3t}$: một điểm và chỉ phương || $(2;0)$, $(-1;3)$
+$3x+y-6=0$ cắt $Oy$ tại || $(0;6)$
+Hệ số góc của $4x-2y+1=0$ || $2$
+Qua $(3;0)$ và $(0;-2)$ || $\f x3-\f y2=1$
+@vd | Đường bay hạ cánh | nhaydu
+Trong mặt phẳng tọa độ (km), máy bay bay từ $A(0;3)$ thẳng đến điểm chạm đất $B(10;0)$, mất 10 phút, tốc độ không đổi. Viết phương trình đường bay. Tính độ cao khi còn cách $B$ 6 km theo phương ngang. Viết vị trí sau $t$ phút.
++= \vt{AB}=(10;-3),\quad\vec n=(3;10)
++= 3x+10(y-3)=0\Leftrightarrow3x+10y-30=0
++ Còn cách 6 km nên $x=4$: $10y=18$, $y=1{,}8$.
++ Sau $t$ phút: $\he{x=t\\y=3-0{,}3t}$, $0\le t\le10$.
++! Độ cao 1800 m.
+@ds
+Cho $\Delta$: $x-2y+4=0$.
++ $\vec n=(1;-2)$ là vectơ pháp tuyến. || Đọc hệ số.
+- $\vec u=(1;-2)$ là vectơ chỉ phương. || $\vec u=(2;1)$.
++ $A(0;2)$ thuộc $\Delta$. || $0-4+4=0$.
++ $\Delta$ có hệ số góc $\frac12$. || $y=\frac12x+2$.
+@tk
+## Tổng quát
+Điểm + pháp tuyến.
+## Tham số
+Điểm + chỉ phương.
+## Đổi qua lại
+$(a;b)\to(-b;a)$
+@bt
+Viết phương trình tham số và tổng quát của đường thẳng qua $A(-1;3)$, $B(2;5)$.
+Viết phương trình đường trung trực của đoạn $AB$ với $A(1;1)$, $B(5;3)$.
+Độ F và độ C: nước đóng băng 0 °C là 32 °F, nước sôi 100 °C là 212 °F. Viết phương trình liên hệ và đổi 37 °C sang độ F.
+@cb
+$\vec u=\vt{AB}=(3;2)$, suy ra $\vec n=(2;-3)$.;;Tham số: $\he{x=-1+3t\\y=3+2t}$.;;Tổng quát: $2(x+1)-3(y-3)=0$. || $2x-3y+11=0$
+Trung điểm $I(3;2)$, $\vt{AB}=(4;2)$, chọn pháp tuyến $(2;1)$.;;$2(x-3)+1(y-2)=0$ || $2x+y-8=0$
+Đường thẳng qua $(0;32)$ và $(100;212)$, hệ số góc $\f{212-32}{100}=1{,}8$.;;$F=1{,}8C+32$;;$C=37$: $F=66{,}6+32$ || $98{,}6$ °F
+## 10-20 | Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách | d(M, Δ)
+@bia
+Nhà cách đường ống nước bao xa? Hai con đường cắt nhau góc bao nhiêu?
+@mt | Học xong bài này em làm được
+- Xét vị trí tương đối của hai đường thẳng.
+- Tính góc giữa hai đường thẳng.
+- Tính khoảng cách từ một điểm đến một đường thẳng.
+@kt | Ôn lại
+Pháp tuyến của $3x-4y-4=0$ || $(3;-4)$
+$\cos(\vec u,\vec v)$ || $\f{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}$
+Giải $x+y=3$, $x-y=1$ || $(2;1)$
+Góc giữa hai đường thẳng tối đa || $90^\circ$
+@kd | Nhà cách đường ống bao xa? | khoangcach
+Đường ống nước chạy thẳng, nhà ở điểm $M$. Cần nối một ống nhánh ngắn nhất.
+? Nối theo phương nào? Dài bao nhiêu?
++ Nối vuông góc với đường ống.
++! Cần công thức tính độ dài $MH$ mà không phải tìm $H$.
+~ Chạm để đổi vị trí ngôi nhà.
+@1 | Vị trí tương đối của hai đường thẳng
+$\Delta_1$: $a_1x+b_1y+c_1=0$, $\Delta_2$: $a_2x+b_2y+c_2=0$. Xét hệ gồm hai phương trình.
++⟦Hệ|Vị trí//Có một nghiệm|Cắt nhau//Vô nghiệm|Song song//Vô số nghiệm|Trùng nhau⟧
++!! Hai pháp tuyến không cùng phương: cắt nhau. Cùng phương: song song hoặc trùng, thử thêm một điểm.
+@v1 | Xét vị trí tương đối
+Xét vị trí tương đối: a) $x-2y+1=0$ và $2x-4y-3=0$; b) $3x+y-5=0$ và $x-y+1=0$.
++ a) $\vec n_1=(1;-2)$, $\vec n_2=(2;-4)=2\vec n_1$: cùng phương. $A(-1;0)\in\Delta_1$, thay vào $\Delta_2$: $-2-3\ne0$.
+&! Song song.
++ b) $(3;1)$ và $(1;-1)$ không cùng phương: cắt nhau.
+&= \he{3x+y=5\\x-y=-1}\Leftrightarrow\he{x=1\\y=2}
++! Cắt nhau tại $(1;2)$.
+@2 | Góc giữa hai đường thẳng
+!! $\cos\varphi=|\cos(\vec n_1,\vec n_2)|=\f{|a_1a_2+b_1b_2|}{\sqrt{a_1^2+b_1^2}\cdot\sqrt{a_2^2+b_2^2}}$
++- $0^\circ\le\varphi\le90^\circ$ nên phải có dấu giá trị tuyệt đối.
+&- $\Delta_1\perp\Delta_2\Leftrightarrow a_1a_2+b_1b_2=0$ (hay $k_1k_2=-1$).
+&- Có thể thay hai pháp tuyến bằng hai chỉ phương.
+@v2 | Tính góc
+Tính góc giữa $\Delta_1$: $2x+y-3=0$ và $\Delta_2$: $x+3y+1=0$.
++= \cos\varphi=\f{|2\cdot1+1\cdot3|}{\sqrt{4+1}\cdot\sqrt{1+9}}=\f5{\sqrt{50}}=\f{\sqrt2}2
++! $\varphi=45^\circ$
+@3 | Khoảng cách từ một điểm đến một đường thẳng | khoangcach
+!! $d(M,\Delta)=\f{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$ với $M(x_0;y_0)$, $\Delta$: $ax+by+c=0$.
++ Tử: thay tọa độ $M$ vào vế trái. Mẫu: độ dài vectơ pháp tuyến.
++ Hai đường song song: lấy một điểm trên đường này, tính khoảng cách đến đường kia.
+@v3 | Tính khoảng cách
+Tính: a) khoảng cách từ $M(2;-3)$ đến $\Delta$: $3x+4y-9=0$; b) khoảng cách giữa $x-2y+1=0$ và $2x-4y-3=0$.
++= \text{a) }d=\f{|6-12-9|}{\sqrt{9+16}}=\f{15}5=3
++ b) Hai đường song song, lấy $A(-1;0)$ trên đường thứ nhất:
+&= d=\f{|-2-0-3|}{\sqrt{4+16}}=\f5{2\sqrt5}=\f{\sqrt5}2
++! $3$ và $\f{\sqrt5}2$
+@v4 | Diện tích tam giác
+Cho $A(1;2)$, $B(4;6)$, $C(6;0)$. Tính diện tích tam giác $ABC$.
++= AB=\sqrt{9+16}=5
++ $AB$: $\vec u=(3;4)$, $\vec n=(4;-3)$: $4x-3y+2=0$.
++= d(C,AB)=\f{|24-0+2|}5=\f{26}5
++! $S=\f12\cdot5\cdot\f{26}5=13$
+@sl | Quên giá trị tuyệt đối
+$\Delta_1$: $x=0$ và $\Delta_2$: $-x+\sqrt3y=0$, $\vec n_1=(1;0)$, $\vec n_2=(-1;\sqrt3)$:
+= \cos\varphi=-\f12\Rightarrow\varphi=120^\circ
+---
+Lỗi: góc giữa hai đường thẳng không vượt quá $90^\circ$.
+&! $\cos\varphi=\left|-\f12\right|=\f12\Rightarrow\varphi=60^\circ$
+@hn
+Khoảng cách từ $O$ đến $4x-3y+10=0$ bằng
+- $10$
+* $2$
+- $\f{10}7$
+- $5$
+= $\f{|10|}5$.
+@ln | Trả lời nhanh
+$y=2x+1$ và $y=2x-3$ || Song song
+$2x+3y=0$ và $3x-2y+1=0$ || Vuông góc
+$d(M,Ox)$ với $M(5;-7)$ || $7$
+Góc giữa $x=1$ và $y=x$ || $45^\circ$
+@vd | Nối ống nước về nhà | khoangcach
+Trên bản đồ (1 đơn vị ứng với 100 m), đường ống có phương trình $3x-4y-4=0$, nhà ở $M(5;5)$. Chi phí lắp ống 150 nghìn đồng mỗi mét. Tính chi phí ít nhất.
++ Ngắn nhất khi nối vuông góc:
++= d=\f{|3\cdot5-4\cdot5-4|}{\sqrt{3^2+(-4)^2}}=\f95=1{,}8
++ Độ dài thật: $1{,}8\cdot100=180$ m.
++= 180\cdot150=27\,000\ \text{(nghìn đồng)}
++! Ít nhất 27 triệu đồng.
+@ds
+Cho $\Delta_1$: $x+y-4=0$, $\Delta_2$: $x-y+2=0$.
++ $\Delta_1\perp\Delta_2$ || $1\cdot1+1\cdot(-1)=0$.
++ Giao điểm là $(1;3)$. || Thỏa mãn cả hai.
+- $d(O,\Delta_1)=4$ || $\frac4{\sqrt2}=2\sqrt2$.
++ $d(O,\Delta_2)=\sqrt2$ || $\frac2{\sqrt2}$.
+@tk
+## Vị trí
+So hai pháp tuyến, giải hệ.
+## Góc
+Có trị tuyệt đối.
+## Khoảng cách
+$\f{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$
+@bt
+Tìm $m$ để $mx+2y-1=0$ và $3x-y+4=0$ vuông góc.
+Viết phương trình đường thẳng song song với $3x-4y+1=0$ và cách $A(1;2)$ một khoảng bằng 2.
+Cho $A(0;1)$, $B(4;4)$. Tìm $M$ trên $Ox$ để diện tích tam giác $MAB$ bằng 5.
+@cb
+Vuông góc khi $m\cdot3+2\cdot(-1)=0$.;;$3m=2$ || $m=\f23$
+Đường thẳng có dạng $3x-4y+c=0$, $c\ne1$.;;$\f{|3-8+c|}5=2\Leftrightarrow|c-5|=10$;;$c=15$ hoặc $c=-5$ || $3x-4y+15=0$ và $3x-4y-5=0$
+$AB=5$. $S=\f12\cdot5\cdot d(M,AB)=5\Rightarrow d(M,AB)=2$.;;$AB$: $3x-4y+4=0$. Gọi $M(x;0)$: $\f{|3x+4|}5=2$.;;$3x+4=10$ hoặc $3x+4=-10$ || $M(2;0)$ hoặc $M\left(-\f{14}3;0\right)$
+## 10-21 | Đường tròn trong mặt phẳng tọa độ | (x−a)² + (y−b)² = R²
+@bia
+Tàu có còn trong vùng phủ sóng của trạm?
+@mt | Học xong bài này em làm được
+- Lập phương trình đường tròn.
+- Tìm tâm, bán kính từ phương trình.
+- Viết phương trình tiếp tuyến tại một điểm.
+@kt | Ôn lại
+Khoảng cách từ $I(a;b)$ đến $M(x;y)$ || $\sqrt{(x-a)^2+(y-b)^2}$
+$x^2-4x=(x-\dots)^2-\dots$ || $(x-2)^2-4$
+Tiếp tuyến vuông góc với gì? || Bán kính qua tiếp điểm
+$d(I,\Delta)=R$ thì sao? || $\Delta$ tiếp xúc đường tròn
+@kd | Tàu còn bắt được sóng không? | cuuho
+Trạm cứu hộ phủ sóng trong bán kính 3 hải lí. Con tàu đi ngang qua.
+? Từ lúc nào tàu vào vùng phủ sóng, lúc nào ra?
++! Viết phương trình biên của vùng phủ sóng: một đường tròn.
+~ Bấm Cho chạy.
+@1 | Phương trình đường tròn | hinhtron
+$M(x;y)$ thuộc đường tròn tâm $I(a;b)$, bán kính $R$ khi $IM=R$.
++!! $(x-a)^2+(y-b)^2=R^2$
++ Tâm $O$: $x^2+y^2=R^2$.
+~ Kéo tâm, bán kính và đọc phương trình.
+@1 | Dạng khai triển
+!! $x^2+y^2-2ax-2by+c=0$ là phương trình đường tròn khi và chỉ khi $a^2+b^2-c>0$.
++!! Tâm $I(a;b)$, bán kính $R=\sqrt{a^2+b^2-c}$.
++ Cách nhớ: lấy hệ số của $x$, của $y$ chia cho $-2$.
++% Hệ số của $x^2$ và $y^2$ phải bằng nhau, không có số hạng $xy$.
+@v1 | Tìm tâm và bán kính
+Phương trình nào là phương trình đường tròn? Tìm tâm, bán kính. a) $x^2+y^2-4x+6y-12=0$; b) $x^2+y^2+2x-4y+9=0$.
++ a) $a=2$, $b=-3$, $c=-12$: $a^2+b^2-c=4+9+12=25>0$.
+&! Tâm $I(2;-3)$, $R=5$.
++ b) $a=-1$, $b=2$, $c=9$: $1+4-9=-4<0$.
++! Không phải phương trình đường tròn.
+@nv2 | Viết phương trình đường tròn
+# a) Tâm $I(1;-2)$, đi qua $A(4;2)$
++= R^2=IA^2=3^2+4^2=25
++! $(x-1)^2+(y+2)^2=25$
+# b) Đường kính $AB$, $A(-1;3)$, $B(3;1)$
++= I(1;2),\quad R^2=IA^2=4+1=5
++! $(x-1)^2+(y-2)^2=5$
+# c) Tâm $I(2;3)$, tiếp xúc $3x-4y-4=0$
++= R=d(I,\Delta)=\f{|6-12-4|}5=2
++! $(x-2)^2+(y-3)^2=4$
+@v3 | Đường tròn qua ba điểm
+Viết phương trình đường tròn qua $A(2;0)$, $B(0;4)$, $C(0;0)$.
++ Gọi phương trình $x^2+y^2-2ax-2by+c=0$.
++= \he{4-4a+c=0\\16-8b+c=0\\c=0}\Leftrightarrow\he{a=1\\b=2\\c=0}
++! $x^2+y^2-2x-4y=0$, tâm $(1;2)$, $R=\sqrt5$
+~ Cách nhanh: tam giác vuông tại $C$ nên tâm là trung điểm $AB$.
+@2 | Phương trình tiếp tuyến
+Tiếp tuyến tại $M(x_0;y_0)$ của đường tròn tâm $I(a;b)$ vuông góc với $IM$.
++!! $(x_0-a)(x-x_0)+(y_0-b)(y-y_0)=0$
++ Chính là đường thẳng qua $M$ nhận $\vt{IM}$ làm pháp tuyến.
+@v4 | Viết phương trình tiếp tuyến
+Cho $(C)$: $(x-1)^2+(y+2)^2=25$, $M(4;2)$. Chứng tỏ $M\in(C)$ và viết phương trình tiếp tuyến tại $M$.
++= (4-1)^2+(2+2)^2=9+16=25
++ Vậy $M\in(C)$. $\vt{IM}=(3;4)$.
++= 3(x-4)+4(y-2)=0
++! $3x+4y-20=0$
+@sl | Dấu của tâm
+$(x+3)^2+(y-1)^2=4$ có tâm $(3;-1)$, $R=4$.
+---
+Lỗi: $x+3=x-(-3)$, và vế phải là $R^2$.
+&! Tâm $(-3;1)$, $R=2$
+@hn
+Đường tròn $x^2+y^2-2x+4y-4=0$ có bán kính
+- $2$
+* $3$
+- $4$
+- $9$
+= $\sqrt{1+4+4}=3$.
+@ln | Trả lời nhanh
+Tâm của $x^2+(y-5)^2=7$ || $(0;5)$
+$x^2+y^2=16$: bán kính || $4$
+Điểm $(3;4)$ với $x^2+y^2=25$ || Nằm trên đường tròn
+Tiếp tuyến của $x^2+y^2=25$ tại $(3;4)$ || $3x+4y-25=0$
+@vd | Tàu đi qua vùng phủ sóng | cuuho
+Trạm ở $I(1;1)$, bán kính phủ sóng 3 hải lí. Tàu bắt đầu ở $(-5;4)$, sau $t$ giờ ở $(-5+2t;4-t)$. Tàu ở trong vùng phủ sóng bao lâu?
++ Biên vùng phủ sóng: $(x-1)^2+(y-1)^2=9$.
++= (2t-6)^2+(3-t)^2\le9\Leftrightarrow5(t-3)^2\le9
++= |t-3|\le\f3{\sqrt5}\approx1{,}34
++= 1{,}66\le t\le4{,}34
++! Khoảng 2,68 giờ, tức gần 2 giờ 41 phút.
+@ds
+Cho $(C)$: $(x-2)^2+(y+1)^2=9$.
++ Tâm $I(2;-1)$, $R=3$. || Đọc từ phương trình.
+- $O$ nằm ngoài $(C)$. || $IO=\sqrt5<3$.
++ $(C)$ tiếp xúc đường thẳng $x=5$. || $d(I,\Delta)=3$.
++ $(C)$ cắt $Ox$ tại hai điểm. || $d(I,Ox)=1<3$.
+@tk
+## Phương trình
+$(x-a)^2+(y-b)^2=R^2$
+## Khai triển
+$R=\sqrt{a^2+b^2-c}$
+## Tiếp tuyến
+Pháp tuyến $\vt{IM}$.
+@bt
+Tìm tâm và bán kính của $x^2+y^2+6x-2y+1=0$.
+Viết phương trình đường tròn tâm $I(-1;2)$ tiếp xúc với $Oy$.
+Viết phương trình đường tròn qua $A(1;2)$, $B(5;2)$, $C(1;-3)$.
+@cb
+$-2a=6\Rightarrow a=-3$; $-2b=-2\Rightarrow b=1$; $c=1$.;;$R=\sqrt{9+1-1}=3$ || Tâm $(-3;1)$, $R=3$
+Tiếp xúc $Oy$ nên $R=d(I,Oy)=|-1|=1$. || $(x+1)^2+(y-2)^2=1$
+$\vt{AB}=(4;0)$, $\vt{AC}=(0;-5)$, $\vt{AB}\cdot\vt{AC}=0$: tam giác vuông tại $A$.;;Tâm là trung điểm $BC$: $I\left(3;-\f12\right)$.;;$R^2=IA^2=4+\f{25}4=\f{41}4$ || $(x-3)^2+\left(y+\f12\right)^2=\f{41}4$
+## 10-22 | Ba đường conic | elip, hypebol, parabol
+@bia
+Quỹ đạo hành tinh, tháp làm mát, chảo vệ tinh: ba đường cong cùng họ.
+@mt | Học xong bài này em làm được
+- Nhận biết elip, hypebol, parabol bằng hình học và bằng phương trình chính tắc.
+- Tìm tiêu điểm, tiêu cự, đường chuẩn.
+- Giải bài toán thực tế về conic.
+@kt | Ôn lại
+$F_1(-3;0)$, $F_2(3;0)$: $F_1F_2$ || $6$
+$x^2+y^2=25$ là đường gì? || Đường tròn
+$\sqrt{25-9}$ || $4$
+$y=x^2$ có trục đối xứng || $Oy$
+@kd | Vẽ elip bằng sợi dây | elip
+Đóng hai chiếc đinh, buộc hai đầu dây, dùng bút kéo căng dây và di chuyển.
+? Đường vẽ ra có gì đặc biệt?
++! Tổng khoảng cách từ bút đến hai đinh <b>không đổi</b>, bằng độ dài dây.
+~ Bấm Vẽ một vòng. Kéo hai tiêu điểm chập vào nhau: elip thành đường tròn.
+@1 | Elip | elip
+!! Tập các điểm $M$ có $MF_1+MF_2=2a$, với $F_1F_2=2c$, $a>c>0$.
++!! Phương trình chính tắc: $\f{x^2}{a^2}+\f{y^2}{b^2}=1$, $a>b>0$
++- $b^2=a^2-c^2$. Tiêu điểm $F_1(-c;0)$, $F_2(c;0)$.
+&- Trục lớn $2a$, trục nhỏ $2b$, tiêu cự $2c$.
+@v1 | Tìm các yếu tố của elip
+Cho elip $\f{x^2}{25}+\f{y^2}{16}=1$. Tìm tiêu điểm, tiêu cự, độ dài hai trục. $M$ thuộc elip có $MF_1=7$, tính $MF_2$.
++= a=5,\ b=4,\ c=\sqrt{25-16}=3
++ Tiêu điểm $F_1(-3;0)$, $F_2(3;0)$; tiêu cự 6; trục lớn 10, trục nhỏ 8.
++= MF_2=2a-MF_1=10-7
++! $MF_2=3$
+@2 | Hypebol | hyp
+!! Tập các điểm $M$ có $|MF_1-MF_2|=2a$, với $F_1F_2=2c$, $c>a>0$.
++!! Phương trình chính tắc: $\f{x^2}{a^2}-\f{y^2}{b^2}=1$, $a,b>0$
++- $b^2=c^2-a^2$. Tiêu điểm $F_1(-c;0)$, $F_2(c;0)$.
+&- Gồm hai nhánh.
+~ Kéo điểm $M$ dọc theo từng nhánh, hiệu khoảng cách không đổi.
+@v2 | Tìm các yếu tố của hypebol
+Cho hypebol $\f{x^2}{16}-\f{y^2}9=1$. Tìm tiêu điểm, tiêu cự. $M$ thuộc hypebol, hiệu khoảng cách đến hai tiêu điểm bằng bao nhiêu?
++= a=4,\ b=3,\ c=\sqrt{16+9}=5
++ Tiêu điểm $F_1(-5;0)$, $F_2(5;0)$; tiêu cự 10.
++! $|MF_1-MF_2|=2a=8$
+@3 | Parabol | chao
+!! Tập các điểm $M$ cách đều tiêu điểm $F$ và đường chuẩn $\Delta$.
++!! Phương trình chính tắc: $y^2=2px$, $p>0$
++- Tiêu điểm $F\left(\f p2;0\right)$, đường chuẩn $x=-\f p2$.
+&- Tia song song với trục phản xạ sẽ đi qua $F$.
+@v3 | Parabol
+a) Tìm tiêu điểm, đường chuẩn của $y^2=8x$. b) Viết phương trình chính tắc của parabol qua $A(2;4)$.
++ a) $2p=8\Leftrightarrow p=4$.
+&! $F(2;0)$, đường chuẩn $x=-2$.
++ b) $4^2=2p\cdot2\Leftrightarrow p=4$.
++! $y^2=8x$
+@pp | Nhận dạng nhanh
+⟦Đường|Phương trình|Liên hệ//Elip|$\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$|$c^2=a^2-b^2$//Hypebol|$\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$|$c^2=a^2+b^2$//Parabol|$y^2=2px$|$F\left(\dfrac p2;0\right)$⟧
+@v4 | Lập phương trình elip
+Lập phương trình chính tắc của elip có tiêu cự 8 và đi qua $A(0;3)$.
++ $2c=8\Leftrightarrow c=4$.
++ $A(0;3)$ thuộc elip: $\f9{b^2}=1\Leftrightarrow b=3$.
++= a^2=b^2+c^2=9+16=25
++! $\f{x^2}{25}+\f{y^2}9=1$
+@sl | Nhầm công thức $c$
+Hypebol $\f{x^2}{16}-\f{y^2}9=1$: $c=\sqrt{16-9}=\sqrt7$.
+---
+Lỗi: đó là công thức của elip.
+&! Hypebol: $c=\sqrt{16+9}=5$
+@hn
+Phương trình nào là phương trình chính tắc của elip?
+- $\f{x^2}9+\f{y^2}{25}=1$
+* $\f{x^2}{25}+\f{y^2}9=1$
+- $\f{x^2}{25}-\f{y^2}9=1$
+- $y^2=9x$
+= Cần $a>b>0$ và dấu cộng.
+@ln | Trả lời nhanh
+$\f{x^2}{100}+\f{y^2}{64}=1$: tiêu cự || $12$
+$\f{x^2}9-\f{y^2}{16}=1$: tiêu điểm || $(\pm5;0)$
+$y^2=12x$: tiêu điểm || $(3;0)$
+Elip có $2a=10$, $MF_1=4$: $MF_2$ || $6$
+@vd | Đặt đầu thu của chảo vệ tinh | chao
+Mặt cắt của chảo là một phần parabol, miệng chảo rộng 1,2 m, sâu 0,15 m. Đầu thu phải đặt ở tiêu điểm. Tính khoảng cách từ đáy chảo đến đầu thu.
++ Chọn hệ trục: đỉnh là đáy chảo, $Ox$ là trục của chảo. Phương trình $y^2=2px$.
++ Mép chảo là điểm $(0{,}15;0{,}6)$:
++= 0{,}6^2=2p\cdot0{,}15\Leftrightarrow p=1{,}2
++= OF=\f p2=0{,}6
++! Đầu thu cách đáy chảo 0,6 m.
+@vd | Vườn hoa hình elip | elip
+Vườn hoa hình elip dài 10 m, rộng 8 m. Người làm vườn đóng hai cọc ở hai tiêu điểm, dùng dây để vẽ. Hai cọc cách nhau bao xa? Đoạn dây buộc vào hai cọc dài bao nhiêu?
++= 2a=10,\ 2b=8\Rightarrow a=5,\ b=4,\ c=3
++! Hai cọc cách nhau 6 m, dây dài $2a=10$ m.
+@ds
+Cho elip $\frac{x^2}{169}+\frac{y^2}{144}=1$.
++ Trục lớn dài 26. || $a=13$.
++ Tiêu cự bằng 10. || $c=\sqrt{169-144}=5$.
+- Tiêu điểm là $(0;\pm5)$. || $(\pm5;0)$.
++ Elip đi qua $(0;12)$. || $b=12$.
+@tk
+## Elip
+Tổng $2a$.
+$c^2=a^2-b^2$
+## Hypebol
+Hiệu $2a$.
+$c^2=a^2+b^2$
+## Parabol
+Cách đều $F$ và $\Delta$.
+$F\left(\f p2;0\right)$
+@bt
+Lập phương trình chính tắc của elip có trục lớn 20, tiêu cự 16.
+Lập phương trình chính tắc của hypebol có một tiêu điểm $(13;0)$ và đi qua $A(5;0)$.
+Cầu có dây cáp hình parabol, hai tháp cao 30 m so với mặt cầu, cách nhau 200 m, điểm thấp nhất của cáp cách mặt cầu 5 m. Tính độ cao của cáp tại chỗ cách giữa cầu 40 m.
+@cb
+$a=10,\quad c=8,\quad b^2=100-64=36$ || $\f{x^2}{100}+\f{y^2}{36}=1$
+$c=13$; $A(5;0)$: $\f{25}{a^2}=1\Leftrightarrow a=5$.;;$b^2=169-25=144$ || $\f{x^2}{25}-\f{y^2}{144}=1$
+Chọn gốc ở điểm thấp nhất của cáp, trục đứng hướng lên: $h=kx^2$.;;Tại tháp $x=100$: $h=30-5=25$, nên $k=\f{25}{10\,000}=0{,}0025$.;;Tại $x=40$: $h=0{,}0025\cdot1600=4$. || Độ cao $5+4=9$ m so với mặt cầu.
+### Toán 10 · Chương VIII. Đại số tổ hợp
+## 10-23 | Quy tắc đếm | cộng, nhân
+@bia
+Ba áo, hai quần: mặc được mấy bộ?
+@mt | Học xong bài này em làm được
+- Dùng quy tắc cộng, quy tắc nhân.
+- Vẽ sơ đồ hình cây.
+- Kết hợp hai quy tắc trong bài toán thực tế.
+@kt | Khởi động
+Có bao nhiêu số tự nhiên có một chữ số? || $10$
+Từ 15 đến 30 có bao nhiêu số? || $16$
+Tung 2 đồng xu có mấy kết quả? || $4$
+Các ước dương của 12 || $6$ ước
+@kd | Chọn đồ đi chơi | aoquan
+Có 3 áo và 2 quần.
+? Có bao nhiêu cách chọn một bộ quần áo?
++ Mỗi áo đi được với 2 quần.
++! Sơ đồ hình cây cho thấy $3\cdot2=6$ cách.
+~ Kéo số áo, số quần, học sinh đoán trước số nhánh.
+@1 | Quy tắc cộng
+!! Công việc có <b>hai phương án</b> khác nhau: phương án một có $m$ cách, phương án hai có $n$ cách, không trùng nhau. Có $m+n$ cách.
++ Dấu hiệu: “hoặc”, chọn <b>một</b> trong các loại.
++# Ví dụ
++ Từ Đồng Nai ra Hà Nội có 5 chuyến bay, 3 chuyến tàu trong ngày. Có $5+3=8$ cách chọn chuyến.
+@2 | Quy tắc nhân | aoquan
+!! Công việc gồm <b>hai công đoạn</b> liên tiếp: công đoạn một có $m$ cách, với mỗi cách đó công đoạn hai có $n$ cách. Có $m\cdot n$ cách.
++ Dấu hiệu: “và”, “rồi”, phải làm <b>đủ</b> các bước.
++ Mở rộng cho nhiều công đoạn: nhân tất cả.
+@v1 | Phân biệt cộng và nhân
+Thực đơn có 4 món mặn, 3 món rau, 2 món canh. Có bao nhiêu cách chọn: a) một món bất kì; b) một bữa gồm một mặn, một rau, một canh?
++ a) Chọn một trong ba loại: $4+3+2=9$ cách.
++ b) Chọn lần lượt ba món: $4\cdot3\cdot2=24$ cách.
++! 9 cách và 24 cách.
+@v2 | Đếm số tự nhiên
+Từ các chữ số 0, 1, 2, 3, 4, 5 lập được bao nhiêu số có ba chữ số: a) tùy ý; b) khác nhau từng đôi?
++ Gọi số $\ov{abc}$, $a\ne0$.
++ a) $a$ có 5 cách, $b$ có 6 cách, $c$ có 6 cách: $5\cdot6\cdot6=180$.
++ b) $a$ có 5 cách, $b$ có 5 cách (khác $a$), $c$ có 4 cách: $5\cdot5\cdot4=100$.
++! 180 số và 100 số.
+@v3 | Kết hợp hai quy tắc
+Từ 0, 1, 2, 3, 4, 5 lập được bao nhiêu số <b>chẵn</b> có ba chữ số khác nhau?
++ <b>Trường hợp 1:</b> $c=0$. $a$ có 5 cách, $b$ có 4 cách: 20 số.
++ <b>Trường hợp 2:</b> $c\in\{2;4\}$, 2 cách. $a\ne0$, $a\ne c$: 4 cách. $b$: 4 cách. Có 32 số.
++= 20+32=52
++! 52 số.
+@v4 | Đếm phần bù
+Mật khẩu gồm 4 chữ số. Có bao nhiêu mật khẩu chứa ít nhất một chữ số 0?
++ Tất cả mật khẩu: $10^4=10\,000$.
++ Mật khẩu không chứa chữ số 0: $9^4=6561$.
++= 10\,000-6561=3439
++! 3439 mật khẩu.
+@sl | Quên điều kiện chữ số đầu
+Số có ba chữ số khác nhau từ 0, 1, 2, 3: $4\cdot3\cdot2=24$.
+---
+Lỗi: chữ số hàng trăm không thể là 0.
+&! $3\cdot3\cdot2=18$ số.
+@hn
+Đề thi có 5 câu trắc nghiệm, mỗi câu 4 phương án. Số cách làm hết bài là
+- $20$
+- $5^4$
+* $4^5$
+- $9$
+= Mỗi câu có 4 cách, nhân 5 lần.
+@ln | Tính nhanh
+3 cuốn Toán, 4 cuốn Văn: chọn một cuốn || $7$
+3 cuốn Toán, 4 cuốn Văn: chọn mỗi loại một cuốn || $12$
+Tung 3 đồng xu || $8$
+Số có 2 chữ số khác nhau || $81$
+@vd | Biển số xe máy có đủ dùng? | bienso
+Một loại biển số gồm một chữ cái (chọn trong 20 chữ), rồi một chữ số từ 1 đến 9, sau đó 5 chữ số tùy ý. Có bao nhiêu biển số? Tỉnh có 3 triệu xe thì có đủ không?
++ Chữ cái: 20 cách. Chữ số tiếp theo: 9 cách. Năm chữ số cuối: $10^5$ cách.
++= 20\cdot9\cdot100\,000=18\,000\,000
++! 18 triệu biển số, đủ dùng.
+~ Số liệu đơn giản hóa so với quy định thật.
+@ds
+Lớp có 18 nam, 22 nữ.
++ Chọn một bạn làm lớp trưởng: 40 cách. || $18+22$.
++ Chọn một nam và một nữ: 396 cách. || $18\cdot22$.
+- Chọn lớp trưởng rồi lớp phó: $40^2$ cách. || $40\cdot39=1560$.
++ Chọn lớp trưởng nam, lớp phó nữ: 396 cách. || Nhân hai công đoạn.
+@tk
+## Cộng
+Chia trường hợp, “hoặc”.
+## Nhân
+Làm lần lượt, “và”.
+## Mẹo
+Ưu tiên vị trí có điều kiện.
+Đếm phần bù.
+@bt
+Từ $A$ đến $B$ có 4 đường, từ $B$ đến $C$ có 3 đường. Có bao nhiêu cách đi $A\to B\to C$, và đi $A\to C\to A$ qua $B$ mà không đi lại đường cũ?
+Có bao nhiêu số tự nhiên lẻ có ba chữ số khác nhau?
+Tính số ước nguyên dương của $360$.
+@cb
+Đi $A\to B\to C$: $4\cdot3=12$ cách.;;Lượt về: từ $C$ về $B$ còn 2 cách, từ $B$ về $A$ còn 3 cách. || 12 cách và $12\cdot2\cdot3=72$ cách
+Gọi số $\ov{abc}$. $c$ lẻ: 5 cách.;;$a\ne0$, $a\ne c$: 8 cách. $b\ne a$, $b\ne c$: 8 cách.;;$5\cdot8\cdot8=320$ || 320 số
+$360=2^3\cdot3^2\cdot5$.;;Mỗi ước có dạng $2^x3^y5^z$ với $x\in\{0;1;2;3\}$, $y\in\{0;1;2\}$, $z\in\{0;1\}$.;;$4\cdot3\cdot2=24$ || 24 ước
+## 10-24 | Hoán vị, chỉnh hợp và tổ hợp | P, A, C
+@bia
+Xếp hàng, chọn đội, trao giải: khác nhau ở chỗ có kể thứ tự hay không.
+@mt | Học xong bài này em làm được
+- Tính số hoán vị, chỉnh hợp, tổ hợp.
+- Phân biệt khi nào dùng công thức nào.
+- Giải bài toán đếm trong thực tế.
+@kt | Ôn lại
+Quy tắc nhân dùng khi nào? || Các công đoạn liên tiếp
+$4\cdot3\cdot2\cdot1$ || $24$
+Chọn lớp trưởng, lớp phó từ 5 bạn || $5\cdot4=20$
+Chọn 2 bạn trực nhật từ 3 bạn || $3$
+@kd | Mấy cách ngồi? | xepcho
+Ba bạn An, Bình, Chi ngồi vào ba ghế.
+? Có bao nhiêu cách ngồi? Năm bạn thì sao?
++ Ghế 1: 3 cách, ghế 2: 2 cách, ghế 3: 1 cách.
++! $3\cdot2\cdot1=6$ cách. Năm bạn: 120 cách.
+~ Bấm Cách tiếp theo, kéo số bạn lên 5.
+@1 | Hoán vị | xepcho
+!! Mỗi cách <b>sắp xếp thứ tự</b> $n$ phần tử gọi là một hoán vị.
++!! $P_n=n!=n(n-1)(n-2)\cdots2\cdot1$
++ Quy ước $0!=1$.
++⟦$n$|1|2|3|4|5|6//$n!$|1|2|6|24|120|720⟧
+@2 | Chỉnh hợp
+!! Mỗi cách <b>lấy $k$ phần tử từ $n$ phần tử và xếp thứ tự</b> gọi là một chỉnh hợp chập $k$ của $n$.
++!! $\A_n^k=n(n-1)\cdots(n-k+1)=\f{n!}{(n-k)!}$
++# Ví dụ
++ Trao giải Nhất, Nhì, Ba cho 10 người: $\A_{10}^3=10\cdot9\cdot8=720$ cách.
+@3 | Tổ hợp
+!! Mỗi cách <b>lấy $k$ phần tử từ $n$ phần tử, không kể thứ tự</b> gọi là một tổ hợp chập $k$ của $n$.
++!! $\C_n^k=\f{\A_n^k}{k!}=\f{n!}{k!(n-k)!}$
++= \C_n^k=\C_n^{n-k};\quad\C_n^0=\C_n^n=1
++# Ví dụ
++ Chọn 3 người đi dự họp từ 10 người: $\C_{10}^3=\f{720}{3!}=120$ cách.
+@pp | Chọn công thức nào?
+⟦|Lấy hết $n$ phần tử|Lấy $k$ trong $n$ phần tử//Có thứ tự|Hoán vị $P_n$|Chỉnh hợp $\mathrm A_n^k$//Không thứ tự|1 cách|Tổ hợp $\mathrm C_n^k$⟧
++! Câu hỏi chìa khóa: đổi chỗ hai phần tử đã chọn có được kết quả <b>mới</b> không?
+@v1 | Phân biệt chỉnh hợp và tổ hợp
+Lớp có 40 học sinh. Có bao nhiêu cách chọn: a) lớp trưởng, lớp phó, thủ quỹ; b) 3 bạn trực nhật?
++ a) Ba chức vụ khác nhau: có thứ tự.
+&= \A_{40}^3=40\cdot39\cdot38=59\,280
++ b) Ba bạn vai trò như nhau: không thứ tự.
+&= \C_{40}^3=\f{59\,280}6=9880
++! 59 280 cách và 9880 cách.
+@v2 | Chọn có điều kiện
+Tổ có 6 nam, 5 nữ. Chọn 4 bạn. Có bao nhiêu cách để: a) có 2 nam, 2 nữ; b) có ít nhất 1 nữ?
++= \text{a) }\C_6^2\cdot\C_5^2=15\cdot10=150
++ b) Tất cả trừ trường hợp toàn nam:
+&= \C_{11}^4-\C_6^4=330-15=315
++! 150 cách và 315 cách.
+@v3 | Xếp chỗ có điều kiện
+Xếp 3 nam, 2 nữ thành một hàng ngang. Có bao nhiêu cách để hai bạn nữ đứng cạnh nhau?
++ Coi hai nữ là một “khối”: cùng 3 nam có 4 đối tượng, $4!=24$ cách xếp.
++ Trong khối, hai nữ đổi chỗ: $2!=2$ cách.
++! $24\cdot2=48$ cách.
+@v4 | Đếm trong hình học
+Cho 10 điểm phân biệt, không có ba điểm nào thẳng hàng. Có bao nhiêu đoạn thẳng, tam giác, vectơ khác $\vec0$ tạo từ các điểm đó?
++ Đoạn thẳng: chọn 2 điểm không thứ tự, $\C_{10}^2=45$.
++ Tam giác: $\C_{10}^3=120$.
++ Vectơ: có điểm đầu, điểm cuối, $\A_{10}^2=90$.
++! 45 đoạn thẳng, 120 tam giác, 90 vectơ.
+@sl | Dùng chỉnh hợp khi không có thứ tự
+Chọn 2 bạn trong 5 bạn đi lấy bóng: $\A_5^2=20$.
+---
+Lỗi: chọn An, Bình hay Bình, An là như nhau.
+&! $\C_5^2=10$ cách.
+@hn
+Có 8 đội bóng đá vòng tròn một lượt. Số trận đấu là
+- $56$
+* $28$
+- $64$
+- $16$
+= Mỗi trận là một cặp không thứ tự: $\C_8^2=28$.
+@ln | Tính nhanh
+$5!$ || $120$
+$\A_6^2$ || $30$
+$\C_7^2$ || $21$
+$\C_9^8$ || $9$
+Xếp 4 cuốn sách lên kệ || $24$
+@vd | Chọn đội hình chụp ảnh | xepcho
+Nhóm có 7 bạn. a) Cả nhóm xếp một hàng ngang chụp ảnh: mấy kiểu? b) Mỗi ảnh xếp 5 bạn trong 7 bạn: mấy kiểu? c) Chọn 5 bạn đi trước: mấy cách?
++= \text{a) }7!=5040
++= \text{b) }\A_7^5=7\cdot6\cdot5\cdot4\cdot3=2520
++= \text{c) }\C_7^5=\C_7^2=21
++! Mỗi kiểu ảnh chụp mất 1 phút thì câu a cần 84 giờ.
+@ds
+Hộp có 5 bi đỏ, 4 bi xanh khác nhau. Lấy đồng thời 3 viên.
++ Có 84 cách lấy. || $\mathrm C_9^3$.
++ Có 40 cách lấy 2 đỏ, 1 xanh. || $\mathrm C_5^2\cdot4$.
+- Có 10 cách lấy 3 viên cùng màu. || $\mathrm C_5^3+\mathrm C_4^3=14$.
++ Có 70 cách lấy đủ hai màu. || $84-14$.
+@tk
+## Hoán vị
+Xếp hết: $n!$
+## Chỉnh hợp
+Chọn và xếp: $\f{n!}{(n-k)!}$
+## Tổ hợp
+Chỉ chọn: $\f{n!}{k!(n-k)!}$
+@bt
+Từ các chữ số 1 đến 7 lập được bao nhiêu số có 4 chữ số khác nhau?
+Đội văn nghệ có 8 nam, 6 nữ. Chọn 5 bạn gồm 3 nam, 2 nữ rồi xếp thành một hàng. Có bao nhiêu cách?
+Tìm $n$ biết $\C_n^2=36$.
+@cb
+Mỗi số là một cách lấy 4 chữ số từ 7 chữ số và xếp thứ tự.;;$\A_7^4=7\cdot6\cdot5\cdot4$ || 840 số
+Chọn 3 nam: $\C_8^3=56$. Chọn 2 nữ: $\C_6^2=15$.;;Xếp 5 bạn: $5!=120$.;;$56\cdot15\cdot120$ || 100 800 cách
+$\f{n(n-1)}2=36\Leftrightarrow n^2-n-72=0$;;$n=9$ hoặc $n=-8$ (loại) || $n=9$
+## 10-25 | Nhị thức Newton | (a + b)ⁿ
+@bia
+Tam giác số Pascal giấu sẵn mọi hệ số.
+@mt | Học xong bài này em làm được
+- Khai triển $(a+b)^4$, $(a+b)^5$.
+- Tìm hệ số trong khai triển.
+- Tính gần đúng nhờ nhị thức.
+@kt | Ôn lại
+$(a+b)^2$ || $a^2+2ab+b^2$
+$(a+b)^3$ || $a^3+3a^2b+3ab^2+b^3$
+$\C_4^0;\C_4^1;\C_4^2;\C_4^3;\C_4^4$ || $1;4;6;4;1$
+$(-2)^3$ || $-8$
+@kd | Nhìn hình thấy hằng đẳng thức | binh
+Hình vuông cạnh $a+b$ gồm một hình vuông $a^2$, một hình vuông $b^2$ và hai hình chữ nhật $ab$.
+? $(a+b)^4$, $(a+b)^5$ thì khai triển thế nào cho nhanh?
++! Các hệ số chính là các số tổ hợp.
+~ Kéo $a$, $b$.
+@1 | Công thức khai triển
+!! $(a+b)^4=\C_4^0a^4+\C_4^1a^3b+\C_4^2a^2b^2+\C_4^3ab^3+\C_4^4b^4$
++= (a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4
++= (a+b)^5=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5
++- Số mũ của $a$ giảm dần, của $b$ tăng dần, tổng luôn bằng $n$.
+&- Có $n+1$ số hạng, hệ số đối xứng.
+@1 | Tam giác Pascal | pascal
+Mỗi số bằng <b>tổng hai số đứng ngay trên</b> nó.
++= \C_n^{k-1}+\C_n^k=\C_{n+1}^k
++ Hàng 4: 1, 4, 6, 4, 1. Hàng 5: 1, 5, 10, 10, 5, 1.
+~ Kéo $n$: hàng đang chọn màu đậm, hàng trên màu vàng để thấy quy luật cộng.
+@cm | Vì sao hệ số là số tổ hợp?
+$(a+b)^4=(a+b)(a+b)(a+b)(a+b)$.
++ Khi nhân ra, mỗi số hạng lấy từ mỗi ngoặc một chữ $a$ hoặc $b$.
++ Muốn được $a^2b^2$: chọn 2 trong 4 ngoặc để lấy $b$, có $\C_4^2=6$ cách.
++! Vậy hệ số của $a^2b^2$ là $\C_4^2=6$.
+@v1 | Khai triển
+Khai triển $(x+2)^4$.
++= (x+2)^4=x^4+4x^3\cdot2+6x^2\cdot2^2+4x\cdot2^3+2^4
++! $x^4+8x^3+24x^2+32x+16$
+@v2 | Khai triển với dấu trừ
+Khai triển $(2x-1)^5$.
++ Coi $a=2x$, $b=-1$:
++= (2x)^5-5(2x)^4+10(2x)^3-10(2x)^2+5(2x)-1
++! $32x^5-80x^4+80x^3-40x^2+10x-1$
+~ Dấu đan xen: cộng, trừ, cộng, trừ.
+@v3 | Tìm hệ số
+Tìm hệ số của $x^3$ trong khai triển $(3x-2)^5$.
++ Số hạng chứa $x^3$: $10\cdot(3x)^3\cdot(-2)^2$.
++= 10\cdot27\cdot4=1080
++! Hệ số bằng 1080.
+@v4 | Tính tổng các hệ số tổ hợp
+Tính $S=\C_5^0+\C_5^1+\C_5^2+\C_5^3+\C_5^4+\C_5^5$.
++ Trong khai triển $(a+b)^5$, cho $a=b=1$:
++= (1+1)^5=\C_5^0+\C_5^1+\dots+\C_5^5
++! $S=2^5=32$: bằng số tập con của tập có 5 phần tử.
+@sl | Quên lũy thừa của hệ số
+= (2x+1)^4=2x^4+4\cdot2x^3+\dots
+---
+Lỗi: phải lũy thừa cả $2x$.
+&= (2x)^4+4(2x)^3+6(2x)^2+4(2x)+1
+&! $16x^4+32x^3+24x^2+8x+1$
+@hn
+Số hạng chứa $x^2$ trong $(1+x)^5$ là
+- $5x^2$
+* $10x^2$
+- $20x^2$
+- $x^2$
+= $\C_5^2=10$.
+@ln | Trả lời nhanh
+Số số hạng của $(a+b)^5$ || $6$
+Hệ số của $a^3b$ trong $(a+b)^4$ || $4$
+Tổng hệ số của $(a+b)^4$ || $16$
+Số hạng không chứa $x$ của $(x-3)^4$ || $81$
+@vd | Tính nhẩm lãi kép | laikep
+Gửi 200 triệu đồng, lãi 6% mỗi năm, nhập lãi vào gốc. Dùng khai triển $(1+x)^5$, tính gần đúng số tiền sau 5 năm.
++= 1{,}06^5=(1+0{,}06)^5\approx1+5\cdot0{,}06+10\cdot0{,}06^2
++= \approx1+0{,}3+0{,}036=1{,}336
++= 200\cdot1{,}336=267{,}2
++! Khoảng 267,2 triệu đồng (kết quả chính xác 267,65 triệu đồng).
+@ds
+Cho khai triển $(x-2)^4$.
++ Có 5 số hạng. || $n+1$.
+- Hệ số của $x^3$ là 8. || $4\cdot(-2)=-8$.
++ Hệ số của $x^2$ là 24. || $6\cdot4$.
++ Tổng tất cả các hệ số bằng 1. || Cho $x=1$: $(-1)^4$.
+@tk
+## Hệ số
+$\C_n^k$, tam giác Pascal.
+## Số mũ
+$a$ giảm, $b$ tăng.
+## Chú ý
+Lũy thừa cả hệ số và dấu.
+@bt
+Khai triển $(3x+1)^4$ và $(x-2y)^5$.
+Tìm hệ số của $x^4$ trong $(2x+3)^5$.
+Dùng hai số hạng đầu của $(1+0{,}02)^5$ để tính gần đúng $1{,}02^5$, so với giá trị trên máy tính.
+@cb
+$(3x+1)^4=81x^4+108x^3+54x^2+12x+1$;;$(x-2y)^5=x^5-10x^4y+40x^3y^2-80x^2y^3+80xy^4-32y^5$ || Hai khai triển như trên.
+Số hạng chứa $x^4$: $5\cdot(2x)^4\cdot3$.;;$5\cdot16\cdot3$ || $240$
+$1{,}02^5\approx1+5\cdot0{,}02=1{,}1$;;Máy tính: $1{,}02^5\approx1{,}10408$.;;Sai số khoảng $0{,}0041$. || $1{,}02^5\approx1{,}1$
+### Toán 10 · Chương IX. Tính xác suất theo định nghĩa cổ điển
+## 10-26 | Biến cố và định nghĩa cổ điển của xác suất | P(E) = n(E)/n(Ω)
+@bia
+Đếm số kết quả thuận lợi, chia cho tổng số kết quả.
+@mt | Học xong bài này em làm được
+- Mô tả phép thử, không gian mẫu, biến cố.
+- Tính xác suất theo định nghĩa cổ điển.
+- Dùng biến cố đối, hiểu nguyên lí xác suất bé.
+@kt | Ôn lại
+Gieo hai xúc xắc có mấy kết quả? || $36$
+Chọn 2 bạn từ 5 bạn || $\C_5^2=10$
+Tập $\{1;2;3\}$ có mấy tập con? || $8$
+Phần bù của $A$ trong $\Omega$ || $\Omega\setminus A$
+@kd | Tổng nào hay ra nhất? | gieo2
+Gieo hai xúc xắc, cộng hai số chấm.
+? Đoán xem tổng nào xuất hiện nhiều nhất?
++ Gieo nhiều lần: tổng 7 nhiều nhất, 2 và 12 ít nhất.
++! Vì có 6 cách để được 7, chỉ 1 cách để được 2.
+~ Bấm Gieo 1 lần vài lượt, rồi 100 lần, 10 000 lần: cột tiến dần đến vạch vàng.
+@1 | Biến cố
+- <b>Phép thử ngẫu nhiên:</b> không đoán trước được kết quả, nhưng biết mọi kết quả có thể.
++- <b>Không gian mẫu</b> $\Omega$: tập mọi kết quả có thể.
++- <b>Biến cố</b> $E$: một tập con của $\Omega$, gồm các kết quả thuận lợi.
++- <b>Biến cố đối</b> $\ov E=\Omega\setminus E$: xảy ra khi $E$ không xảy ra.
+@v1 | Mô tả không gian mẫu và biến cố
+Gieo một đồng xu rồi gieo một xúc xắc. Mô tả $\Omega$ và biến cố $E$: “đồng xu ngửa và số chấm chẵn”.
++= \Omega=\{(S;1),(S;2),\dots,(S;6),(N;1),\dots,(N;6)\}
++= n(\Omega)=2\cdot6=12
++= E=\{(N;2),(N;4),(N;6)\}
++! $n(\Omega)=12$, $n(E)=3$
+@2 | Định nghĩa cổ điển của xác suất | xx2
+!! $P(E)=\f{n(E)}{n(\Omega)}$ khi các kết quả của $\Omega$ <b>đồng khả năng</b>.
++- $0\le P(E)\le1$; $P(\Omega)=1$; $P(\varnothing)=0$.
++!! $P(\ov E)=1-P(E)$
++% Phải kiểm tra đồng khả năng: 11 tổng từ 2 đến 12 <b>không</b> đồng khả năng.
+~ Bấm A: tổng bằng 7 để đếm 6 ô trong 36 ô.
+@v2 | Gieo hai xúc xắc | xx2
+Gieo đồng thời hai xúc xắc cân đối. Tính xác suất: a) tổng bằng 7; b) hai mặt giống nhau; c) tổng nhỏ hơn 12.
++= n(\Omega)=36
++= \text{a) }P=\f6{36}=\f16
++= \text{b) }P=\f6{36}=\f16
++ c) Biến cố đối “tổng bằng 12” có 1 kết quả:
+&= P=1-\f1{36}=\f{35}{36}
+@v3 | Dùng tổ hợp
+Hộp có 5 bi đỏ, 4 bi xanh cùng kích thước. Lấy ngẫu nhiên đồng thời 3 viên. Tính xác suất có đúng 2 viên đỏ.
++= n(\Omega)=\C_9^3=84
++= n(E)=\C_5^2\cdot\C_4^1=10\cdot4=40
++! $P(E)=\f{40}{84}=\f{10}{21}$
+@3 | Nguyên lí xác suất bé
+!! Biến cố có xác suất rất bé thì trong <b>một</b> phép thử, coi như không xảy ra.
++- Xác suất trúng giải đặc biệt: gần như chắc chắn một tờ vé không trúng.
++% “Rất bé” tùy tình huống: $1\%$ máy bay gặp sự cố là quá lớn, $1\%$ tàu trễ giờ là chấp nhận được.
+@v4 | Tính bằng biến cố đối
+Nhóm 6 nam, 4 nữ. Chọn ngẫu nhiên 3 bạn. Tính xác suất có ít nhất một nữ.
++= n(\Omega)=\C_{10}^3=120
++ $\ov E$: “cả ba là nam”, $n(\ov E)=\C_6^3=20$.
++= P(E)=1-\f{20}{120}
++! $\f56$
+@sl | Kết quả không đồng khả năng
+Gieo hai đồng xu có ba kết quả: hai ngửa, hai sấp, một ngửa một sấp. Nên $P(\text{một ngửa một sấp})=\f13$.
+---
+Lỗi: ba kết quả đó không đồng khả năng.
+&= \Omega=\{NN;NS;SN;SS\}
+&! $P=\f24=\f12$
+@hn
+Chọn ngẫu nhiên một số từ 1 đến 20. Xác suất được số nguyên tố là
+- $\f12$
+* $\f25$
+- $\f9{20}$
+- $\f7{20}$
+= 2, 3, 5, 7, 11, 13, 17, 19: có 8 số.
+@ln | Tính nhanh
+Xúc xắc ra số lớn hơn 4 || $\f13$
+Rút một lá bài được lá cơ || $\f14$
+$P(E)=0{,}35$: $P(\ov E)$ || $0{,}65$
+Tung 3 đồng xu, cả ba sấp || $\f18$
+@vd | Mua vé số có nên hy vọng? | veso
+Một loại vé số có 6 chữ số từ 000000 đến 999999, một giải đặc biệt. Tính xác suất trúng giải đặc biệt khi mua một vé; khi mỗi ngày mua một vé trong suốt 50 năm.
++= P_1=\f1{1\,000\,000}=0{,}000001
++ 50 năm có khoảng $50\cdot365=18\,250$ ngày. Xác suất không lần nào trúng:
+&= \left(1-\f1{10^6}\right)^{18\,250}\approx0{,}982
++! Mua suốt 50 năm vẫn có khoảng $98{,}2\%$ khả năng không bao giờ trúng giải đặc biệt.
+@ds
+Gieo một xúc xắc hai lần liên tiếp.
++ $n(\Omega)=36$ || $6\cdot6$.
++ $P(\text{lần đầu ra 6})=\frac16$ || 6 kết quả thuận lợi.
+- $P(\text{có ít nhất một lần ra 6})=\frac13$ || $1-\frac{25}{36}=\frac{11}{36}$.
++ $P(\text{tổng là số chẵn})=\frac12$ || 18 kết quả.
+@tk
+## Ba bước
+Đếm $n(\Omega)$.
+Đếm $n(E)$.
+Chia.
+## Biến cố đối
+$P(\ov E)=1-P(E)$
+## Nhớ
+Các kết quả phải đồng khả năng.
+@bt
+Gieo hai xúc xắc. Tính xác suất tích hai số chấm là số lẻ.
+Xếp ngẫu nhiên 5 bạn An, Bình, Chi, Dũng, Em thành hàng ngang. Tính xác suất An và Bình đứng cạnh nhau.
+Chọn ngẫu nhiên 2 số từ 1 đến 10. Tính xác suất tổng hai số là số chẵn.
+@cb
+Tích lẻ khi cả hai số chấm đều lẻ: $3\cdot3=9$ kết quả.;;$P=\f9{36}$ || $\f14$
+$n(\Omega)=5!=120$;;Coi An, Bình là một khối: $4!\cdot2!=48$ cách.;;$P=\f{48}{120}$ || $\f25$
+$n(\Omega)=\C_{10}^2=45$;;Tổng chẵn khi hai số cùng chẵn hoặc cùng lẻ: $\C_5^2+\C_5^2=20$.;;$P=\f{20}{45}$ || $\f49$
+## 10-27 | Thực hành tính xác suất theo định nghĩa cổ điển | thực hành
+@bia
+Những bài toán xác suất làm người ta ngạc nhiên.
+@mt | Học xong bài này em làm được
+- Dùng tổ hợp để tính xác suất.
+- Dùng sơ đồ hình cây.
+- Dùng biến cố đối cho bài toán “ít nhất một”.
+@kt | Ôn lại
+$P(E)$ || $\f{n(E)}{n(\Omega)}$
+$P(\ov E)$ || $1-P(E)$
+$\C_{10}^3$ || $120$
+“Ít nhất một” thì nên || Dùng biến cố đối
+@kd | Lớp mình có ai trùng sinh nhật? | sinhnhat
+Lớp có 40 bạn.
+? Xác suất có hai bạn cùng ngày sinh là bao nhiêu? Đoán thử!
++ Nhiều người đoán khoảng $10\%$, vì năm có tới 365 ngày.
++! Thật ra khoảng $89\%$. Chỉ cần 23 người đã hơn $50\%$.
+~ Khảo sát ngay ngày sinh trong lớp, rất vui. Kéo số người để xem đường cong.
+@1 | Sử dụng phương pháp tổ hợp
+Khi lấy ra, sắp xếp nhiều phần tử: dùng hoán vị, chỉnh hợp, tổ hợp để đếm.
++!! Có thứ tự ở $\Omega$ thì cũng phải có thứ tự ở $E$.
+@v1 | Chọn đội dự thi
+Tổ I có 5 nam, 4 nữ; tổ II có 6 nam, 3 nữ. Chọn ngẫu nhiên mỗi tổ 2 bạn. Tính xác suất trong 4 bạn có đúng 1 nữ.
++= n(\Omega)=\C_9^2\cdot\C_9^2=36\cdot36=1296
++ Nữ thuộc tổ I: $\C_4^1\C_5^1\cdot\C_6^2=20\cdot15=300$.
++ Nữ thuộc tổ II: $\C_5^2\cdot\C_3^1\C_6^1=10\cdot18=180$.
++= P=\f{300+180}{1296}=\f{480}{1296}
++! $\f{10}{27}\approx0{,}37$
+@2 | Sử dụng sơ đồ hình cây | aoquan
+Khi phép thử gồm nhiều bước, mỗi bước ít kết quả: vẽ cây để liệt kê $\Omega$.
++- Mỗi đường đi từ gốc đến ngọn là một kết quả.
+&- Đếm số ngọn được $n(\Omega)$.
+@v2 | Gia đình ba con
+Một gia đình có ba con. Giả sử sinh trai, gái đồng khả năng. Tính xác suất có đúng 2 con trai; có ít nhất một con gái.
++= \Omega=\{TTT;TTG;TGT;GTT;TGG;GTG;GGT;GGG\}
++= n(\Omega)=8
++ Đúng 2 con trai: $TTG$, $TGT$, $GTT$.
++= P_1=\f38,\quad P_2=1-\f18=\f78
++! $\f38$ và $\f78$
+@3 | Xác suất của biến cố đối | sinhnhat
+!! Đếm $E$ khó mà đếm $\ov E$ dễ thì tính $P(E)=1-P(\ov E)$.
++# Ví dụ. Bài toán sinh nhật với $n$ người
++ $\ov E$: “không ai trùng ngày sinh”.
++= P(\ov E)=\f{365}{365}\cdot\f{364}{365}\cdot\f{363}{365}\cdots\f{365-n+1}{365}
+@v3 | Bài toán sinh nhật với ba người
+Tính xác suất để trong 3 người có ít nhất hai người cùng ngày sinh (năm 365 ngày, các ngày đồng khả năng).
++= n(\Omega)=365^3
++= n(\ov E)=365\cdot364\cdot363
++= P(\ov E)=\f{364\cdot363}{365^2}\approx0{,}9918
++! $P(E)\approx1-0{,}9918=0{,}0082$
+~ Ba người thì rất nhỏ, nhưng tăng rất nhanh khi thêm người.
+@v4 | Rút thẻ
+Có 10 thẻ đánh số từ 1 đến 10. Rút ngẫu nhiên 3 thẻ. Tính xác suất: a) tổng là số lẻ; b) tích là số chẵn.
++= n(\Omega)=\C_{10}^3=120
++ a) Một lẻ, hai chẵn hoặc ba lẻ:
+&= \C_5^1\C_5^2+\C_5^3=50+10=60\Rightarrow P=\f12
++ b) Biến cố đối: ba thẻ đều lẻ, $\C_5^3=10$.
+&= P=1-\f{10}{120}=\f{11}{12}
+@sl | Lẫn lộn có thứ tự và không thứ tự
+Lấy 2 bi từ 3 đỏ, 2 xanh. $n(\Omega)=\A_5^2=20$, $n(\text{2 đỏ})=\C_3^2=3$, $P=\f3{20}$.
+---
+Lỗi: tử không thứ tự, mẫu có thứ tự.
+&= P=\f{\C_3^2}{\C_5^2}=\f3{10}
+& Hoặc $P=\f{\A_3^2}{\A_5^2}=\f6{20}=\f3{10}$.
+@hn
+Chọn ngẫu nhiên 2 bạn từ 3 nam, 3 nữ. Xác suất chọn được một nam một nữ là
+- $\f12$
+* $\f35$
+- $\f25$
+- $\f13$
+= $\f{3\cdot3}{\C_6^2}=\f9{15}$.
+@ln | Tính nhanh
+4 đồng xu, ít nhất một mặt ngửa || $\f{15}{16}$
+Hai xúc xắc, tổng bằng 11 || $\f1{18}$
+4 đôi tất khác nhau, lấy 2 chiếc, được một đôi || $\f17$
+Xếp 3 bạn, An đứng giữa || $\f13$
+@vd | Kiểm tra sản phẩm | lohang
+Hộp 20 sản phẩm có 4 sản phẩm hỏng. Người kiểm tra lấy ngẫu nhiên 2 sản phẩm, nếu cả hai đều tốt thì nhận hộp hàng. Tính xác suất hộp hàng được nhận. Nếu kiểm tra 5 sản phẩm thì sao?
++= P_1=\f{\C_{16}^2}{\C_{20}^2}=\f{120}{190}=\f{12}{19}\approx0{,}63
++= P_2=\f{\C_{16}^5}{\C_{20}^5}=\f{4368}{15\,504}\approx0{,}28
++! Kiểm tra 2 sản phẩm thì dễ nhận nhầm hộp kém (63%). Kiểm tra 5 sản phẩm còn 28%.
+~ Bấm Bốc 200 lần để so với kết quả tính.
+@vd | Trùng sinh nhật trong lớp | sinhnhat
+Lớp có 40 bạn. Tính xác suất có ít nhất hai bạn trùng ngày sinh.
++= P(\ov E)=\f{365\cdot364\cdots326}{365^{40}}\approx0{,}109
++= P(E)=1-0{,}109
++! Khoảng $89\%$.
+@ds
+Hộp có 6 thẻ đánh số 1 đến 6, rút đồng thời 2 thẻ.
++ $n(\Omega)=15$ || $\mathrm C_6^2$.
++ $P(\text{có thẻ số 1})=\frac13$ || $\frac5{15}$.
+- $P(\text{tổng bằng 7})=\frac16$ || $\frac3{15}=\frac15$.
++ $P(\text{tích chẵn})=\frac45$ || $1-\frac3{15}$.
+@tk
+## Tổ hợp
+Tử và mẫu cùng kiểu đếm.
+## Sơ đồ cây
+Mỗi đường là một kết quả.
+## Biến cố đối
+Dùng khi có “ít nhất”.
+@bt
+Lớp có 20 nam, 20 nữ. Chọn ngẫu nhiên 3 bạn. Tính xác suất có cả nam và nữ.
+Gieo 3 xúc xắc. Tính xác suất có ít nhất hai mặt giống nhau.
+Làm thí nghiệm: gieo hai xúc xắc 50 lần, ghi số lần tổng bằng 7, so với xác suất lí thuyết.
+@cb
+$n(\Omega)=\C_{40}^3=9880$;;$\ov E$: “cùng giới tính”, $n(\ov E)=2\C_{20}^3=2280$.;;$P(E)=1-\f{2280}{9880}$ || $\f{10}{13}\approx0{,}77$
+$n(\Omega)=6^3=216$;;Ba mặt khác nhau: $6\cdot5\cdot4=120$.;;$P=1-\f{120}{216}$ || $\f49$
+Bước 1: gieo 50 lần, lập bảng tần số của các tổng.;;Bước 2: tính tần suất của tổng 7.;;Bước 3: so với $\f16\approx16{,}7\%$. || Nộp bảng và nhận xét.
 `);
 SOAN(String.raw`### Toán 11 · Chương I. Hàm số lượng giác và phương trình lượng giác
 ## 11-1 | Giá trị lượng giác của góc lượng giác | sin, cos
@@ -8892,6 +9832,6 @@ $\f n4=10$: nhóm $[10;20)$. $Q_1=10+\f{10-6}{10}\cdot10=14$.;;$\f{3n}4=30$: nh�
 Bước 1: tra số liệu ở trang của cơ quan khí tượng, ghi rõ nguồn.;;Bước 2: ghép nhóm, lập bảng tần số.;;Bước 3: tính $\ov x$, $M_e$, $M_o$ và nhận xét mùa mưa, mùa khô. || Nộp bảng, kết quả, nguồn số liệu.
 `);
 
-const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]},"11-18":{"5":[{"nh":[0,1]}],"7":[{"nh":[0,1]}],"11":[{"nh":[0,1]}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-19":{"5":[{"nh":[0,1]}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-20":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":2},{"f":2,"t":4}]},"11-21":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]}],"10":[{"f":0,"t":4},{"f":4,"t":6}]},"11-22":{"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-23":{"5":[{"c":"chu6"}],"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-24":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-25":{"6":[{"c":"chu6"}]},"11-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-27":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":2},{"f":2,"t":4}],"19":[{"f":0,"t":3},{"f":3,"t":5}]},"11-29":{"13":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"doc":1}]},"11-30":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":3},{"f":3,"t":6}]},"11-31":{"9":[{"c":"chu6"}],"17":[{"doc":1}]},"11-32":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"nh":[0,1]}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}]},"11-33":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-1":{"15":[{"f":0,"t":3},{"f":3,"t":6}]},"10-2":{"16":[{"f":0,"t":4},{"f":4,"t":6}]},"10-3":{"14":[{"f":0,"t":4},{"f":4,"t":6}]},"10-4":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":6}],"10":[{"f":0,"t":2},{"f":2,"t":4}],"14":[{"f":0,"t":3},{"f":3,"t":5,"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}]},"10-6":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}]},"10-7":{"13":[{"f":0,"t":3},{"f":3,"t":5}]},"10-9":{"9":[{"f":0,"t":3},{"f":3,"t":5}]},"10-10":{"14":[{"c":"chu6"}]},"10-11":{"11":[{"f":0,"t":4},{"f":4,"t":6}]},"10-13":{"5":[{"f":0,"t":2},{"f":2,"t":4}],"7":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-14":{"5":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":4}],"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5,"c":"chu6"}],"13":[{"f":0,"t":2},{"f":2,"t":5,"c":"chu6"}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"10-15":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"f":0,"t":3},{"f":3,"t":5}],"14":[{"f":0,"t":3},{"f":3,"t":6}]},"10-16":{"22":[{"f":0,"t":4},{"f":4,"t":6}]},"10-17":{"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"14":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5,"c":"khong"}]},"10-18":{"13":[{"f":0,"t":4},{"f":4,"t":6}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
+const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]},"11-18":{"5":[{"nh":[0,1]}],"7":[{"nh":[0,1]}],"11":[{"nh":[0,1]}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-19":{"5":[{"nh":[0,1]}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-20":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":2},{"f":2,"t":4}]},"11-21":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]}],"10":[{"f":0,"t":4},{"f":4,"t":6}]},"11-22":{"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-23":{"5":[{"c":"chu6"}],"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-24":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-25":{"6":[{"c":"chu6"}]},"11-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-27":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":2},{"f":2,"t":4}],"19":[{"f":0,"t":3},{"f":3,"t":5}]},"11-29":{"13":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"doc":1}]},"11-30":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":3},{"f":3,"t":6}]},"11-31":{"9":[{"c":"chu6"}],"17":[{"doc":1}]},"11-32":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"nh":[0,1]}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}]},"11-33":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-1":{"15":[{"f":0,"t":3},{"f":3,"t":6}]},"10-2":{"16":[{"f":0,"t":4},{"f":4,"t":6}]},"10-3":{"14":[{"f":0,"t":4},{"f":4,"t":6}]},"10-4":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":6}],"10":[{"f":0,"t":2},{"f":2,"t":4}],"14":[{"f":0,"t":3},{"f":3,"t":5,"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}]},"10-6":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}]},"10-7":{"13":[{"f":0,"t":3},{"f":3,"t":5}]},"10-9":{"9":[{"f":0,"t":3},{"f":3,"t":5}]},"10-10":{"14":[{"c":"chu6"}]},"10-11":{"11":[{"f":0,"t":4},{"f":4,"t":6}]},"10-13":{"5":[{"f":0,"t":2},{"f":2,"t":4}],"7":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-14":{"5":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":4}],"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5,"c":"chu6"}],"13":[{"f":0,"t":2},{"f":2,"t":5,"c":"chu6"}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"10-15":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"f":0,"t":3},{"f":3,"t":5}],"14":[{"f":0,"t":3},{"f":3,"t":6}]},"10-16":{"22":[{"f":0,"t":4},{"f":4,"t":6}]},"10-17":{"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"14":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5,"c":"khong"}]},"10-18":{"13":[{"f":0,"t":4},{"f":4,"t":6}]},"10-19":{"8":[{"nh":[0,1]}],"10":[{"f":0,"t":3},{"f":3,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}]},"10-20":{"5":[{"f":0,"t":3},{"f":3,"t":6}],"9":[{"f":0,"t":2},{"f":2,"t":5}],"14":[{"f":0,"t":4},{"f":4,"t":6}]},"10-21":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}]},"10-22":{"15":[{"f":0,"t":4},{"f":4,"t":6}]},"10-24":{"8":[{"f":0,"t":3},{"f":3,"t":6}]},"10-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"14":[{"f":0,"t":2},{"f":2,"t":5}]},"10-27":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"14":[{"f":0,"t":2},{"f":2,"t":4}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
 $('hd').innerHTML=logo('')+'<div><b>Bài giảng Toán</b><small>Thầy Trần Gia Bảo</small></div>';batDau();}
 </script></body></html>
