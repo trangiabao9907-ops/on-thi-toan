@@ -476,6 +476,31 @@ V.luatxe=()=>ve({x:[0,10],y:[0,6],nut:[{t:'Lật thẻ cần hỏi',f:A=>{A.S.i=
 V.sxban=()=>ve({x:[-1,13.5],y:[-1,13],truc:{vx:[2,4,6,8,10,12],vy:[2,4,6,8,10,12],tx:'bàn',ty:'ghế'},thanh:[{k:'f',t:'Lãi F',a:0,b:3000,s:50,v:1000,f:x=>so(x,0)}],ve:(K,S,A)=>{const Q=[[0,0],[6,0],[4,4],[0,8]];K.doan([0,12],[6.5,-1],'xanh',2.4);K.doan([-1,9],[9,-1],'gold',2.4);K.ten('mộc',1.2,10.6,'xanh',18,0,{s:15});K.ten('sơn',7.6,.9,'gold',16,-4,{s:15});K.gon(Q,'ok',.25,3);Q.forEach(([x,y])=>{K.cham(x,y,MAU.act);K.ten(`(${x}; ${y})`,x,y,'act',34,-8,{s:15})});const X=y=>(S.f-250*y)/400;K.doan([X(-1),-1],[X(13),13],S.f<=2600?'bad':'mute',3.5);A.so(S.f<2600?`<span>Lãi <b>${so(S.f,0)}</b> nghìn: làm được</span>`:S.f===2600?'<b class="ok">Lãi nhiều nhất 2600 nghìn tại (4; 4)</b>':'<b class="bad">Không đủ giờ để lãi chừng này</b>')}});
 V.barie=()=>ve({x:[-4.6,5],y:[-.4,5.6],deu:1,thanh:[{k:'a',t:'Góc mở',a:0,b:180,s:5,v:30,f:x=>x+'°'}],nut:[{t:'Nâng lên',f:A=>A.chay('a',0,120,3)}],ve:(K,S,A)=>{const r=S.a*PI/180,c=4*Math.cos(r),s=4*Math.sin(r);K.doan([-4.6,0],[5,0],'ink',4);K.gon([[-.2,0],[.2,0],[.2,1],[-.2,1]],'mute',.7,2);K.cung(0,1,4,0,PI,'line',2);for(let i=0;i<8;i++)K.doan([c*i/8,1+s*i/8],[c*(i+1)/8,1+s*(i+1)/8],i%2?'gold':'bad',9);K.doan([c,1+s],[c,0],'xanh',2.4,[7,6]);K.cung(0,1,.7,0,r,'act',4);K.cham(0,1,MAU.ink);A.so(`<span>h = 1 + 4·sin${S.a}° = <b>${so(1+s)} m</b></span>`)}});
 V.giobao=()=>ve({x:[-3.4,3.4],y:[-3,3],deu:1,thanh:[{k:'a',t:'Hướng gió',a:0,b:355,s:5,v:30,f:x=>{const H=['đông','đông bắc','bắc','tây bắc','tây','tây nam','nam','đông nam'];return 'về '+H[Math.round(x/45)%8]}},{k:'v',t:'Tốc độ',a:5,b:50,s:5,v:40,f:x=>x+' km/h'}],ve:(K,S,A)=>{K.tron(0,0,2.55,'xanh',.1,2);[['Đ',2.8,0],['B',0,2.75],['T',-2.8,0],['N',0,-2.75]].forEach(([t,x,y])=>K.ten(t,x,y,'mute',0,6,{s:18}));const r=S.a*PI/180,l=S.v/20;K.doan([-2.4,0],[2.4,0],'line',1.5);K.doan([0,-2.4],[0,2.4],'line',1.5);K.vt([0,0],[l*Math.cos(r),l*Math.sin(r)],'act','',8);for(const[x,y]of[[-1.3,.9],[.6,-1.5],[-1,-1.2]])K.vt([x,y],[x+l*.4*Math.cos(r),y+l*.4*Math.sin(r)],'gold','',3);A.so(`<span>Hướng và độ lớn: cần <b>cả hai</b> mới đủ</span>`)}});
+V.thuocdo=()=>ve({x:[-.6,11],y:[0,5],nut:[{t:'Thước chia cm',nhom:1,bat:1,f:A=>{A.S.i=0;A.ve()}},{t:'Thước chia mm',nhom:1,f:A=>{A.S.i=1;A.ve()}}],thanh:[{k:'l',t:'Chiều dài bút',a:6,b:10.5,s:.01,v:8.37,f:x=>''}],ve:(K,S,A)=>{const m=S.i===1,y=3.7;K.gon([[0,y-.35],[S.l-.7,y-.35],[S.l,y],[S.l-.7,y+.35],[0,y+.35]],'gold',.85,2);K.gon([[-.4,1],[10.9,1],[10.9,2.6],[-.4,2.6]],'xanh',.14,2.5);for(let i=0;i<=(m?108:10);i++){const x=m?i/10:i,l=m?(i%10?i%5?.25:.4:.6):.6;K.doan([x,2.6],[x,2.6-l],'ink',i%10&&m?1.4:2.4);if(!m||i%10===0)K.ten(String(Math.round(x)),x,1.4,'ink',0,6,{s:16})}K.doan([S.l,y],[S.l,2.1],'bad',2.4,[6,5]);const d=m?.1:1,g=Math.round(S.l/d)*d;A.so(`<span>Đọc được <b>${so(g,1)} cm</b></span><span>độ chính xác <b>${m?'0,05':'0,5'} cm</b></span><span class="mute">dài thật ${so(S.l)} cm</span>`)}});
+V.luong5=()=>ve({x:[0,62],y:[0,5],truc:{vx:[10,20,30,40,50,60],tx:'triệu',ty:' '},thanh:[{k:'g',t:'Lương giám đốc',a:12,b:60,s:1,v:50,f:x=>x+' triệu'}],ve:(K,S,A)=>{const L=[7,8,8,9,9,10,10,11,12,S.g].sort((a,b)=>a-b),d={};L.forEach(v=>{d[v]=(d[v]||0)+1;K.cham(v,.45*d[v],v===S.g&&d[v]===1&&v>12?MAU.bad:MAU.act,8)});const m=L.reduce((a,b)=>a+b,0)/10,t=(L[4]+L[5])/2;K.doan([m,0],[m,4],'gold',4);K.ten('trung bình',m,4,'gold',0,-8,{s:16});K.doan([t,0],[t,3],'xanh',4);K.ten('trung vị',t,3,'xanh',-6,-8,{s:16});A.so(`<span style="color:#8a6310">Trung bình <b>${so(m,1)}</b></span><span style="color:var(--xanh)">Trung vị <b>${so(t,1)}</b></span>`)}});
+V.haitp=()=>{const A1=[24,25,25,26,26,27,27,28,28,29,27,26],B1=[16,17,20,24,28,30,30,29,28,25,21,18];return ve({x:[0,12.8],y:[10,34],truc:{vx:[2,4,6,8,10,12],vy:[15,20,25,30],tx:'tháng',ty:'°C'},ve:(K,S,A)=>{[[A1,'act'],[B1,'xanh']].forEach(([L,m])=>{L.forEach((v,i)=>{if(i)K.doan([i,L[i-1]],[i+1,v],m,3.5)});L.forEach((v,i)=>K.cham(i+1,v,MAU[m],6))});A.so('<b style="color:var(--act)">Thành phố A</b><b style="color:var(--xanh)">Thành phố B</b>')}})};
+V.taxi=()=>ve({x:[0,31],y:[0,420],truc:{vx:[5,10,15,20,25,30],vy:[100,200,300,400],tx:'km',ty:'nghìn'},thanh:[{k:'x',t:'Quãng đường',a:0,b:30,s:.5,v:8,f:x=>so(x,1)+' km'}],ve:(K,S,A)=>{const f=x=>x<=1?12:x<=20?12+14*(x-1):278+12*(x-20);K.doan([0,12],[1,12],'bad',5);K.doan([1,12],[20,278],'act',5);K.doan([20,278],[31,410],'xanh',5);K.doan([20,0],[20,278],'mute',1.5,[5,5]);K.doan([S.x,0],[S.x,f(S.x)],'gold',3,[7,5]);K.doan([0,f(S.x)],[S.x,f(S.x)],'gold',3,[7,5]);K.cham(S.x,f(S.x),MAU.bad);A.so(`<span>${so(S.x,1)} km phải trả <b>${so(f(S.x),0)}</b> nghìn đồng</span>`)}});
+V.bongro=()=>ve({x:[-.5,8],y:[0,6.4],deu:1,thanh:[{k:'a',t:'Độ cong',a:.15,b:.6,s:.01,v:.33}],nut:[{t:'Ném',f:A=>{A.S.t=0;A.chay('q',0,1,2)}}],ve:(K,S,A)=>{const a=S.a,x0=1,y0=2,x1=6.5,y1=3.05,k=(y1-y0)/(x1-x0),f=x=>y0+k*(x-x0)+a*(x-x0)*(x1-x);K.doan([-.5,0],[8,0],'ink',4);K.doan([7,0],[7,4],'ink',6);K.gon([[6.85,2.9],[7,2.9],[7,4],[6.85,4]],'gold',.8,2);K.doan([6.2,3.05],[6.8,3.05],'bad',6);K.tron(.7,1.7,.17,'act',1,0);K.doan([.7,1.5],[.7,.7],'act',8);K.doan([.7,.7],[.5,0],'act',6);K.doan([.7,.7],[.9,0],'act',6);K.doan([.7,1.4],[1,1.95],'act',5);const q=S.q==null?1:S.q;let p=[x0,y0];for(let i=1;i<=40;i++){const x=x0+(x1-x0)*q*i/40,n=[x,f(x)];K.doan(p,n,'xanh',3,i%2?null:null);p=n}K.tron(p[0],p[1],.14,'gold',1,2);const h=(x0+x1)/2+k/2/a;A.so(`<span>Điểm cao nhất <b>${so(f(Math.min(x1,h)))} m</b></span>`)}});
+V.loinhuan=()=>ve({x:[0,11],y:[-40,56],truc:{vx:[2,4,6,8,10],vy:[-20,20,40],tx:'x',ty:'L'},thanh:[{k:'x',t:'Giá bán',a:0,b:10.5,s:.1,v:4,f:x=>so(x,1)}],ve:(K,S,A)=>{const f=x=>-4*(x-2)*(x-9);for(let x=0;x<11;x+=.1){const y=f(x+.05);K.gon([[x,0],[x+.1,0],[x+.1,f(x+.1)],[x,f(x)]],y>0?'ok':'bad',.25,0)}K.cong(f,MAU.act,4.4,0,11);K.cham(2,0,MAU.gold);K.cham(9,0,MAU.gold);K.cham(S.x,f(S.x),f(S.x)>0?MAU.ok:MAU.bad);A.so(`<span>L(${so(S.x,1)}) = <b>${so(f(S.x),1)}</b></span><b class="${f(S.x)>1e-6?'ok':f(S.x)<-1e-6?'bad':''}">${f(S.x)>1e-6?'có lãi':f(S.x)<-1e-6?'lỗ':'hòa vốn'}</b>`)}});
+V.dth=()=>ve({x:[-4.4,6.4],y:[-3.6,4.8],deu:1,truc:{vx:[-4,-2,2,4,6],vy:[-2,2,4]},thanh:[{k:'a',t:'Hướng n',a:0,b:180,s:5,v:55,f:DO},{k:'t',t:'Điểm M(t)',a:-3,b:3,s:.1,v:1.5,f:x=>'t = '+so(x,1)}],ve:(K,S,A)=>{const r=S.a*PI/180,n=[Math.cos(r),Math.sin(r)],u=[-n[1],n[0]],P=[1,1];K.doan([P[0]-9*u[0],P[1]-9*u[1]],[P[0]+9*u[0],P[1]+9*u[1]],'act',4.4);K.vt(P,[P[0]+1.7*n[0],P[1]+1.7*n[1]],'bad','>n',5);K.vt(P,[P[0]+1.7*u[0],P[1]+1.7*u[1]],'xanh','>u',5);K.vuong([P[0]+n[0],P[1]+n[1]],P,[P[0]+u[0],P[1]+u[1]]);K.diem(...P,'A','ink',-14,18);K.cham(P[0]+S.t*1.7*-1*u[0],P[1]-S.t*1.7*u[1],MAU.gold,8);A.so('<span>Một điểm và một phương là đủ xác định đường thẳng</span>')}});
+V.nhaydu=()=>ve({x:[0,10.5],y:[0,3.4],truc:{vx:[2,4,6,8,10],vy:[1,2,3],tx:'km',ty:'km'},thanh:[{k:'t',t:'Thời gian',a:0,b:10,s:.1,v:3,f:x=>so(x,1)+' phút'}],nut:[{t:'Hạ cánh',f:A=>A.chay('t',0,10,5)}],ve:(K,S,A)=>{const x=S.t,y=3-.3*S.t;K.gon([[7.5,0],[10.5,0],[10.5,.09],[7.5,.09]],'mute',.9,0);K.doan([0,3],[10,0],'act',2.4,[8,6]);K.gon([[x-.55,y+.22],[x+.55,y-.02],[x+.5,y-.1],[x-.6,y+.1]],'act',1,0);K.gon([[x-.5,y+.16],[x-.7,y+.42],[x-.45,y+.2]],'act',1,0);K.gon([[x,y+.06],[x-.35,y-.16],[x+.1,y]],'xanh',1,0);A.so(`<span>Vị trí (<b>${so(x,1)}</b>; <b>${so(y)}</b>)</span><span>độ cao <b>${so(y*1000,0)} m</b></span>`)}});
+V.khoangcach=()=>ve({x:[-3,7.4],y:[-2,6],deu:1,truc:{vx:[-2,2,4,6],vy:[2,4]},thanh:[{k:'x',t:'x',a:-2.5,b:7,s:.5,v:5},{k:'y',t:'y',a:-1.5,b:5.5,s:.5,v:5}],keo2:(A,x,y)=>{A.dat('x',Math.round(Math.max(-2.5,Math.min(7,x))*2)/2);A.dat('y',Math.round(Math.max(-1.5,Math.min(5.5,y))*2)/2)},ve:(K,S,A)=>{K.doan([-3,-3.25],[9,5.75],'act',4.4);const d=(3*S.x-4*S.y-4)/5,H=[S.x-d*.6,S.y+d*.8];K.doan([S.x,S.y],H,'bad',4);if(Math.abs(d)>.5)K.vuong([S.x,S.y],H,[H[0]+.8,H[1]+.6]);K.diem(S.x,S.y,'M','xanh',0,-14);K.diem(...H,'H','bad',14,18);K.ten('3x − 4y − 4 = 0',5.2,2.9,'act',62,22,{s:15});A.so(`<span>d = |3·${so(S.x,1)} − 4·${so(S.y,1)} − 4| / 5 = <b>${so(Math.abs(d))}</b></span>`)}});
+V.hinhtron=()=>ve({x:[-4.5,7.5],y:[-3.5,5.5],deu:1,truc:{vx:[-4,-2,2,4,6],vy:[-2,2,4]},thanh:[{k:'a',t:'a',a:-3,b:5,s:.5,v:2},{k:'b',t:'b',a:-2,b:4,s:.5,v:1},{k:'r',t:'R',a:.5,b:3,s:.1,v:2}],ve:(K,S,A)=>{K.tron(S.a,S.b,S.r,'act',.1,4.4);const p=[S.a+S.r*.8,S.b+S.r*.6];K.doan([S.a,S.b],p,'bad',3.5);K.diem(S.a,S.b,'I','act',-12,-8);K.diem(...p,'M','xanh',14,-8);const g=v=>v<0?'+ '+so(-v,1):'− '+so(v,1);A.so(`<span>(x ${g(S.a)})² + (y ${g(S.b)})² = <b>${so(S.r*S.r)}</b></span>`)}});
+V.cuuho=()=>ve({x:[-5.5,7.5],y:[-4.6,5.4],deu:1,truc:{vx:[-4,-2,2,4,6],vy:[-4,-2,2,4]},thanh:[{k:'t',t:'Tàu chạy',a:0,b:6,s:.05,v:1,f:x=>so(x,1)}],nut:[{t:'Cho chạy',f:A=>A.chay('t',0,6,5)}],ve:(K,S,A)=>{const p=[-5+2*S.t,4-S.t],d=Math.hypot(p[0]-1,p[1]-1);K.tron(1,1,3,'ok',.16,3.5);K.diem(1,1,'I','ok',0,-12);K.doan([-5,4],[7,-2],'act',2.4,[8,6]);K.gon([[p[0]-.5,p[1]+.1],[p[0]+.5,p[1]+.1],[p[0]+.3,p[1]-.2],[p[0]-.3,p[1]-.2]],'act',1,0);K.gon([[p[0]-.05,p[1]+.15],[p[0]-.05,p[1]+.75],[p[0]+.4,p[1]+.25]],'gold',1,0);A.so(`<span>Cách trạm <b>${so(d)}</b> hải lí</span><b class="${d<=3?'ok':'bad'}">${d<=3?'trong vùng phủ sóng':'ngoài vùng'}</b>`)}});
+V.elip=()=>ve({x:[-5.6,5.6],y:[-3.9,3.9],deu:1,thanh:[{k:'c',t:'Tiêu cự 2c',a:0,b:4.5,s:.1,v:3,f:x=>so(2*x,1)},{k:'t',t:'Di bút',a:0,b:360,s:2,v:60,f:x=>''}],nut:[{t:'Vẽ một vòng',f:A=>A.chay('t',0,360,5)}],ve:(K,S,A)=>{const a=5,b=Math.sqrt(25-S.c**2),r=S.t*PI/180,M=[a*Math.cos(r),b*Math.sin(r)];let p=[a,0];for(let i=1;i<=90;i++){const u=i*PI/45,q=[a*Math.cos(u),b*Math.sin(u)];K.doan(p,q,u<=r+.01?'act':'line',4);p=q}K.doan([-S.c,0],M,'xanh',3.5);K.doan([S.c,0],M,'ok',3.5);K.diem(-S.c,0,'F₁','bad',0,26);K.diem(S.c,0,'F₂','bad',0,26);K.diem(...M,'M','act',0,-14);const u=Math.hypot(M[0]+S.c,M[1]),v=Math.hypot(M[0]-S.c,M[1]);A.so(`<span>MF₁ + MF₂ = ${so(u)} + ${so(v)} = <b>${so(u+v)}</b></span>`)}});
+V.hyp=()=>ve({x:[-7,7],y:[-5,5],deu:1,thanh:[{k:'t',t:'Di chuyển M',a:-1.25,b:1.25,s:.01,v:.7,f:x=>''}],nut:[{t:'Nhánh phải',nhom:1,bat:1,f:A=>{A.S.i=0;A.ve()}},{t:'Nhánh trái',nhom:1,f:A=>{A.S.i=1;A.ve()}}],ve:(K,S,A)=>{const a=3,b=3,c=Math.sqrt(18);[1,-1].forEach(k=>{let p=null;for(let u=-1.6;u<=1.6;u+=.05){const q=[k*a*Math.cosh(u),b*Math.sinh(u)];if(p)K.doan(p,q,'act',4.4);p=q}});K.doan([-5,-5],[5,5],'line',2,[7,6]);K.doan([-5,5],[5,-5],'line',2,[7,6]);const M=[(S.i?-1:1)*a*Math.cosh(S.t),b*Math.sinh(S.t)];K.doan([-c,0],M,'xanh',3.5);K.doan([c,0],M,'ok',3.5);K.diem(-c,0,'F₁','bad',0,26);K.diem(c,0,'F₂','bad',0,26);K.diem(...M,'M','act',0,-14);const u=Math.hypot(M[0]+c,M[1]),v=Math.hypot(M[0]-c,M[1]);A.so(`<span>|MF₁ − MF₂| = |${so(u)} − ${so(v)}| = <b>${so(Math.abs(u-v))}</b></span>`)}});
+V.chao=()=>ve({x:[-1.6,8.4],y:[-4,4],deu:1,thanh:[{k:'p',t:'Tiêu điểm',a:.5,b:2.5,s:.05,v:1.5,f:x=>so(x)},{k:'t',t:'Sóng tới',a:0,b:2,s:.01,v:2,f:x=>''}],nut:[{t:'Chiếu sóng',f:A=>A.chay('t',0,2,3)}],ve:(K,S,A)=>{const q=S.p*4,X=y=>y*y/q;let p=null;for(let y=-3.7;y<=3.71;y+=.1){const n=[X(y),y];if(p)K.doan(p,n,'act',6);p=n}[-3,-2,-1,1,2,3].forEach(y=>{const x=X(y),e=S.t<1?8-(8-x)*S.t:x;K.doan([8,y],[e,y],'xanh',2.6);if(S.t>1){const k=S.t-1;K.doan([x,y],[x+(S.p-x)*k,y-y*k],'bad',2.6)}});K.doan([-S.p,-3.9],[-S.p,3.9],'mute',2,[8,6]);K.diem(S.p,0,'F','bad',16,24);A.so('<span>Mọi tia song song với trục đều hội tụ về <b>F</b></span>')}});
+V.aoquan=()=>ve({x:[0,10],y:[0,7],thanh:[{k:'a',t:'Số áo',a:1,b:4,s:1,v:3,f:x=>x},{k:'b',t:'Số quần',a:1,b:4,s:1,v:2,f:x=>x}],ve:(K,S,A)=>{const n=S.a*S.b,m=['act','xanh','ok','gold'];let j=0;for(let i=0;i<S.a;i++){const y=7-7*(i+.5)/S.a;K.doan([.6,3.5],[3.4,y],m[i],3.5);K.ten('áo '+(i+1),3.4,y,m[i],30,-6,{s:16});for(let k=0;k<S.b;k++){const z=7-7*(j+.5)/n;K.doan([4.6,y],[7.2,z],m[i],2.4);K.ten('quần '+(k+1),7.2,z,'ink',36,5,{s:Math.min(16,90/n+4)});j++}}K.cham(.6,3.5,MAU.ink,8);A.so(`<span>${S.a} × ${S.b} = <b>${n}</b> bộ</span>`)}});
+V.xepcho=()=>{const T=['An','Bình','Chi','Dũng','Em'],m=['act','xanh','ok','gold','bad'];const P=n=>{if(n===1)return[[0]];return P(n-1).flatMap(p=>Array.from({length:n},(_,i)=>[...p.slice(0,i),n-1,...p.slice(i)]))};return ve({x:[0,10],y:[0,6],thanh:[{k:'n',t:'Số bạn',a:2,b:5,s:1,v:3,f:x=>x},{k:'i',t:'Cách xếp thứ',a:1,b:120,s:1,v:1,f:x=>''}],nut:[{t:'Cách tiếp theo',f:A=>{const g=[,1,2,6,24,120][A.S.n];A.dat('i',(A.S.i%g)+1)}}],ve:(K,S,A)=>{const L=P(S.n),q=L[(S.i-1)%L.length],w=10/S.n;q.forEach((v,i)=>{const x=w*(i+.5);K.gon([[x-.7,1],[x+.7,1],[x+.7,1.5],[x-.7,1.5]],'mute',.5,2);K.tron(x,3.2,.62,m[v],.85,0);K.ten(T[v],x,3.2,'#fff',0,6,{s:17,n:0});K.ten('ghế '+(i+1),x,.5,'mute',0,4,{s:15})});A.so(`<span>Cách thứ ${(S.i-1)%L.length+1}</span><span>tất cả <b>${L.length}</b> cách = ${Array.from({length:S.n},(_,i)=>S.n-i).join('·')}</span>`)}})};
+V.pascal=()=>ve({x:[0,10],y:[0,7],thanh:[{k:'n',t:'Số mũ n',a:0,b:6,s:1,v:4,f:x=>x}],ve:(K,S,A)=>{const C=(n,k)=>k?C(n-1,k-1)*n/k:1;for(let n=0;n<=6;n++)for(let k=0;k<=n;k++){const x=5+(k-n/2)*1.35,y=6.45-n,o=n===S.n,p=n===S.n-1;K.tron(x,y,.42*1,o?'act':p?'gold':'line',o?.9:.5,0);K.ten(String(C(n,k)),x,y,o?'#fff':'ink',0,6,{s:17,n:0})}const sup=e=>e===0?'':e===1?'':`<sup>${e}</sup>`;let t='';for(let k=0;k<=S.n;k++){const c=C(S.n,k),a=S.n-k;t+=(k?' + ':'')+(c===1&&S.n?'':c)+(a?'a'+sup(a):'')+(k?'b'+sup(k):'')}A.so(`<span>(a + b)<sup>${S.n}</sup> = <b>${t}</b></span>`)}});
+V.binh=()=>ve({x:[-.6,6],y:[-.6,6],deu:1,thanh:[{k:'a',t:'a',a:1,b:4,s:.1,v:3},{k:'b',t:'b',a:.5,b:2,s:.1,v:1.5}],ve:(K,S,A)=>{const a=S.a,b=S.b,R=(x,y,u,v,m,t)=>{K.gon([[x,y],[x+u,y],[x+u,y+v],[x,y+v]],m,.35,3);K.ten(t,x+u/2,y+v/2,'ink',0,7,{i:1,s:20})};R(0,b,a,a,'act','a²');R(a,b,b,a,'gold','ab');R(0,0,a,b,'gold','ab');R(a,0,b,b,'xanh','b²');K.ten('a',a/2,a+b,'act',0,-10,{i:1});K.ten('b',a+b/2,a+b,'xanh',0,-10,{i:1});A.so(`<span>(a + b)² = a² + 2ab + b² = <b>${so((a+b)**2)}</b></span>`)}});
+V.gieo2=()=>{const G=(A,n)=>{const S=A.S;S.L=S.L||Array(13).fill(0);for(let i=0;i<n;i++){S.a=1+Math.floor(Math.random()*6);S.c=1+Math.floor(Math.random()*6);S.L[S.a+S.c]++}S.N=(S.N||0)+n;A.ve()};return ve({x:[1.2,12.8],y:[0,.23],truc:{vx:[2,3,4,5,6,7,8,9,10,11,12],vy:[.05,.1,.15,.2],tx:'tổng',ty:' ',fy:v=>Math.round(v*100)+'%'},nut:[{t:'Gieo 1 lần',f:A=>G(A,1)},{t:'Gieo 100 lần',f:A=>G(A,100)},{t:'Gieo 10 000 lần',f:A=>G(A,10000)},{t:'Làm lại',f:A=>{A.S.L=null;A.S.N=0;A.ve()}}],ve:(K,S,A)=>{for(let t=2;t<=12;t++){const p=(6-Math.abs(7-t))/36;if(S.N)K.cot(t-.36,.72,Math.min(.23,S.L[t]/S.N),'act',.75);K.doan([t-.45,p],[t+.45,p],'gold',4)}A.so(S.N?`<span>Đã gieo <b>${S.N.toLocaleString('vi')}</b> lần</span><span>vừa ra ${S.a} + ${S.c}</span><span style="color:#8a6310">vạch vàng: lí thuyết</span>`:'<span style="color:#8a6310">Vạch vàng: xác suất theo lí thuyết</span>')}})};
+V.sinhnhat=()=>ve({x:[0,62],y:[0,1.12],truc:{vx:[10,20,30,40,50,60],vy:[.25,.5,.75,1],tx:'số người',ty:'P'},thanh:[{k:'n',t:'Số người trong lớp',a:2,b:60,s:1,v:23,f:x=>x}],ve:(K,S,A)=>{let q=1,p=[1,0];for(let n=2;n<=60;n++){q*=(366-n)/365;const c=[n,1-q];K.doan(p,c,n<=S.n?'act':'line',4);p=c;if(n===S.n){K.cham(...c,MAU.bad,8);A.so(`<span>${n} người: xác suất có hai người trùng sinh nhật <b>${so((1-q)*100,1)}%</b></span>`)}}K.doan([0,.5],[62,.5],'gold',2.4,[9,6])}});
+V.haicot=()=>ve({x:[-.8,9],y:[-.7,6],deu:1,thanh:[{k:'x',t:'Vị trí P',a:0,b:8,s:.1,v:2,f:x=>so(x,1)+' m'}],ve:(K,S,A)=>{K.doan([-.8,0],[9,0],'ink',4);K.doan([0,0],[0,3],'act',9);K.doan([8,0],[8,5],'xanh',9);const p=[S.x,0],u=Math.hypot(S.x,3),v=Math.hypot(8-S.x,5);K.doan([0,3],p,'act',3.5);K.doan([8,5],p,'xanh',3.5);K.diem(...p,'P','bad',0,26);K.ten('3 m',0,1.5,'act',-26,6,{s:16});K.ten('5 m',8,2.5,'xanh',28,6,{s:16});A.so(`<span style="color:var(--act)">PA = <b>${so(u)}</b></span><span style="color:var(--xanh)">PB = <b>${so(v)}</b></span>${Math.abs(u-v)<.02?'<b class="ok">bằng nhau</b>':''}`)}});
+V.bia2=()=>{const L=[[7,1],[8,3],[9,4],[10,2]],M=[[7,3],[8,2],[9,0],[10,5]];return ve({x:[-5.4,5.4],y:[-2.9,3.1],deu:1,ve:(K,S,A)=>{[[-2.7,L,'act','Xạ thủ I'],[2.7,M,'xanh','Xạ thủ II']].forEach(([cx,D,m,t],h)=>{[2.4,1.8,1.2,.6].forEach((r,i)=>{K.tron(cx,0,r,i%2?'gold':'line',.3,2);K.ten(String(7+i),cx,r-.34,'mute',0,8,{s:12})});let j=0;D.forEach(([d,n])=>{for(let i=0;i<n;i++){const r=d===10?.25:(10-d)*.6+.15,g=j++*2.399+h;K.cham(cx+r*Math.cos(g),r*Math.sin(g),MAU[m],6)}});K.ten(t,cx,2.55,m,0,-6,{s:17})});A.so('<span>Cùng trung bình <b>8,7</b></span><b style="color:var(--act)">s = 0,9</b><b style="color:var(--xanh)">s ≈ 1,35</b>')}})};
+V.quan2=()=>ve({x:[0,6.8],y:[0,22],truc:{vx:[1,2,3,4,5,6],vy:[5,10,15,20],tx:'lần',ty:'phút'},ve:(K,S,A)=>{K.gon([[0,15],[6.8,15],[6.8,22],[0,22]],'bad',.12,0);K.ten('quá giờ nghỉ',5.7,20.6,'bad',0,0,{s:15});[[[9,10,10,11,10,10],'act'],[[4,5,18,6,20,7],'xanh']].forEach(([L,m])=>{L.forEach((v,i)=>{if(i)K.doan([i,L[i-1]],[i+1,v],m,3.5)});L.forEach((v,i)=>K.cham(i+1,v,MAU[m],7))});A.so('<b style="color:var(--act)">quán X</b><b style="color:var(--xanh)">quán Y</b>')}});
+V.giay10=()=>ve({x:[36.5,43.2],y:[0,36],truc:{vx:[38,39,40,41,42],vy:[10,20,30],tx:'cỡ',ty:'đôi'},ve:(K,S,A)=>{[12,25,31,18,6].forEach((v,i)=>K.cot(37.6+i,.8,v,i===2?'gold':'act',.85,v));A.so(A.b>=1?'<span>Mốt là cỡ <b>40</b></span>':'<span class="mute">số đôi bán trong tháng</span>')}});
+V.cuaso=()=>ve({x:[-.9,3.1],y:[-.5,2.6],deu:1,thanh:[{k:'d',t:'Sai số mỗi cạnh',a:0,b:.1,s:.005,v:.05,f:x=>so(x*100,1)+' cm'}],ve:(K,S,A)=>{const d=S.d,a=1.5,b=2;K.gon([[0,0],[a+d,0],[a+d,b+d],[0,b+d]],'gold',.5,1.5);K.gon([[0,0],[a-d,0],[a-d,b-d],[0,b-d]],'xanh',.45,1.5);K.doan([(a)/2,0],[a/2,b],'ink',4);K.doan([0,b/2],[a,b/2],'ink',4);K.ten('1,50 m',a/2,0,'ink',0,24,{s:16});K.ten('2,00 m',0,b/2,'ink',-36,6,{s:16});A.so(`<span>từ <b>${so((a-d)*(b-d),4)}</b> đến <b>${so((a+d)*(b+d),4)}</b> m²</span>`)}});
 const DO=x=>x+'°';
 /* đường tròn lượng giác: kéo điểm */
 V.vtlg=()=>ve({x:[-1.5,1.5],y:[-1.35,1.35],deu:1,thanh:[{k:'a',t:'Góc α',a:-360,b:720,s:5,v:40,f:DO}],keo2:(A,x,y)=>{let g=Math.atan2(y,x)*180/PI;if(g<0)g+=360;A.dat('a',Math.round(g/5)*5)},ve:(K,S,A)=>{const r=S.a*PI/180,c=Math.cos(r),s=Math.sin(r);K.vt([-1.4,0],[1.45,0],'ink','',2);K.vt([0,-1.25],[0,1.3],'ink','',2);K.tron(0,0,1,'act',0,4);K.cung(0,0,.22,0,r,'gold',4,1);K.doan([0,0],[c,s],'ink',3);K.doan([0,0],[c,0],'xanh',6);K.doan([0,0],[0,s],'bad',6);K.doan([c,0],[c,s],'mute',2,[6,5]);K.doan([0,s],[c,s],'mute',2,[6,5]);K.diem(c,s,'M','act',c<0?-16:16,s<0?24:-12);K.ten('A',1,0,'ink',14,22);K.ten('cos',c/2,0,'xanh',0,s<0?-10:24,{s:16});K.ten('sin',0,s/2,'bad',c<0?26:-26,6,{s:16});const T=Math.abs(c)<1e-9?'không xác định':so(s/c);A.so(`<span>sin = <b style="color:var(--bad)">${so(s,3)}</b></span><span>cos = <b style="color:var(--xanh)">${so(c,3)}</b></span><span>tan = <b>${T}</b></span>`)}});
@@ -1789,6 +1814,730 @@ Cho $|\vec a|=3$, $|\vec b|=2$, $|\vec a-\vec b|=\sqrt7$. Tính góc giữa $\ve
 $BC=5$, $\cos B=\f35$.;;$\vt{BA}\cdot\vt{BC}=3\cdot5\cdot\f35=9$;;$\vt{AC}\cdot\vt{CB}=-\vt{CA}\cdot\vt{CB}=-4\cdot5\cdot\f45=-16$ || $9$ và $-16$
 Gọi $M(x;0)$: $\vt{MA}=(2-x;3)$, $\vt{MB}=(-1-x;1)$.;;$\vt{MA}\cdot\vt{MB}=(2-x)(-1-x)+3=x^2-x+1$;;$x^2-x+1=0$ có $\Delta=-3<0$. || Không có điểm $M$ nào trên $Ox$.
 $|\vec a-\vec b|^2=9-2\vec a\cdot\vec b+4=7\Rightarrow\vec a\cdot\vec b=3$;;$\cos(\vec a,\vec b)=\f3{3\cdot2}=\f12$ || $60^\circ$
+`);
+SOAN(String.raw`### Toán 10 · Chương V. Các số đặc trưng của mẫu số liệu không ghép nhóm
+## 10-12 | Số gần đúng và sai số | a ± d
+@bia
+Không có phép đo nào tuyệt đối đúng, nhưng ta biết được nó sai tối đa bao nhiêu.
+@mt | Học xong bài này em làm được
+- Phân biệt số đúng, số gần đúng.
+- Tính sai số tuyệt đối, sai số tương đối.
+- Quy tròn số theo độ chính xác cho trước.
+@kt | Ôn lại
+Làm tròn $3{,}276$ đến hàng phần trăm || $3{,}28$
+Làm tròn $12\,549$ đến hàng trăm || $12\,500$
+$|{-0{,}03}|$ || $0{,}03$
+$\f1{20}$ viết dưới dạng phần trăm || $5\%$
+@kd | Chiếc bút dài bao nhiêu? | thuocdo
+Cùng một chiếc bút, đo bằng hai cây thước khác nhau.
+? Thước nào cho kết quả tin được hơn?
++ Thước chia cm sai tới nửa xentimét. Thước chia mm chỉ sai tới nửa milimét.
++! Mọi kết quả đo đều là <b>số gần đúng</b>, kèm theo một sai số.
+~ Bấm đổi thước, cho học sinh đọc kết quả.
+@1 | Số gần đúng
+!! Nhiều khi ta không biết hoặc không viết hết được số đúng, chỉ dùng số gần đúng.
++- $\pi\approx3{,}14$; $\sqrt2\approx1{,}414$.
+&- Dân số, chiều cao, khối lượng trong thực tế.
++ Ví dụ: $S=\pi\cdot2^2$. An lấy $\pi\approx3{,}1$ được 12,4; Bình lấy $\pi\approx3{,}14$ được 12,56. Cả hai đều là số gần đúng.
+@2 | Sai số tuyệt đối | thuocdo
+Số đúng $\ov a$, số gần đúng $a$:
++!! $\Delta_a=|\ov a-a|$ là <b>sai số tuyệt đối</b>.
++!! Nếu $\Delta_a\le d$ thì viết $\ov a=a\pm d$, $d$ gọi là <b>độ chính xác</b>.
++ Nghĩa là $a-d\le\ov a\le a+d$.
++ Độ chính xác của thước thường lấy bằng nửa độ chia nhỏ nhất.
+@v1 | Đánh giá sai số tuyệt đối
+Dùng $3{,}14$ làm giá trị gần đúng của $\pi$. Biết $3{,}14<\pi<3{,}15$. Đánh giá sai số.
++= 0<\pi-3{,}14<3{,}15-3{,}14=0{,}01
++= \Delta=|\pi-3{,}14|<0{,}01
++! Độ chính xác $0{,}01$: $\pi=3{,}14\pm0{,}01$
+@2 | Sai số tương đối
+Sai 1 cm khi đo chiếc bút khác với sai 1 cm khi đo chiều dài sân trường.
++!! $\delta_a=\f{\Delta_a}{|a|}$, thường viết dưới dạng phần trăm.
++!! Nếu $\ov a=a\pm d$ thì $\delta_a\le\f d{|a|}$.
++! $\f d{|a|}$ càng nhỏ, phép đo càng tốt.
+@v2 | So sánh chất lượng hai phép đo
+Đo chiều dài sân trường được $75\pm0{,}5$ m; đo chiếc bàn được $120\pm1$ cm. Phép đo nào tốt hơn?
++= \delta_1\le\f{0{,}5}{75}\approx0{,}67\%
++= \delta_2\le\f1{120}\approx0{,}83\%
++! Phép đo sân trường tốt hơn, dù sai tới nửa mét.
+@3 | Quy tròn số gần đúng
+!! Chữ số ngay sau hàng quy tròn nhỏ hơn 5: bỏ đi. Từ 5 trở lên: cộng thêm 1 vào hàng quy tròn.
++!! Cho số gần đúng với độ chính xác $d$: quy tròn đến hàng <b>cao hơn</b> một hàng so với hàng của chữ số khác 0 đầu tiên của $d$.
++ Lí do: các chữ số từ hàng của $d$ trở xuống không đáng tin.
+@v3 | Quy tròn theo độ chính xác
+Quy tròn: a) $\ov a=2\,841\,275\pm300$; b) $\ov b=3{,}14638\pm0{,}002$.
++ a) $d=300$: chữ số 3 ở hàng trăm nên quy tròn đến hàng nghìn.
+&= 2\,841\,275\approx2\,841\,000
++ b) $d=0{,}002$: chữ số 2 ở hàng phần nghìn nên quy tròn đến hàng phần trăm.
+&= 3{,}14638\approx3{,}15
++! $2\,841\,000$ và $3{,}15$
+@sl | Giữ quá nhiều chữ số
+Đo bằng thước chia mm (độ chính xác 0,05 cm) mà ghi chiều dài bút là $8{,}3724$ cm.
+---
+Lỗi: các chữ số 7, 2, 4 không đáng tin.
+&! Ghi $8{,}4\pm0{,}05$ cm.
+@hn
+Số quy tròn của $a=45{,}3768$ với độ chính xác $d=0{,}01$ là
+- $45{,}38$
+* $45{,}4$
+- $45{,}377$
+- $45$
+= $d=0{,}01$ ở hàng phần trăm nên quy tròn đến hàng phần mười.
+@ln | Trả lời nhanh
+$\ov a=100\pm2$: $\ov a$ nằm trong đoạn || $[98;102]$
+Sai số tương đối của $50\pm1$ || Không quá $2\%$
+Quy tròn $17\,638$ đến hàng chục || $17\,640$
+$\Delta$ khi dùng $0{,}33$ thay $\f13$ || $\f1{300}$
+@vd | Mua vải may rèm | cuaso
+Cửa sổ rộng đo được $1{,}50\pm0{,}01$ m, cao $2{,}00\pm0{,}01$ m. Diện tích thật của cửa sổ nằm trong khoảng nào? Sai số tuyệt đối nhiều nhất là bao nhiêu nếu lấy diện tích bằng 3 m²?
++= 1{,}49\cdot1{,}99\le S\le1{,}51\cdot2{,}01
++= 2{,}9651\le S\le3{,}0351
++= \Delta\le3{,}0351-3=0{,}0351
++! Diện tích từ 2,9651 đến 3,0351 m², sai không quá 0,0351 m².
+~ Sai số nhỏ khi đo từng cạnh cộng dồn thành sai số lớn hơn ở diện tích.
+@ds
+Khối lượng ghi trên bao gạo: $5\pm0{,}05$ kg.
++ Khối lượng thật từ 4,95 kg đến 5,05 kg. || $5-0{,}05$ và $5+0{,}05$.
++ Sai số tương đối không quá $1\%$. || $0{,}05:5$.
+- Bao gạo chắc chắn nặng 5 kg. || 5 chỉ là số gần đúng.
+- Bao $10\pm0{,}2$ kg được đóng chính xác hơn. || Sai số tương đối tới $2\%$.
+@tk
+## Sai số tuyệt đối
+$\Delta_a=|\ov a-a|\le d$
+## Sai số tương đối
+$\delta_a\le\f d{|a|}$
+Dùng để so sánh.
+## Quy tròn
+Lên một hàng so với $d$.
+@bt
+Dùng $\f{22}7$ làm giá trị gần đúng của $\pi$. Biết $3{,}1415<\pi<3{,}1416$ và $\f{22}7<3{,}1429$. Đánh giá sai số tuyệt đối.
+Quy tròn $\ov a=17\,658\pm16$ và $\ov b=15{,}318\pm0{,}056$.
+Một người cân nặng $60\pm0{,}5$ kg, một con voi nặng $4000\pm20$ kg. Phép cân nào chính xác hơn?
+@cb
+$\f{22}7>\pi$ nên $\Delta=\f{22}7-\pi$.;;$\Delta<3{,}1429-3{,}1415=0{,}0014$ || Sai số tuyệt đối nhỏ hơn $0{,}0014$.
+$d=16$ ở hàng chục: quy tròn đến hàng trăm, $17\,658\approx17\,700$.;;$d=0{,}056$ ở hàng phần trăm: quy tròn đến hàng phần mười, $15{,}318\approx15{,}3$. || $17\,700$ và $15{,}3$
+$\delta_1\le\f{0{,}5}{60}\approx0{,}83\%$;;$\delta_2\le\f{20}{4000}=0{,}5\%$ || Phép cân con voi chính xác hơn.
+## 10-13 | Các số đặc trưng đo xu thế trung tâm | x̄, Me, Mo
+@bia
+Lương trung bình 13,4 triệu: nghe cao, nhưng mấy người nhận được chừng đó?
+@mt | Học xong bài này em làm được
+- Tính số trung bình, trung vị, tứ phân vị, mốt.
+- Hiểu ý nghĩa và chọn số đại diện phù hợp.
+@kt | Ôn lại
+Trung bình của 6, 8, 10 || $8$
+Sắp xếp tăng dần 5, 2, 9, 2 || $2;2;5;9$
+Số xuất hiện nhiều nhất của 3, 4, 3, 7 || $3$
+Mười số liệu: số thứ 5 và thứ 6 ở đâu? || Chính giữa
+@kd | Lương trung bình có nói đúng? | luong5
+Công ty có 9 nhân viên lương từ 7 đến 12 triệu đồng, giám đốc 50 triệu.
+? “Lương trung bình 13,4 triệu” có đại diện cho đa số không?
++ Cả 9 nhân viên đều nhận <b>ít hơn</b> mức trung bình.
++! Một giá trị rất lớn kéo số trung bình lên. Cần thêm những số đại diện khác.
+~ Kéo lương giám đốc: trung bình chạy theo, trung vị đứng yên.
+@1 | Số trung bình
+!! $\ov x=\f{x_1+x_2+\dots+x_n}n$
++!! Cho bằng bảng tần số: $\ov x=\f{m_1x_1+m_2x_2+\dots+m_kx_k}n$
++ Dùng mọi số liệu, nhưng bị ảnh hưởng bởi giá trị bất thường.
+@v1 | Tính số trung bình từ bảng tần số
+Điểm kiểm tra của 30 học sinh. Tính điểm trung bình. ⟦Điểm|5|6|7|8|9|10//Số em|3|5|9|7|4|2⟧
++= \ov x=\f{3\cdot5+5\cdot6+9\cdot7+7\cdot8+4\cdot9+2\cdot10}{30}
++= =\f{15+30+63+56+36+20}{30}=\f{220}{30}
++! $\ov x\approx7{,}33$
+@2 | Trung vị | luong5
+Sắp xếp số liệu theo thứ tự không giảm.
++!! $n$ lẻ: $M_e$ là số đứng chính giữa.
++!! $n$ chẵn: $M_e$ là trung bình cộng của hai số đứng giữa.
++ Một nửa số liệu không lớn hơn $M_e$. Ít bị ảnh hưởng bởi giá trị bất thường.
+@v2 | So sánh trung bình và trung vị | luong5
+Lương (triệu đồng) của 10 người: 7; 8; 8; 9; 9; 10; 10; 11; 12; 50. Tính số trung bình và trung vị.
++= \ov x=\f{7+8+8+9+9+10+10+11+12+50}{10}=\f{134}{10}=13{,}4
++ $n=10$: hai số đứng giữa là số thứ 5 và thứ 6.
++= M_e=\f{9+10}2=9{,}5
++! Trung vị 9,5 triệu mô tả đúng hơn mức lương của đa số.
+@3 | Tứ phân vị
+Sắp xếp số liệu, chia thành bốn phần bằng nhau bởi ba số $Q_1$, $Q_2$, $Q_3$.
++!! $Q_2=M_e$<br>$Q_1$: trung vị của <b>nửa bên trái</b> $Q_2$<br>$Q_3$: trung vị của <b>nửa bên phải</b> $Q_2$
++% $n$ lẻ thì không tính $Q_2$ vào hai nửa.
++ Khoảng $25\%$ số liệu không lớn hơn $Q_1$, $25\%$ không nhỏ hơn $Q_3$.
+@v3 | Tìm tứ phân vị
+Số sách đọc trong năm của 11 bạn: 3; 5; 5; 6; 7; 8; 10; 11; 12; 15; 20. Tìm tứ phân vị.
++ $n=11$: $Q_2$ là số thứ 6, $Q_2=8$.
++ Nửa trái: 3; 5; 5; 6; 7. Trung vị $Q_1=5$.
++ Nửa phải: 10; 11; 12; 15; 20. Trung vị $Q_3=12$.
++! $Q_1=5$; $Q_2=8$; $Q_3=12$
+@4 | Mốt
+!! Mốt $M_o$ là giá trị xuất hiện với tần số <b>lớn nhất</b>.
++- Một mẫu có thể có nhiều mốt.
+&- Các giá trị có tần số bằng nhau thì không có mốt.
+&- Dùng được cho cả dữ liệu không phải số: màu áo, hãng điện thoại.
+@pp | Chọn số nào?
+⟦Số đặc trưng|Nên dùng khi//Số trung bình|Số liệu khá đều, không có giá trị bất thường//Trung vị|Có vài giá trị rất lớn hoặc rất nhỏ//Mốt|Cần biết cái phổ biến nhất⟧
+@sl | Quên sắp xếp
+Trung vị của 7; 2; 9; 4; 5 là 9 vì 9 đứng giữa.
+---
+Lỗi: chưa sắp xếp số liệu.
+& Sắp xếp: 2; 4; 5; 7; 9.
+&! $M_e=5$
+@hn
+Mẫu số liệu 1; 3; 3; 5; 8; 100. Số nào đại diện tốt nhất?
+- Số trung bình $20$
+* Trung vị $4$
+- Số lớn nhất $100$
+- Số nhỏ nhất $1$
+= Giá trị 100 bất thường nên dùng trung vị.
+@ln | Tính nhanh
+Trung vị của 4; 6; 9; 15 || $7{,}5$
+Mốt của 2; 2; 3; 3; 3; 5 || $3$
+Trung bình của 10; 10; 10; 10 || $10$
+Cộng 5 vào mọi số liệu, trung vị || Tăng thêm 5
+@vd | Cửa hàng giày nên nhập cỡ nào? | giay10
+Số giày bán trong tháng. Tìm mốt và trung vị. Nên nhập cỡ nào nhiều nhất? ⟦Cỡ|38|39|40|41|42//Số đôi|12|25|31|18|6⟧
++ Cỡ bán nhiều nhất là 40 với 31 đôi: $M_o=40$.
++ $n=92$: hai số đứng giữa là số thứ 46, 47.
++ Cỡ 38, 39 có $12+25=37$ đôi; đến cỡ 40 có 68 đôi nên $M_e=40$.
++! Nhập nhiều nhất cỡ 40. Trung bình cỡ giày không giúp ích cho việc nhập hàng.
+@ds
+Mẫu số liệu: 6; 7; 7; 8; 12.
++ Số trung bình bằng 8. || $40:5$.
++ Trung vị bằng 7. || Số đứng thứ ba.
++ Mốt bằng 7. || Xuất hiện 2 lần.
+- Thay 12 bằng 22 thì trung vị tăng. || Trung vị vẫn bằng 7.
+@tk
+## Trung bình
+Dùng mọi số liệu.
+Nhạy với giá trị bất thường.
+## Trung vị, tứ phân vị
+Phải sắp xếp trước.
+## Mốt
+Xuất hiện nhiều nhất.
+@bt
+Chiều cao (cm) của 8 bạn: 158; 162; 155; 170; 165; 160; 158; 168. Tính số trung bình, trung vị, mốt.
+Tìm tứ phân vị của mẫu: 12; 15; 9; 20; 17; 8; 14; 25; 11; 16.
+Điểm trung bình 4 bài đầu của Lan là 7,5. Bài thứ năm phải được bao nhiêu để trung bình là 8?
+@cb
+Sắp xếp: $155;\ 158;\ 158;\ 160;\ 162;\ 165;\ 168;\ 170$.;;$\ov x=\f{1296}8=162$;;$M_e=\f{160+162}2=161$;;Mốt là 158 (xuất hiện 2 lần). || $\ov x=162$; $M_e=161$; $M_o=158$ (cm)
+Sắp xếp: $8;\ 9;\ 11;\ 12;\ 14;\ 15;\ 16;\ 17;\ 20;\ 25$.;;$Q_2=\f{14+15}2=14{,}5$;;Nửa trái $8;9;11;12;14$: $Q_1=11$. Nửa phải $15;16;17;20;25$: $Q_3=17$. || $Q_1=11$; $Q_2=14{,}5$; $Q_3=17$
+Tổng 4 bài đầu: $4\cdot7{,}5=30$. Tổng 5 bài cần có: $5\cdot8=40$.;;$40-30=10$ || Bài thứ năm phải được 10 điểm.
+## 10-14 | Các số đặc trưng đo độ phân tán | s², s, Δ_Q
+@bia
+Cùng trung bình, nhưng một bên êm ả, một bên trồi sụt.
+@mt | Học xong bài này em làm được
+- Tính khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn.
+- Nhận biết giá trị bất thường.
+- So sánh độ phân tán của hai mẫu số liệu.
+@kt | Ôn lại
+Tứ phân vị của mẫu gồm mấy số? || Ba số $Q_1$, $Q_2$, $Q_3$
+Trung bình của 2; 4; 9 || $5$
+$(2-5)^2+(4-5)^2+(9-5)^2$ || $26$
+$\sqrt{2{,}25}$ || $1{,}5$
+@kd | Sống ở thành phố nào dễ chịu hơn? | haitp
+Nhiệt độ trung bình 12 tháng của hai thành phố: A khoảng 26,5 °C, B khoảng 23,8 °C.
+? Chỉ nhìn số trung bình, B mát hơn. Nhưng quần áo ở B phải chuẩn bị thế nào?
++ A dao động từ 24 đến 29 °C. B từ 16 đến 30 °C.
++! Cần số đo <b>mức độ phân tán</b> của số liệu.
+@1 | Khoảng biến thiên và khoảng tứ phân vị
+!! $R=$ giá trị lớn nhất $-$ giá trị nhỏ nhất
++!! $\Delta_Q=Q_3-Q_1$
++- $R$ dễ tính nhưng chỉ dùng hai số liệu ở hai đầu.
+&- $\Delta_Q$ đo độ trải của $50\%$ số liệu ở giữa, ít bị ảnh hưởng bởi giá trị bất thường.
+@v1 | So sánh hai thành phố | haitp
+Nhiệt độ 12 tháng đã sắp xếp. Tính $R$, $\Delta_Q$ của mỗi thành phố. ⟦A|24|25|25|26|26|26|27|27|27|28|28|29//B|16|17|18|20|21|24|25|28|28|29|30|30⟧
++ <b>A:</b> $R=29-24=5$; $Q_1=\f{25+26}2=25{,}5$; $Q_3=\f{27+28}2=27{,}5$; $\Delta_Q=2$.
++ <b>B:</b> $R=30-16=14$; $Q_1=\f{18+20}2=19$; $Q_3=\f{28+29}2=28{,}5$; $\Delta_Q=9{,}5$.
++! Nhiệt độ ở B thay đổi nhiều hơn hẳn.
+@2 | Phương sai và độ lệch chuẩn
+!! $s^2=\f{(x_1-\ov x)^2+(x_2-\ov x)^2+\dots+(x_n-\ov x)^2}n$
++!! $s=\sqrt{s^2}$ cùng đơn vị với số liệu.
++ Ý nghĩa: số liệu cách số trung bình trung bình khoảng bao xa.
++ Công thức tính nhanh: $s^2=\f{x_1^2+\dots+x_n^2}n-\ov x^2$.
+@v2 | Tính phương sai và độ lệch chuẩn
+Số điện (kWh) dùng trong 5 ngày: 6; 8; 9; 7; 10. Tính phương sai, độ lệch chuẩn.
++= \ov x=\f{40}5=8
++ ⟦$x_i$|6|8|9|7|10//$x_i-\overline x$|−2|0|1|−1|2//$(x_i-\overline x)^2$|4|0|1|1|4⟧
++= s^2=\f{4+0+1+1+4}5=2,\quad s=\sqrt2
++! $s^2=2$; $s\approx1{,}41$ kWh
+@v3 | Hai xạ thủ | bia2
+Hai xạ thủ bắn 10 phát. Ai bắn ổn định hơn? ⟦Điểm|7|8|9|10//Xạ thủ I|1|3|4|2//Xạ thủ II|3|2|0|5⟧
++= \ov x_1=\f{7+24+36+20}{10}=8{,}7,\quad\ov x_2=\f{21+16+0+50}{10}=8{,}7
++= s_1^2=\f{2{,}89+3\cdot0{,}49+4\cdot0{,}09+2\cdot1{,}69}{10}=0{,}81
++= s_2^2=\f{3\cdot2{,}89+2\cdot0{,}49+5\cdot1{,}69}{10}=1{,}81
++! Cùng trung bình 8,7 nhưng $s_1<s_2$: xạ thủ I ổn định hơn.
+@3 | Giá trị bất thường
+!! $x$ là giá trị bất thường nếu $x>Q_3+1{,}5\Delta_Q$ hoặc $x<Q_1-1{,}5\Delta_Q$.
++# Ví dụ. Lương: 7; 8; 8; 9; 9; 10; 10; 11; 12; 50
++= Q_1=8,\ Q_3=11,\ \Delta_Q=3
++= Q_3+1{,}5\Delta_Q=11+4{,}5=15{,}5
++! $50>15{,}5$: là giá trị bất thường.
+@sl | Quên bình phương
+Số liệu 1; 3; 5, $\ov x=3$.
+= s^2=\f{(1-3)+(3-3)+(5-3)}3=0
+---
+Lỗi: tổng các độ lệch luôn bằng 0, phải bình phương.
+&= s^2=\f{4+0+4}3=\f83
+@hn
+Cộng thêm 2 vào mọi số liệu thì độ lệch chuẩn
+- tăng thêm 2
+* không đổi
+- gấp đôi
+- tăng thêm 4
+= Các độ lệch $x_i-\ov x$ không đổi.
+@ln | Tính nhanh
+Mẫu 3; 3; 3; 3: $s$ || $0$
+$s^2=16$: $s$ || $4$
+Mẫu 2; 9; 5; 14: $R$ || $12$
+$Q_1=10$, $Q_3=18$: $\Delta_Q$ || $8$
+Nhân đôi mọi số liệu: $s$ || Gấp đôi
+@vd | Chọn quán ăn ổn định | quan2
+Thời gian chờ món (phút) của 6 lần gọi. Nếu chỉ có 15 phút nghỉ trưa, nên chọn quán nào? ⟦Lần|1|2|3|4|5|6//Quán X|9|10|10|11|10|10//Quán Y|4|5|18|6|20|7⟧
++= \ov x_X=\f{60}6=10,\quad\ov x_Y=\f{60}6=10
++= s_X^2=\f{1+0+0+1+0+0}6=\f13,\quad s_X\approx0{,}58
++= s_Y^2=\f{36+25+64+16+100+9}6=\f{250}6,\quad s_Y\approx6{,}45
++! Trung bình như nhau nhưng quán Y thất thường, có lần chờ 20 phút. Nên chọn quán X.
+@ds
+Hai mẫu: A: 4; 5; 6. B: 1; 5; 9.
++ Hai mẫu có cùng số trung bình. || Cùng bằng 5.
++ $s_A<s_B$ || Mẫu B phân tán hơn.
+- $R_A=R_B$ || $2$ và $8$.
++ $s_A^2=\frac23$ || $\frac{1+0+1}3$.
+@tk
+## Nhanh
+$R$, $\Delta_Q$
+## Đầy đủ
+$s^2$, $s$
+Càng lớn càng phân tán.
+## Bất thường
+Cách $Q_1$, $Q_3$ quá $1{,}5\Delta_Q$.
+@bt
+Tính $R$, $\Delta_Q$, $s$ của mẫu: 5; 7; 8; 8; 9; 11.
+Mẫu: 12; 14; 15; 15; 16; 17; 18; 40. Tìm giá trị bất thường.
+Chứng minh: nhân mọi số liệu với $k>0$ thì độ lệch chuẩn cũng nhân với $k$.
+@cb
+$R=11-5=6$;;$Q_1=7$, $Q_3=9$ nên $\Delta_Q=2$.;;$\ov x=\f{48}6=8$;;$s^2=\f{9+1+0+0+1+9}6=\f{10}3$ || $R=6$; $\Delta_Q=2$; $s\approx1{,}83$
+$Q_1=\f{14+15}2=14{,}5,\quad Q_3=\f{17+18}2=17{,}5,\quad\Delta_Q=3$;;$Q_3+1{,}5\Delta_Q=22,\quad Q_1-1{,}5\Delta_Q=10$;;$40>22$ || 40 là giá trị bất thường.
+Số liệu mới $y_i=kx_i$ nên $\ov y=k\ov x$.;;$s_y^2=\f1n\sum(kx_i-k\ov x)^2=k^2s_x^2$;;Vì $k>0$: $s_y=ks_x$. || Điều phải chứng minh.
+### Toán 10 · Chương VI. Hàm số, đồ thị và ứng dụng
+## 10-15 | Hàm số | y = f(x)
+@bia
+Nhập một số, ra đúng một số: tiền taxi, tiền điện, nhiệt độ.
+@mt | Học xong bài này em làm được
+- Nhận biết hàm số cho bằng bảng, biểu đồ, công thức.
+- Tìm tập xác định, tập giá trị.
+- Nhận biết hàm số đồng biến, nghịch biến qua đồ thị.
+@kt | Ôn lại
+$f(x)=2x-1$: $f(3)$ || $5$
+$\f1x$ không có nghĩa khi || $x=0$
+$\sqrt{x-2}$ có nghĩa khi || $x\ge2$
+Đồ thị $y=2x+1$ là hình gì? || Đường thẳng
+@kd | Đi taxi hết bao nhiêu tiền? | taxi
+Giá: 12 nghìn đồng cho 1 km đầu, 14 nghìn mỗi km tiếp theo đến km thứ 20, 12 nghìn mỗi km từ km thứ 21.
+? Biết quãng đường thì có biết chính xác số tiền không?
++ Có: mỗi quãng đường ứng với <b>đúng một</b> số tiền.
++! Số tiền là <b>hàm số</b> của quãng đường.
+~ Kéo quãng đường, cho học sinh tính nhẩm với 2 km, 5 km.
+@1 | Khái niệm hàm số
+!! Nếu với mỗi $x\in D$ xác định được <b>đúng một</b> số thực $y$ thì $y$ là hàm số của $x$, viết $y=f(x)$.
++- $D$: tập xác định.
+&- Tập tất cả giá trị $y$: tập giá trị.
+&- Cho bằng: bảng, biểu đồ, công thức, mô tả.
++!! Cho bằng công thức mà không nói gì thêm: $D$ là tập các $x$ để $f(x)$ có nghĩa.
+@nv1 | Tìm tập xác định
+# a) $y=\f{x+1}{x-3}$
++= x-3\ne0\Leftrightarrow x\ne3
++! $D=\R\setminus\{3\}$
+# b) $y=\sqrt{2x-4}$
++= 2x-4\ge0\Leftrightarrow x\ge2
++! $D=[2;+\infty)$
+# c) $y=\f{\sqrt{x+1}}{x-2}$
++= \he{x+1\ge0\\x-2\ne0}\Leftrightarrow\he{x\ge-1\\x\ne2}
++! $D=[-1;+\infty)\setminus\{2\}$
+@2 | Đồ thị của hàm số
+!! Đồ thị của $y=f(x)$ là tập các điểm $M(x;f(x))$ với $x\in D$.
++- Mỗi đường thẳng song song $Oy$ cắt đồ thị tại <b>nhiều nhất</b> một điểm.
+&- Chiếu đồ thị lên $Ox$: được tập xác định. Lên $Oy$: được tập giá trị.
++ Đường tròn không là đồ thị của hàm số nào.
+@v2 | Điểm thuộc đồ thị
+Cho $f(x)=\he{x+2&\text{khi }x<1\\x^2&\text{khi }x\ge1}$. Tính $f(-1)$, $f(1)$, $f(3)$. Điểm $A(0;2)$ có thuộc đồ thị?
++= f(-1)=-1+2=1
++= f(1)=1^2=1,\quad f(3)=9
++= f(0)=0+2=2
++! $A(0;2)$ thuộc đồ thị.
+@3 | Hàm số đồng biến, nghịch biến | gd f=x^2; tt=1
+Trên khoảng $(a;b)$:
++!! Đồng biến: $x_1<x_2\Rightarrow f(x_1)<f(x_2)$. Đồ thị <b>đi lên</b>.
++!! Nghịch biến: $x_1<x_2\Rightarrow f(x_1)>f(x_2)$. Đồ thị <b>đi xuống</b>.
++ $y=x^2$: nghịch biến trên $(-\infty;0)$, đồng biến trên $(0;+\infty)$.
+@v3 | Chứng minh tính đồng biến
+Chứng minh $f(x)=x^2$ đồng biến trên $(0;+\infty)$.
++ Lấy $x_1,x_2\in(0;+\infty)$, $x_1<x_2$.
++= f(x_1)-f(x_2)=x_1^2-x_2^2=(x_1-x_2)(x_1+x_2)
++ $x_1-x_2<0$ và $x_1+x_2>0$ nên $f(x_1)<f(x_2)$.
++! Hàm số đồng biến trên $(0;+\infty)$.
+@v4 | Lập công thức hàm số
+Lập công thức tính tiền taxi $T(x)$ (nghìn đồng) theo quãng đường $x$ (km) với bảng giá ở phần khởi động.
++ $0<x\le1$: $T=12$.
++ $1<x\le20$: $T=12+14(x-1)=14x-2$.
++ $x>20$: $T=12+14\cdot19+12(x-20)=12x+38$.
++! $T(x)=\he{12&\text{khi }0<x\le1\\14x-2&\text{khi }1<x\le20\\12x+38&\text{khi }x>20}$
+@sl | Điều kiện của căn ở mẫu
+$y=\f1{\sqrt{x-1}}$ xác định khi $x-1\ge0$.
+---
+Lỗi: căn nằm ở mẫu nên phải khác 0.
+&! $x-1>0\Leftrightarrow x>1$
+@hn
+Tập xác định của $y=\sqrt{4-x}+\sqrt{x+1}$ là
+- $[4;+\infty)$
+* $[-1;4]$
+- $(-1;4)$
+- $(-\infty;-1]$
+= $4-x\ge0$ và $x+1\ge0$.
+@ln | Trả lời nhanh
+$f(x)=x^2-2x$: $f(-1)$ || $3$
+Tập xác định của $y=\f1{x^2+1}$ || $\R$
+$y=-3x+1$ đồng biến hay nghịch biến? || Nghịch biến
+Tập giá trị của $y=x^2$ || $[0;+\infty)$
+@vd | Trả tiền taxi | taxi
+Với bảng giá trên: a) đi 8 km hết bao nhiêu? b) đi 25 km hết bao nhiêu? c) có 82 nghìn đồng thì đi được bao xa?
++= T(8)=14\cdot8-2=110
++= T(25)=12\cdot25+38=338
++ c) $82<278=T(20)$ nên dùng công thức thứ hai:
+&= 14x-2=82\Leftrightarrow x=6
++! 110 nghìn đồng; 338 nghìn đồng; 6 km.
+@ds
+Cho hàm số $f(x)=\sqrt{x-1}$.
++ Tập xác định là $[1;+\infty)$. || $x-1\ge0$.
++ $f(5)=2$ || $\sqrt4$.
+- Tập giá trị là $\mathbb R$. || $[0;+\infty)$.
++ Hàm số đồng biến trên $(1;+\infty)$. || $x$ tăng thì $\sqrt{x-1}$ tăng.
+@tk
+## Hàm số
+Mỗi $x$ ứng với đúng một $y$.
+## Tập xác định
+Mẫu khác 0.
+Biểu thức dưới căn không âm.
+## Đồ thị
+Đi lên: đồng biến.
+Đi xuống: nghịch biến.
+@bt
+Tìm tập xác định: a) $y=\f{2x}{x^2-4}$; b) $y=\sqrt{3-x}+\f1{x}$.
+Chứng minh $f(x)=\f1x$ nghịch biến trên $(0;+\infty)$.
+Điện sinh hoạt (giá giả định): 2 nghìn đồng mỗi kWh cho 100 kWh đầu, 3 nghìn đồng mỗi kWh từ kWh thứ 101. Lập hàm số và tính tiền khi dùng 180 kWh.
+@cb
+a) $x^2-4\ne0\Leftrightarrow x\ne\pm2$.;;b) $3-x\ge0$ và $x\ne0$, tức $x\le3$, $x\ne0$. || a) $\R\setminus\{-2;2\}$; b) $(-\infty;3]\setminus\{0\}$
+Lấy $0<x_1<x_2$.;;$f(x_1)-f(x_2)=\f1{x_1}-\f1{x_2}=\f{x_2-x_1}{x_1x_2}>0$;;Suy ra $f(x_1)>f(x_2)$. || Hàm số nghịch biến trên $(0;+\infty)$.
+$T(x)=\he{2x&\text{khi }0\le x\le100\\200+3(x-100)&\text{khi }x>100}$;;$T(180)=200+3\cdot80=440$ || 440 nghìn đồng
+## 10-16 | Hàm số bậc hai | y = ax² + bx + c
+@bia
+Đường bay của quả bóng, vòm cổng, dây cầu: cùng một dáng parabol.
+@mt | Học xong bài này em làm được
+- Tìm đỉnh, trục đối xứng của parabol.
+- Vẽ đồ thị, lập bảng biến thiên.
+- Tìm giá trị lớn nhất, nhỏ nhất; giải bài toán thực tế.
+@kt | Ôn lại
+$y=x^2$: đồ thị có đỉnh ở đâu? || Gốc tọa độ
+$x^2-4x+3=0$ || $x=1$, $x=3$
+$x^2-4x+7=(x-\dots)^2+\dots$ || $(x-2)^2+3$
+$a<0$ thì $y=ax^2$ quay bề lõm || Xuống dưới
+@kd | Quả bóng rổ bay thế nào? | bongro
+Cầu thủ ném bóng vào rổ.
+? Bóng lên cao nhất ở đâu? Bao nhiêu mét?
++! Quỹ đạo là một <b>parabol</b>: điểm cao nhất là đỉnh.
+~ Bấm Ném, kéo độ cong để thấy các đường bay cùng vào rổ.
+@1 | Khái niệm hàm số bậc hai
+!! $y=ax^2+bx+c$ với $a\ne0$, tập xác định $\R$.
++- $y=2x^2-3x+1$: $a=2$, $b=-3$, $c=1$.
+&- $y=5-x^2$: $a=-1$, $b=0$, $c=5$.
+&- $y=x(x-4)$: $a=1$, $b=-4$, $c=0$.
+@2 | Đồ thị của hàm số bậc hai | gd f=ax^2+bx+c; a=1; b=-2; c=-1
+Đồ thị là một parabol:
++!! Đỉnh $I\left(-\f b{2a};-\f{\Delta}{4a}\right)$, trục đối xứng $x=-\f b{2a}$.
++- $a>0$: bề lõm hướng lên, $I$ là điểm thấp nhất.
+&- $a<0$: bề lõm hướng xuống, $I$ là điểm cao nhất.
+&- Cắt $Oy$ tại $(0;c)$.
+~ Kéo $a$ qua 0, kéo $b$, $c$ để thấy đỉnh di chuyển.
+@pp | Các bước vẽ parabol
+!! <b>Bước 1.</b> Xác định đỉnh $I$.
++!! <b>Bước 2.</b> Vẽ trục đối xứng $x=-\f b{2a}$.
++!! <b>Bước 3.</b> Tìm giao với $Oy$, $Ox$ và điểm đối xứng qua trục.
++!! <b>Bước 4.</b> Vẽ đường cong trơn qua các điểm.
+@v1 | Vẽ đồ thị hàm số bậc hai | gd f=x^2-4x+3
+Vẽ đồ thị hàm số $y=x^2-4x+3$.
++= x_I=-\f{-4}{2}=2,\quad y_I=4-8+3=-1
++ Trục đối xứng $x=2$; $a=1>0$, bề lõm hướng lên.
++ Giao $Oy$: $(0;3)$, điểm đối xứng $(4;3)$. Giao $Ox$: $(1;0)$, $(3;0)$.
++! Parabol đỉnh $I(2;-1)$ qua các điểm trên.
+@3 | Sự biến thiên
+⟦|$a>0$|$a<0$//Đồng biến trên|$\left(-\dfrac b{2a};+\infty\right)$|$\left(-\infty;-\dfrac b{2a}\right)$//Nghịch biến trên|$\left(-\infty;-\dfrac b{2a}\right)$|$\left(-\dfrac b{2a};+\infty\right)$//Giá trị|nhỏ nhất $-\dfrac{\Delta}{4a}$|lớn nhất $-\dfrac{\Delta}{4a}$⟧
+@v2 | Tìm giá trị lớn nhất, tập giá trị
+Cho $y=-2x^2+8x-3$. Tìm khoảng đồng biến, giá trị lớn nhất, tập giá trị.
++= x_I=-\f8{2\cdot(-2)}=2,\quad y_I=-8+16-3=5
++ $a=-2<0$: đồng biến trên $(-\infty;2)$, nghịch biến trên $(2;+\infty)$.
++! Giá trị lớn nhất 5 khi $x=2$; tập giá trị $(-\infty;5]$.
+@v3 | Xác định công thức parabol
+Tìm parabol $y=ax^2+bx+3$ có đỉnh $I(2;-1)$.
++ Trục đối xứng: $-\f b{2a}=2\Leftrightarrow b=-4a$.
++ Qua $I$: $4a+2b+3=-1$.
++= 4a-8a=-4\Leftrightarrow a=1,\ b=-4
++! $y=x^2-4x+3$
+@v4 | Giá trị lớn nhất trên đoạn | gd f=x^2-4x+3
+Tìm giá trị lớn nhất, nhỏ nhất của $y=x^2-4x+3$ trên $[0;5]$.
++ Đỉnh $x=2\in[0;5]$.
++= y(0)=3,\quad y(2)=-1,\quad y(5)=8
++! Lớn nhất 8 tại $x=5$, nhỏ nhất $-1$ tại $x=2$.
+@sl | Dấu của hoành độ đỉnh
+$y=x^2-6x+1$: $x_I=\f b{2a}=\f{-6}2=-3$.
+---
+Lỗi: thiếu dấu trừ.
+&! $x_I=-\f b{2a}=3$
+@hn
+Parabol $y=-x^2+2x+3$ có đỉnh là
+- $(-1;0)$
+* $(1;4)$
+- $(1;3)$
+- $(2;3)$
+= $x_I=1$, $y_I=-1+2+3$.
+@ln | Trả lời nhanh
+$y=3x^2-6x$: trục đối xứng || $x=1$
+$y=x^2+5$: giá trị nhỏ nhất || $5$
+$y=-x^2+4$ cắt $Ox$ tại || $(\pm2;0)$
+$y=2x^2-x+7$ cắt $Oy$ tại || $(0;7)$
+Đồ thị quay xuống, cắt $Oy$ phía trên $O$ || $a<0$, $c>0$
+@vd | Cú ném bóng rổ | bongro
+Bóng rời tay ở độ cao 2 m, bay theo $y=-0{,}33x^2+2x+2$ (m), $x$ là khoảng cách ngang từ người ném. Tính độ cao lớn nhất. Rổ cách 5,5 m, cao 3,05 m: bóng có tới rổ không?
++= x_I=\f2{0{,}66}\approx3{,}03,\quad y_I\approx5{,}03
++= y(5{,}5)=-0{,}33\cdot30{,}25+11+2\approx3{,}02
++! Cao nhất khoảng 5,03 m; tới rổ ở độ cao 3,02 m, vừa khớp với vành rổ 3,05 m.
+@vd | Giá bán để lãi nhiều nhất | loinhuan
+Bán trà sữa với giá $x$ (chục nghìn đồng) mỗi ly thì lãi mỗi ngày $L(x)=-4x^2+44x-72$ (trăm nghìn đồng). Nên bán giá nào để lãi nhiều nhất?
++= x_I=-\f{44}{2\cdot(-4)}=5{,}5
++= L(5{,}5)=-121+242-72=49
++! Giá 55 nghìn đồng mỗi ly, lãi 4,9 triệu đồng mỗi ngày.
+@ds
+Cho $y=x^2-2x-3$.
++ Đỉnh là $I(1;-4)$. || $1-2-3$.
++ Cắt $Ox$ tại $x=-1$ và $x=3$. || $(x+1)(x-3)=0$.
+- Đồng biến trên $(-1;+\infty)$. || Trên $(1;+\infty)$.
++ Tập giá trị là $[-4;+\infty)$. || $a>0$.
+@tk
+## Đỉnh
+$x_I=-\f b{2a}$, thay vào tìm $y_I$.
+## Bề lõm
+$a>0$: lên. $a<0$: xuống.
+## Ứng dụng
+Lớn nhất, nhỏ nhất ở đỉnh.
+@bt
+Vẽ đồ thị $y=-x^2+2x+3$, chỉ ra khoảng đồng biến, nghịch biến.
+Tìm $a$, $b$ để parabol $y=ax^2+bx+2$ đi qua $A(1;0)$ và $B(-1;6)$.
+Cổng hình parabol rộng 8 m, cao 6 m. Một xe tải rộng 4 m, cao 4 m đi chính giữa có lọt không?
+@cb
+Đỉnh: $x_I=1$, $y_I=4$. Trục đối xứng $x=1$. $a=-1<0$: bề lõm hướng xuống.;;Giao $Oy$: $(0;3)$, điểm đối xứng $(2;3)$. Giao $Ox$: $(-1;0)$, $(3;0)$. || Đồng biến trên $(-\infty;1)$, nghịch biến trên $(1;+\infty)$.
+$\he{a+b+2=0\\a-b+2=6}\Leftrightarrow\he{a+b=-2\\a-b=4}$;;$a=1,\quad b=-3$ || $y=x^2-3x+2$
+Đặt gốc tọa độ ở giữa chân cổng: $y=ax^2+6$, qua $(4;0)$.;;$16a+6=0\Leftrightarrow a=-\f38$;;Mép xe ở $x=2$: $y(2)=-\f38\cdot4+6=4{,}5$.;;$4{,}5>4$ || Xe đi lọt, còn hở 0,5 m ở hai mép.
+## 10-17 | Dấu của tam thức bậc hai | trong trái, ngoài cùng
+@bia
+Khi nào quán có lãi, khi nào lỗ?
+@mt | Học xong bài này em làm được
+- Xét dấu tam thức bậc hai.
+- Giải bất phương trình bậc hai.
+- Tìm tham số để tam thức luôn dương, luôn âm.
+@kt | Ôn lại
+$\Delta$ của $x^2-5x+6$ || $1$
+Nghiệm của $x^2-5x+6=0$ || $2$ và $3$
+Parabol $a>0$ có phần dưới $Ox$ khi || $\Delta>0$
+$x^2+1$ có nghiệm không? || Không
+@kd | Bán giá nào thì có lãi? | loinhuan
+Lãi mỗi ngày $L(x)=-4x^2+44x-72$, $x$ là giá bán mỗi ly (chục nghìn đồng).
+? Giá nằm trong khoảng nào thì có lãi?
++ Đồ thị nằm <b>phía trên</b> $Ox$ khi $2<x<9$.
++! Cần biết dấu của biểu thức bậc hai.
+~ Kéo giá bán: miền xanh là có lãi, miền đỏ là lỗ.
+@1 | Định lí về dấu của tam thức bậc hai | gd f=ax^2+bx+c; a=1; b=-1; c=-2
+Cho $f(x)=ax^2+bx+c$ $(a\ne0)$:
++!! $\Delta<0$: $f(x)$ <b>cùng dấu $a$</b> với mọi $x$.
++!! $\Delta=0$: cùng dấu $a$ với mọi $x\ne-\f b{2a}$.
++!! $\Delta>0$, hai nghiệm $x_1<x_2$: <b>trong trái, ngoài cùng</b> dấu với $a$.
+~ Kéo hệ số để thấy ba trường hợp.
+@v1 | Xét dấu tam thức
+Xét dấu: a) $f(x)=x^2-x-2$; b) $g(x)=-x^2+4x-4$; c) $h(x)=2x^2+x+1$.
++ a) Nghiệm $-1$ và $2$, $a=1>0$: $f(x)<0$ trên $(-1;2)$; $f(x)>0$ trên $(-\infty;-1)$ và $(2;+\infty)$.
++ b) $\Delta=0$, nghiệm kép $x=2$, $a<0$: $g(x)<0$ với mọi $x\ne2$.
++ c) $\Delta=-7<0$, $a>0$: $h(x)>0$ với mọi $x$.
+@1 | Bảng xét dấu
+Ví dụ: $f(x)=x^2-x-2$
++ ⟦$x$|$-\infty$||$-1$||$2$||$+\infty$//$f(x)$||$+$|0|$-$|0|$+$|⟧
++! Lập bảng giúp không nhầm khi bất phương trình có nhiều nhân tử.
+@2 | Bất phương trình bậc hai
+!! Dạng $ax^2+bx+c>0$ (hoặc $\ge$, $<$, $\le$).
++# Cách giải
++- Tìm nghiệm của tam thức.
+&- Xét dấu theo định lí.
+&- Chọn khoảng thỏa mãn, chú ý dấu “=”.
+@nv2 | Giải bất phương trình bậc hai
+# a) $x^2-5x+6\le0$
++ Nghiệm 2 và 3, $a>0$.
++! $S=[2;3]$
+# b) $-2x^2+3x+5<0$
++ Nghiệm $-1$ và $\f52$, $a<0$.
++! $S=(-\infty;-1)\cup\left(\f52;+\infty\right)$
+# c) $x^2-2x+5>0$
++ $\Delta'=1-5=-4<0$, $a>0$.
++! $S=\R$
+@v3 | Tìm tham số để luôn dương
+Tìm $m$ để $x^2-2mx+3m-2>0$ với mọi $x$.
++ $a=1>0$ nên cần $\Delta'<0$.
++= \Delta'=m^2-3m+2<0
++ Tam thức theo $m$ có nghiệm 1 và 2.
++! $1<m<2$
+@v4 | Tìm tập xác định
+Tìm tập xác định của $y=\sqrt{-x^2+x+6}$.
++= -x^2+x+6\ge0
++ Nghiệm $-2$ và $3$, $a<0$: dương ở trong khoảng hai nghiệm.
++! $D=[-2;3]$
+@sl | Chuyển về phương trình
+$x^2>4\Leftrightarrow x>2$
+---
+Lỗi: thiếu phần $x<-2$.
+&= x^2-4>0\Leftrightarrow x<-2\ \text{hoặc}\ x>2
+@hn
+Tập nghiệm của $x^2-4x+4>0$ là
+- $\R$
+* $\R\setminus\{2\}$
+- $(2;+\infty)$
+- $\varnothing$
+= $(x-2)^2>0$ với mọi $x\ne2$.
+@ln | Giải nhanh
+$x^2-9<0$ || $(-3;3)$
+$x^2+x\ge0$ || $(-\infty;-1]\cup[0;+\infty)$
+$x^2+4<0$ || $\varnothing$
+$-x^2+1>0$ || $(-1;1)$
+@vd | Quán trà sữa có lãi | loinhuan
+Lãi mỗi ngày $L(x)=-4x^2+44x-72$ (trăm nghìn đồng), $x$ là giá mỗi ly (chục nghìn đồng). Giá nào thì có lãi? Giá nào thì lãi ít nhất 4 triệu đồng mỗi ngày?
++= -4x^2+44x-72>0\Leftrightarrow x^2-11x+18<0\Leftrightarrow2<x<9
++ Lãi ít nhất 4 triệu là 40 (trăm nghìn):
+&= -4x^2+44x-112\ge0\Leftrightarrow x^2-11x+28\le0\Leftrightarrow4\le x\le7
++! Có lãi khi giá trên 20 và dưới 90 nghìn đồng; lãi từ 4 triệu khi giá từ 40 đến 70 nghìn đồng.
+@ds
+Cho $f(x)=x^2-2x+m$.
++ $m=-3$: $f(x)<0\Leftrightarrow-1<x<3$ || Nghiệm $-1$ và 3.
++ $m=5$: $f(x)>0$ với mọi $x$ || $\Delta'=-4<0$.
+- $f(x)\ge0$ với mọi $x$ khi $m>1$ và chỉ khi đó. || $m\ge1$.
++ Giá trị nhỏ nhất của $f$ là $m-1$. || Tại $x=1$.
+@tk
+## Dấu tam thức
+$\Delta<0$: cùng dấu $a$.
+$\Delta>0$: trong trái, ngoài cùng.
+## Luôn dương
+$a>0$ và $\Delta<0$.
+## Luôn âm
+$a<0$ và $\Delta<0$.
+@bt
+Giải $2x^2-7x+3\ge0$ và $-x^2+6x-9\ge0$.
+Tìm $m$ để $mx^2-2mx+1>0$ với mọi $x$.
+Quả bóng ném lên có độ cao $h(t)=-5t^2+18t+2$ (m). Trong bao lâu bóng ở độ cao trên 11 m?
+@cb
+$2x^2-7x+3=0\Leftrightarrow x=\f12$ hoặc $x=3$; $a>0$ nên lấy ngoài hai nghiệm.;;$-x^2+6x-9=-(x-3)^2\ge0\Leftrightarrow x=3$. || $\left(-\infty;\f12\right]\cup[3;+\infty)$ và $\{3\}$
+$m=0$: $1>0$, đúng với mọi $x$. Nhận.;;$m\ne0$: cần $\he{m>0\\\Delta'=m^2-m<0}\Leftrightarrow0<m<1$. || $0\le m<1$
+$-5t^2+18t+2>11\Leftrightarrow5t^2-18t+9<0$;;Nghiệm: $t=\f35$ và $t=3$.;;$0{,}6<t<3$ || Trong 2,4 giây.
+## 10-18 | Phương trình quy về phương trình bậc hai | √f(x) = g(x)
+@bia
+Bình phương hai vế được, nhưng đừng quên thử lại.
+@mt | Học xong bài này em làm được
+- Giải phương trình $\sqrt{f(x)}=\sqrt{g(x)}$.
+- Giải phương trình $\sqrt{f(x)}=g(x)$.
+- Lập phương trình chứa căn từ bài toán thực tế.
+@kt | Ôn lại
+$\sqrt{16}$ || $4$
+$\sqrt{x}=-2$ có nghiệm không? || Không
+$x^2-3x-10=0$ || $x=5$, $x=-2$
+$(x-1)^2$ || $x^2-2x+1$
+@kd | Đứng ở đâu để cách đều hai đèn? | haicot
+Hai cột đèn cao 3 m và 5 m, cách nhau 8 m.
+? Đặt camera ở điểm $P$ nào trên đường nối hai chân cột để cách đều hai bóng đèn?
++= \sqrt{x^2+9}=\sqrt{(8-x)^2+25}
++! Phương trình có ẩn nằm dưới dấu căn.
+~ Kéo điểm P để tìm gần đúng trước khi giải.
+@1 | Dạng $\sqrt{f(x)}=\sqrt{g(x)}$
+!! <b>Bước 1.</b> Bình phương hai vế, giải phương trình $f(x)=g(x)$.
++!! <b>Bước 2.</b> Thử lại từng giá trị vào phương trình đã cho, rồi kết luận.
++ Nói gọn: chỉ cần kiểm tra $f(x)\ge0$ (hoặc $g(x)\ge0$).
++% Bình phương hai vế có thể sinh ra nghiệm thừa.
+@v1 | Giải phương trình hai vế đều có căn
+Giải $\sqrt{2x^2-4x-2}=\sqrt{x^2-x-2}$.
++ Bình phương hai vế:
++= 2x^2-4x-2=x^2-x-2\Leftrightarrow x^2-3x=0
++ $x=0$ hoặc $x=3$.
++ Thử lại: $x=0$ cho $\sqrt{-2}$, không có nghĩa. $x=3$: hai vế bằng 2.
++! $S=\{3\}$
+@2 | Dạng $\sqrt{f(x)}=g(x)$
+!! <b>Bước 1.</b> Bình phương hai vế, giải $f(x)=[g(x)]^2$.
++!! <b>Bước 2.</b> Thử lại, loại các giá trị làm $g(x)<0$.
++= \sqrt{f(x)}=g(x)\Leftrightarrow\he{g(x)\ge0\\f(x)=[g(x)]^2}
++ Căn bậc hai không bao giờ âm nên vế phải phải không âm.
+@v2 | Giải phương trình một vế có căn
+Giải $\sqrt{2x^2-5x-9}=x-1$.
++= 2x^2-5x-9=(x-1)^2
++= x^2-3x-10=0\Leftrightarrow x=5\ \text{hoặc}\ x=-2
++ Thử lại: $x=5$: $\sqrt{16}=4$, đúng. $x=-2$: $\sqrt9=3\ne-3$, loại.
++! $S=\{5\}$
+@v3 | Chuyển vế trước khi bình phương
+Giải $\sqrt{3x+1}-x=1$.
++= \sqrt{3x+1}=x+1
++= 3x+1=x^2+2x+1\Leftrightarrow x^2-x=0
++ $x=0$: $\sqrt1-0=1$, đúng. $x=1$: $\sqrt4-1=1$, đúng.
++! $S=\{0;1\}$
+~ Nhắc: để căn một mình một vế rồi mới bình phương.
+@v4 | Phương trình trùng phương
+Giải $x^4-5x^2+4=0$.
++ Đặt $t=x^2$, $t\ge0$:
++= t^2-5t+4=0\Leftrightarrow t=1\ \text{hoặc}\ t=4
++ $x^2=1\Leftrightarrow x=\pm1$; $x^2=4\Leftrightarrow x=\pm2$.
++! $S=\{-2;-1;1;2\}$
+@sl | Quên thử lại
+Giải $\sqrt{x+3}=x-3$.
+= x+3=x^2-6x+9\Leftrightarrow x^2-7x+6=0
+$x=1$ hoặc $x=6$.
+---
+Lỗi: $x=1$ cho $\sqrt4=2$ nhưng vế phải bằng $-2$.
+&! $S=\{6\}$
+@hn
+Số nghiệm của $\sqrt{x^2-3}=\sqrt{2x}$ là
+- $0$
+* $1$
+- $2$
+- $3$
+= $x^2-2x-3=0$ có $x=3$, $x=-1$; loại $x=-1$ vì $2x<0$.
+@ln | Giải nhanh
+$\sqrt x=3$ || $x=9$
+$\sqrt{x-1}=-2$ || Vô nghiệm
+$\sqrt{x^2}=5$ || $x=\pm5$
+$\sqrt{2x-1}=\sqrt{x+4}$ || $x=5$
+@vd | Chỗ đặt camera | haicot
+Hai cột đèn cao 3 m và 5 m, chân cột cách nhau 8 m. Tìm điểm $P$ trên đoạn nối hai chân cột cách đều hai bóng đèn trên đỉnh cột.
++ Gọi $x$ (m) là khoảng cách từ $P$ đến chân cột 3 m, $0\le x\le8$.
++= \sqrt{x^2+9}=\sqrt{(8-x)^2+25}
++= x^2+9=x^2-16x+89\Leftrightarrow16x=80
++ $x=5$: $\sqrt{34}=\sqrt{9+25}$, đúng.
++! $P$ cách chân cột thấp 5 m, cách chân cột cao 3 m.
+@ds
+Xét phương trình $\sqrt{x+6}=x$.
++ Bình phương được $x^2-x-6=0$. || $x+6=x^2$.
+- Có hai nghiệm $-2$ và 3. || $x=-2$ bị loại.
++ Tập nghiệm là $\{3\}$. || $\sqrt9=3$.
++ Điều kiện của nghiệm là $x\ge0$. || Vế phải phải không âm.
+@tk
+## $\sqrt f=\sqrt g$
+$f=g$, kiểm tra $f\ge0$.
+## $\sqrt f=g$
+$f=g^2$, kiểm tra $g\ge0$.
+## Luôn nhớ
+Thử lại.
+@bt
+Giải $\sqrt{x^2-4x+5}=\sqrt{2x^2-2x+2}$.
+Giải $\sqrt{x^2+3x-2}=x+1$ và $\sqrt{5-x}+x=3$.
+Một chiếc thang dài 6,5 m dựa vào tường. Chân thang cách tường ít hơn đỉnh thang cao lên 3,5 m. Tính khoảng cách từ chân thang đến tường.
+@cb
+$x^2-4x+5=2x^2-2x+2\Leftrightarrow x^2+2x-3=0$;;$x=1$ hoặc $x=-3$.;;Thử lại: $x=1$: hai vế $\sqrt2$. $x=-3$: hai vế $\sqrt{26}$. || $S=\{1;-3\}$
+a) $x^2+3x-2=x^2+2x+1\Leftrightarrow x=3$. Thử lại: $\sqrt{16}=4$, đúng.;;b) $\sqrt{5-x}=3-x\Rightarrow5-x=x^2-6x+9\Leftrightarrow x^2-5x+4=0$.;;$x=1$: $\sqrt4=2$, đúng. $x=4$: $1\ne-1$, loại. || a) $S=\{3\}$; b) $S=\{1\}$
+Gọi $x$ (m) là khoảng cách từ chân thang đến tường, $x>0$. Đỉnh cao $x+3{,}5$.;;$\sqrt{x^2+(x+3{,}5)^2}=6{,}5\Leftrightarrow2x^2+7x-30=0$;;$x=2{,}5$ hoặc $x=-6$ (loại). || 2,5 m
 `);
 SOAN(String.raw`### Toán 11 · Chương I. Hàm số lượng giác và phương trình lượng giác
 ## 11-1 | Giá trị lượng giác của góc lượng giác | sin, cos
@@ -8143,6 +8892,6 @@ $\f n4=10$: nhóm $[10;20)$. $Q_1=10+\f{10-6}{10}\cdot10=14$.;;$\f{3n}4=30$: nh�
 Bước 1: tra số liệu ở trang của cơ quan khí tượng, ghi rõ nguồn.;;Bước 2: ghép nhóm, lập bảng tần số.;;Bước 3: tính $\ov x$, $M_e$, $M_o$ và nhận xét mùa mưa, mùa khô. || Nộp bảng, kết quả, nguồn số liệu.
 `);
 
-const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]},"11-18":{"5":[{"nh":[0,1]}],"7":[{"nh":[0,1]}],"11":[{"nh":[0,1]}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-19":{"5":[{"nh":[0,1]}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-20":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":2},{"f":2,"t":4}]},"11-21":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]}],"10":[{"f":0,"t":4},{"f":4,"t":6}]},"11-22":{"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-23":{"5":[{"c":"chu6"}],"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-24":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-25":{"6":[{"c":"chu6"}]},"11-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-27":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":2},{"f":2,"t":4}],"19":[{"f":0,"t":3},{"f":3,"t":5}]},"11-29":{"13":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"doc":1}]},"11-30":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":3},{"f":3,"t":6}]},"11-31":{"9":[{"c":"chu6"}],"17":[{"doc":1}]},"11-32":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"nh":[0,1]}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}]},"11-33":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-1":{"15":[{"f":0,"t":3},{"f":3,"t":6}]},"10-2":{"16":[{"f":0,"t":4},{"f":4,"t":6}]},"10-3":{"14":[{"f":0,"t":4},{"f":4,"t":6}]},"10-4":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":6}],"10":[{"f":0,"t":2},{"f":2,"t":4}],"14":[{"f":0,"t":3},{"f":3,"t":5,"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}]},"10-6":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}]},"10-7":{"13":[{"f":0,"t":3},{"f":3,"t":5}]},"10-9":{"9":[{"f":0,"t":3},{"f":3,"t":5}]},"10-10":{"14":[{"c":"chu6"}]},"10-11":{"11":[{"f":0,"t":4},{"f":4,"t":6}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
+const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]},"11-18":{"5":[{"nh":[0,1]}],"7":[{"nh":[0,1]}],"11":[{"nh":[0,1]}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-19":{"5":[{"nh":[0,1]}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}]},"11-20":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":2},{"f":2,"t":4}]},"11-21":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]}],"10":[{"f":0,"t":4},{"f":4,"t":6}]},"11-22":{"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-23":{"5":[{"c":"chu6"}],"9":[{"f":0,"t":4},{"f":4,"t":6}]},"11-24":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-25":{"6":[{"c":"chu6"}]},"11-26":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"11-27":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":2},{"f":2,"t":4}],"19":[{"f":0,"t":3},{"f":3,"t":5}]},"11-29":{"13":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"doc":1}]},"11-30":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":3},{"f":3,"t":6}]},"11-31":{"9":[{"c":"chu6"}],"17":[{"doc":1}]},"11-32":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"nh":[0,1]}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}]},"11-33":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"13":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-1":{"15":[{"f":0,"t":3},{"f":3,"t":6}]},"10-2":{"16":[{"f":0,"t":4},{"f":4,"t":6}]},"10-3":{"14":[{"f":0,"t":4},{"f":4,"t":6}]},"10-4":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":6}],"10":[{"f":0,"t":2},{"f":2,"t":4}],"14":[{"f":0,"t":3},{"f":3,"t":5,"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}]},"10-6":{"9":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}]},"10-7":{"13":[{"f":0,"t":3},{"f":3,"t":5}]},"10-9":{"9":[{"f":0,"t":3},{"f":3,"t":5}]},"10-10":{"14":[{"c":"chu6"}]},"10-11":{"11":[{"f":0,"t":4},{"f":4,"t":6}]},"10-13":{"5":[{"f":0,"t":2},{"f":2,"t":4}],"7":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"10-14":{"5":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":4}],"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5,"c":"chu6"}],"13":[{"f":0,"t":2},{"f":2,"t":5,"c":"chu6"}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"10-15":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"f":0,"t":3},{"f":3,"t":5}],"14":[{"f":0,"t":3},{"f":3,"t":6}]},"10-16":{"22":[{"f":0,"t":4},{"f":4,"t":6}]},"10-17":{"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"14":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5,"c":"khong"}]},"10-18":{"13":[{"f":0,"t":4},{"f":4,"t":6}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
 $('hd').innerHTML=logo('')+'<div><b>Bài giảng Toán</b><small>Thầy Trần Gia Bảo</small></div>';batDau();}
 </script></body></html>
