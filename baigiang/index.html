@@ -56,6 +56,7 @@ table.bg{border-collapse:separate;border-spacing:0;width:100%;font-size:1.02em}.
 table.bg{border-collapse:collapse;border:1.5px solid #b98fa2;background:#fff}.bg td,.bg th{border:1px solid #cfb2bf;text-align:center;padding:.45em .6em}.bg th{background:var(--soft);color:var(--wine);font-size:.95em}.bg td:first-child{font-weight:600}
 .bang5{display:table;border-collapse:collapse;border:1.5px solid #b98fa2;background:#fff;margin:.45em 0;font-size:.96em}.bang5>span{display:table-row}.bang5>span>span{display:table-cell;border:1px solid #cfb2bf;padding:.35em .75em;text-align:center;white-space:nowrap}.bang5>span:first-child>span,.bang5>span>span:first-child{background:var(--soft);font-weight:600;color:var(--wine)}
 .than.chu6{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.sosanh.doc,.pa.doc,.ba.doc{grid-template-columns:1fr}.ba.doc{gap:.7em}.ba.doc>div{display:grid;grid-template-columns:11em 1fr;padding:.8em 1.1em}.ba.doc b{grid-row:1/9;margin:0;align-self:center}.ba.doc p{grid-column:2}.hoida.doc>div{grid-template-columns:2.2em minmax(0,1fr)}.hoida.doc .da{grid-column:2;justify-self:start}.pa.doc{gap:.5em}.pa.doc button{min-height:2.7em;padding:.45em 1em}
+.mh .dk label span{white-space:nowrap}
 </style></head><body><header class="dau" id="hd"></header><main class="tv" id="tv"></main><div id="toast" role="status" hidden></div>
 <script>{
 const BH={10:[['Mệnh đề và tập hợp',10,['Mệnh đề','Tập hợp và các phép toán trên tập hợp']],['Bất phương trình và hệ bất phương trình bậc nhất hai ẩn',11,['Bất phương trình bậc nhất hai ẩn','Hệ bất phương trình bậc nhất hai ẩn']],['Hệ thức lượng trong tam giác',13,['Giá trị lượng giác của một góc từ 0° đến 180°','Hệ thức lượng trong tam giác']],['Vectơ',14,['Các khái niệm mở đầu','Tổng và hiệu của hai vectơ','Tích của một vectơ với một số','Vectơ trong mặt phẳng tọa độ','Tích vô hướng của hai vectơ']],['Các số đặc trưng của mẫu số liệu không ghép nhóm',3,['Số gần đúng và sai số','Các số đặc trưng đo xu thế trung tâm','Các số đặc trưng đo độ phân tán']],['Hàm số, đồ thị và ứng dụng',12,['Hàm số','Hàm số bậc hai','Dấu của tam thức bậc hai','Phương trình quy về phương trình bậc hai']],['Phương pháp tọa độ trong mặt phẳng',15,['Phương trình đường thẳng','Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách','Đường tròn trong mặt phẳng tọa độ','Ba đường conic']],['Đại số tổ hợp',16,['Quy tắc đếm','Hoán vị, chỉnh hợp và tổ hợp','Nhị thức Newton']],['Tính xác suất theo định nghĩa cổ điển',4,['Biến cố và định nghĩa cổ điển của xác suất','Thực hành tính xác suất theo định nghĩa cổ điển']]],
@@ -477,13 +478,13 @@ V.giay=()=>ve({x:[0,1],y:[0,1],so:1,thanh:[{k:'n',t:'Số lần cắt đôi',a:0
 const LB=[4,9,14,8,5];
 V.hist=()=>ve({x:[0,54],y:[0,16],truc:{vx:[0,10,20,30,40,50],vy:[5,10,15],tx:'phút',ty:'số em'},ve:(K,S,A)=>{const n=40,m=LB.reduce((s,v,j)=>s+v*(5+10*j),0)/n;LB.forEach((v,j)=>K.cot(10*j,10,v,A.b>=2&&j===2?'gold':'act',.75,v));if(A.b>=1)K.doan([m,0],[m,15.3],'bad',3,[9,6]);A.so(A.b>=1?`<span>Trung bình <b>${so(m)}</b> phút</span>`:'<span class="mute">40 học sinh</span>')}});
 const CV4=()=>{const d=KH.vg(4),k=KH.chop(d,[2,2,3.8]);return{P:{...k.P,O:[2,2,0]},K:k.K}},TD4=()=>KH.chop({A:[0,0,0],B:[4,.3,0],C:[1.6,3.9,0]},[1.7,1.3,3.5],'D'),PHG=(z,a=5,b=5,x=-.5,y=-.5)=>[[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z]];
-V.ban4=()=>kg(S=>{const h=2.4,e=S.e/10,P={_a:[0,0,h],_b:[3,0,h],_c:[3,3,h],_d:[0,3,h],A:[.2,.2,0],B:[2.8,.2,0],C:[2.8,2.8,-e],D:[.2,2.8,0]};const ok=Math.abs(e)<.01;return{P,m:[[['_a','_b','_c','_d'],'gold',.55],[PHG(0,4.4,4.4,-.7,-.7),'ok',.12]],d:[['A','_a'],['B','_b'],['C','_c'],['D','_d']].map(([u,v])=>[[u,v],u==='C'&&!ok?'bad':'ink',0,6]),so:ok?'<b class="ok">Bốn mũi chân đồng phẳng: bàn đứng vững</b>':`<b class="bad">Chân C ${e<0?'ngắn':'dài'} hơn: bốn mũi chân không đồng phẳng, bàn kênh</b>`}},{so:1,tam:[1.5,1.5,1],R:2.9,goc:[.5,.25],thanh:[{k:'e',t:'Chân C lệch',a:-5,b:5,s:1,v:-3,f:x=>so(x*2,0)+' mm'}]});
-V.kieng=()=>kg(S=>{const g=S.i===1?[[2,2,0],[0,2.6,0],[2.6,-.2,0],[3.8,3.2,0]]:0,P={A:[0,0,S.a||0],B:[3.4,.3,S.c||0],C:[1.2,3.2,S.e||0],_s:[1.5,1.2,3.4]};const q=(x,y)=>{const[A,B,C]=[P.A,P.B,P.C],D=(B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]),u=((x-A[0])*(C[1]-A[1])-(C[0]-A[0])*(y-A[1]))/D,v=((B[0]-A[0])*(y-A[1])-(x-A[0])*(B[1]-A[1]))/D;return[x,y,A[2]+u*(B[2]-A[2])+v*(C[2]-A[2])]};return{P,m:[[[q(-.8,-.8),q(4.2,-.8),q(4.2,4),q(-.8,4)],'ok',.22]],d:[[['_s','A'],'ink',0,6],[['_s','B'],'ink',0,6],[['_s','C'],'ink',0,6]],cau:[['_s',.3,'act']],caumo:1}},{tam:[1.6,1.5,1.3],R:3.2,goc:[.6,.25],thanh:[{k:'a',t:'Cao chân A',a:-.6,b:.8,s:.1,v:0},{k:'c',t:'Cao chân B',a:-.6,b:.8,s:.1,v:.3}]});
+V.ban4=()=>kg(S=>{const h=2.4,e=S.e/10,P={_a:[0,0,h],_b:[3,0,h],_c:[3,3,h],_d:[0,3,h],A:[.2,.2,0],B:[2.8,.2,0],C:[2.8,2.8,-e],D:[.2,2.8,0]};const ok=Math.abs(e)<.01;return{P,m:[[['_a','_b','_c','_d'],'gold',.55],[PHG(0,4.4,4.4,-.7,-.7),'ok',.12]],d:[['A','_a'],['B','_b'],['C','_c'],['D','_d']].map(([u,v])=>[[u,v],u==='C'&&!ok?'bad':'ink',0,6]),so:ok?'<b class="ok">Bốn mũi chân đồng phẳng: vững</b>':`<b class="bad">Chân C ${e<0?'ngắn':'dài'} hơn: bàn kênh</b>`}},{so:1,tam:[1.5,1.5,1],R:2.9,goc:[.5,.25],thanh:[{k:'e',t:'Chân C lệch',a:-5,b:5,s:1,v:-3,f:x=>so(x*2,0)+' mm'}]});
+V.kieng=()=>kg(S=>{const g=S.i===1?[[2,2,0],[0,2.6,0],[2.6,-.2,0],[3.8,3.2,0]]:0,P={A:[0,0,S.a||0],B:[3.4,.3,S.c||0],C:[1.2,3.2,S.e||0],_s:[1.5,1.2,3.4]};const q=(x,y)=>{const[A,B,C]=[P.A,P.B,P.C],D=(B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]),u=((x-A[0])*(C[1]-A[1])-(C[0]-A[0])*(y-A[1]))/D,v=((B[0]-A[0])*(y-A[1])-(x-A[0])*(B[1]-A[1]))/D;return[x,y,A[2]+u*(B[2]-A[2])+v*(C[2]-A[2])]};return{P,m:[[[q(-.8,-.8),q(4.2,-.8),q(4.2,4),q(-.8,4)],'ok',.22]],d:[[['_s','A'],'ink',0,6],[['_s','B'],'ink',0,6],[['_s','C'],'ink',0,6]],cau:[['_s',.3,'act']],caumo:1}},{tam:[1.6,1.5,1.3],R:3.2,goc:[.6,.25],thanh:[{k:'a',t:'Chân A',a:-.6,b:.8,s:.1,v:0},{k:'c',t:'Chân B',a:-.6,b:.8,s:.1,v:.3}]});
 V.chopgt=()=>kg((S,b)=>{const c=CV4();return{...c,m:[[['S','A','C'],'xanh',.16],[['S','B','D'],'gold',.2]],d:[['AC','xanh',1,2.6],['BD','gold',1,2.6],['SO','bad',0,5]]}});
 V.giaod=()=>kg(()=>{const k=TD4(),P=k.P,M=gi(P.A,P.D,.5),N=gi(P.C,P.D,.3),E=[0,1,2].map(i=>M[i]+(N[i]-M[i])*(-M[2]/(N[2]-M[2])));return{P:{...P,M,N,E},K:k.K,d:[[['M','E'],'bad',0,4],[['N','M'],'bad',0,4],[['A','E'],'xanh',1,3],[['C','E'],'xanh',1,3]]}});
 V.chopgt2=()=>kg(()=>{const P={A:[0,0,0],B:[5,0,0],C:[4,2.6,0],D:[1,2.6,0],S:[1.8,1.2,3.6],I:[2.5,6.5,0]};return{P,K:[['SAB','SBC','SCD','SDA','ABCD']],d:[['DI','xanh',1,2.6],['CI','gold',1,2.6],['SI','bad',0,5]]}},{goc:[.3,.35]});
 V.haidt=()=>kg(S=>{const k=KH.hop(4,3,2.6),L=[[["A","B"],["A","D"],'cắt nhau tại A','ok'],[["A","B"],["C'","D'"],'song song','ok'],[["A","B"],["C","C'"],'chéo nhau: không cùng mặt phẳng nào','bad']][S.i||0];return{...k,m:S.i===1?[[["A","B","C'","D'"],'gold',.25]]:S.i===0||!S.i?[[['A','B','C','D'],'gold',.25]]:[],d:[[L[0],'act',0,6.5],[L[1],'xanh',0,6.5]],so:`<b class="${L[3]}">${L[2]}</b>`}},{so:1,nut:[{t:'AB và AD',nhom:1,bat:1,f:A=>{A.S.i=0;A.ve()}},{t:"AB và C'D'",nhom:1,f:A=>{A.S.i=1;A.ve()}},{t:"AB và CC'",nhom:1,f:A=>{A.S.i=2;A.ve()}}]});
-V.cauvuot=()=>kg(S=>{const h=S.h,x=S.x;return{P:{_a:[-.6,2,h],_b:[5,2,h],_c:[2.2,-.6,0],_d:[2.2,5,0]},m:[[[[1.5,-.6,0],[2.9,-.6,0],[2.9,5,0],[1.5,5,0]],'mute',.35],[[[-.6,1.5,h],[5,1.5,h],[5,2.5,h],[-.6,2.5,h]],'gold',.45],[PHG(-.01,5.6,5.6,-.6,-.6),'ok',.1]],d:[[['_a','_b'],'act',0,5],[['_c','_d'],'xanh',0,5],...[.2,4.2].flatMap(u=>[[[[u,1.6,0],[u,1.6,h]],'ink',0,4],[[[u,2.4,0],[u,2.4,h]],'ink',0,4]])],cau:[[[x,2,h+.17],.17,'bad'],[[2.2,4.4-x*.9,.17],.17,'xanh']],caumo:1,so:h>.15?'<span>Tim cầu và tim đường <b>chéo nhau</b>: hai xe không gặp nhau</span>':'<b class="bad">Cầu hạ xuống mặt đất: hai đường cắt nhau</b>'}},{so:1,tam:[2.2,2.2,.6],R:3.7,goc:[.65,.4],thanh:[{k:'h',t:'Độ cao cầu',a:0,b:2.2,s:.1,v:1.5,f:x=>so(x*4,1)+' m'},{k:'x',t:'Xe chạy',a:0,b:4.6,s:.05,v:1.2,f:x=>''}]});
+V.cauvuot=()=>kg(S=>{const h=S.h,x=S.x;return{P:{_a:[-.6,2,h],_b:[5,2,h],_c:[2.2,-.6,0],_d:[2.2,5,0]},m:[[[[1.5,-.6,0],[2.9,-.6,0],[2.9,5,0],[1.5,5,0]],'mute',.35],[[[-.6,1.5,h],[5,1.5,h],[5,2.5,h],[-.6,2.5,h]],'gold',.45],[PHG(-.01,5.6,5.6,-.6,-.6),'ok',.1]],d:[[['_a','_b'],'act',0,5],[['_c','_d'],'xanh',0,5],...[.2,4.2].flatMap(u=>[[[[u,1.6,0],[u,1.6,h]],'ink',0,4],[[[u,2.4,0],[u,2.4,h]],'ink',0,4]])],cau:[[[x,2,h+.17],.17,'bad'],[[2.2,4.4-x*.9,.17],.17,'xanh']],caumo:1,so:h>.15?'<span>Hai tim đường <b>chéo nhau</b></span>':'<b class="bad">Cầu hạ xuống mặt đất: hai đường cắt nhau</b>'}},{so:1,tam:[2.2,2.2,.6],R:3.7,goc:[.65,.4],thanh:[{k:'h',t:'Độ cao cầu',a:0,b:2.2,s:.1,v:1.5,f:x=>so(x*4,1)+' m'},{k:'x',t:'Xe chạy',a:0,b:4.6,s:.05,v:1.2,f:x=>''}]});
 V.dtb=()=>kg(()=>{const k=TD4(),P=k.P,M=gi(P.A,P.B),N=gi(P.A,P.C),Q=gi(P.D,P.C),R=gi(P.D,P.B);return{P:{...P,M,N,Q,R},K:k.K,d:[['MN','bad',0,4.6],['RQ','bad',0,4.6],['BC','xanh',0,4.6],['MR','gold',0,3],['NQ','gold',0,3]],m:[[['M','N','Q','R'],'gold',.2]]}});
 V.giatuyen=()=>kg(()=>{const c=CV4(),y=5.4,P={...c.P,_u:[-.6,2,3.8],_v:[4.6,2,3.8]};return{P,K:c.K,d:[[['_u','_v'],'bad',0,4.6],['AB','xanh',0,4.6],['DC','xanh',0,4.6]],an:['O'],ch:[['_v','d','bad',12,0]]}});
 V.dtmp=()=>kg(S=>{const i=S.i||0,a=i===0?[0,1.9,1.6]:i===1?[.6,1.4,1.9]:[0,1.9,0],b=i===0?[4,1.9,1.6]:i===1?[3.2,2.6,-1.1]:[4,1.9,0],P={_a:a,_b:b},t=a[2]/(a[2]-b[2]),M=i===1?a.map((v,j)=>v+(b[j]-v)*t):0;if(M)P.M=M;return{P,m:[[PHG(0,5,4.6),'ok',.2]],d:i===1?[[['_a','M'],'act',0,5],[['M','_b'],'act',1,4]]:[[['_a','_b'],'act',0,5],...(i===0?[[[[0,1.9,0],[4,1.9,0]],'xanh',1,3]]:[])],ch:[['_a','d','act',0,-10],[[4.2,.2,0],'(α)','ok',0,0]],so:`<b>${['d // (α): không có điểm chung','d cắt (α): một điểm chung M','d nằm trong (α): vô số điểm chung'][i]}</b>`}},{so:1,tam:[2,1.8,.5],R:3,goc:[.5,.3],nut:['Song song','Cắt','Nằm trong'].map((t,i)=>({t,nhom:1,bat:!i,f:A=>{A.S.i=i;A.ve()}}))});
@@ -493,8 +494,8 @@ V.haimp=()=>kg(S=>{const h=S.h;return{P:{},m:[[PHG(0,4.6,4.4),'ok',.24],[PHG(h,4
 V.thales=()=>kg(S=>{const h=S.h,H=3.4,f=(p,q,z)=>p.map((c,i)=>c+(q[i]-c)*(H-z)/H),a=[[.8,.6,H],[.4,2.4,0]],b=[[2.4,2.2,H],[3.4,1,0]],P={A:a[0],B:f(...a,h),C:a[1],"A'":b[0],"B'":f(...b,h),"C'":b[1]},L=(u,v)=>Math.hypot(...u.map((c,i)=>c-v[i])),k=[L(P.A,P.B),L(P.B,P.C),L(P["A'"],P["B'"]),L(P["B'"],P["C'"])];return{P,m:[0,h,H].map((z,i)=>[PHG(z,4.8,4),['ok','gold','xanh'][i],.18]),d:[['AC','act',0,4.5],["A'C'",'bad',0,4.5]],so:`<span>$\\frac{AB}{BC}$ = <b>${so(k[0]/k[1])}</b></span><span>$\\frac{A'B'}{B'C'}$ = <b>${so(k[2]/k[3])}</b></span>`}},{so:1,tam:[1.9,1.5,1.7],R:3.3,goc:[.5,.2],thanh:[{k:'h',t:'Mặt phẳng ở giữa',a:.6,b:2.8,s:.1,v:1.4}]});
 V.mnp=()=>kg(S=>{const c=CV4(),P=c.P,t=S.t,[M,N,Q,R]=['A','B','C','D'].map(x=>gi(P.S,P[x],t));return{P:{...P,M,N,P:Q,Q:R},K:c.K,an:['O'],m:[[['M','N','P','Q'],'gold',.4],[['A','B','C','D'],'ok',.12]],d:[['MN','bad',0,4],['NP','bad',0,4],['PQ','bad',0,4],['QM','bad',0,4]],so:`<span>$\\frac{SM}{SA}$ = <b>${so(t)}</b></span><span>$\\frac{MN}{AB}$ = <b>${so(t)}</b></span>`}},{so:1,thanh:[{k:'t',t:'Vị trí M',a:.2,b:.9,s:.05,v:.5,f:x=>so(x)}]});
 V.hopx=()=>kg(S=>{const k=KH.lt({A:[0,0,0],B:[3.4,0,0],C:[4,2.8,0],D:[.6,2.8,0]},[S.x,S.x*.5,2.8]);return{...k,m:[[['A','B',"B'","A'"],'gold',.22],[['D','C',"C'","D'"],'gold',.22]],d:[["AC'",'bad',1,2.6],["BD'",'bad',1,2.6],["CA'",'xanh',1,2.6],["DB'",'xanh',1,2.6]]}},{thanh:[{k:'x',t:'Nghiêng cạnh bên',a:-1,b:1.5,s:.1,v:.7}]});
-V.toanha=()=>kg(S=>{const P={_a:[0,0,0],_b:[2.9,2.9,4.5]},m=[],d=[],n=5;for(let i=0;i<=n;i++){const z=i*.9;m.push([[[0,0,z],[2.9,0,z],[2.9,2.9,z],[0,2.9,z]],i===S.t?'bad':'gold',i===S.t?.5:.26])}[[0,0],[2.9,0],[2.9,2.9],[0,2.9]].forEach(([x,y])=>d.push([[[x,y,0],[x,y,4.5]],'ink',0,4]));d.push([['_a','_b'],'xanh',0,5]);const c=[];for(let i=1;i<n;i++)c.push([[2.9*i/n,2.9*i/n,.9*i],.1,'xanh']);return{P,m,d,cau:c,caumo:1,so:'<span>Sàn các tầng song song, cách đều nhau</span><b style="color:var(--xanh)">thang máy nghiêng bị chia 5 phần bằng nhau</b>'}},{so:1,tam:[1.45,1.45,2.2],R:3.1,goc:[.5,.22],thanh:[{k:'t',t:'Tô sáng tầng',a:0,b:5,s:1,v:2,f:x=>x}]});
-V.bongnang=()=>kg(S=>{const a=S.a*PI/180,e=S.e*PI/180,v=[Math.cos(a)/Math.tan(e),Math.sin(a)/Math.tan(e)],P={},d=[],g=[[0,0],[2,0],[2,0],[0,0]],z=[1.4,1.4,3.4,3.4],q=[[0,0,1.4],[2,0,1.4],[2,0,3.4],[0,0,3.4],[1,0,1.4],[1,0,3.4],[0,0,2.4],[2,0,2.4]],h=q.map(p=>[p[0]+v[0]*p[2],p[1]+v[1]*p[2],0]);const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[6,7]];return{P,m:[[PHG(0,9,8,-3.2,-1.2),'ok',.1],[h.slice(0,4),'ink',.28],[q.slice(0,4),'gold',.35]],d:[...E.map(([i,j])=>[[q[i],q[j]],'act',0,4.5]),...E.map(([i,j])=>[[h[i],h[j]],'ink',0,3]),...[0,1,2,3].map(i=>[[q[i],h[i]],'gold',1,2.2]),[[[0,0,0],[0,0,1.4]],'mute',0,3],[[[2,0,0],[2,0,1.4]],'mute',0,3]],so:'<span>Khung cửa hình vuông, bóng là hình bình hành: cạnh song song vẫn song song</span>'}},{so:1,tam:[1.5,2,1],R:4.3,goc:[.75,.35],thanh:[{k:'a',t:'Hướng nắng',a:40,b:140,s:5,v:65,f:DO},{k:'e',t:'Độ cao mặt trời',a:25,b:75,s:5,v:45,f:DO}]});
+V.toanha=()=>kg(S=>{const P={_a:[0,0,0],_b:[2.9,2.9,4.5]},m=[],d=[],n=5;for(let i=0;i<=n;i++){const z=i*.9;m.push([[[0,0,z],[2.9,0,z],[2.9,2.9,z],[0,2.9,z]],i===S.t?'bad':'gold',i===S.t?.5:.26])}[[0,0],[2.9,0],[2.9,2.9],[0,2.9]].forEach(([x,y])=>d.push([[[x,y,0],[x,y,4.5]],'ink',0,4]));d.push([['_a','_b'],'xanh',0,5]);const c=[];for(let i=1;i<n;i++)c.push([[2.9*i/n,2.9*i/n,.9*i],.1,'xanh']);return{P,m,d,cau:c,caumo:1,so:'<b style="color:var(--xanh)">Các sàn chia thang thành 5 đoạn bằng nhau</b>'}},{so:1,tam:[1.45,1.45,2.2],R:3.1,goc:[.5,.22],thanh:[{k:'t',t:'Tô sáng tầng',a:0,b:5,s:1,v:2,f:x=>x}]});
+V.bongnang=()=>kg(S=>{const a=S.a*PI/180,e=S.e*PI/180,v=[Math.cos(a)/Math.tan(e),Math.sin(a)/Math.tan(e)],P={},d=[],g=[[0,0],[2,0],[2,0],[0,0]],z=[1.4,1.4,3.4,3.4],q=[[0,0,1.4],[2,0,1.4],[2,0,3.4],[0,0,3.4],[1,0,1.4],[1,0,3.4],[0,0,2.4],[2,0,2.4]],h=q.map(p=>[p[0]+v[0]*p[2],p[1]+v[1]*p[2],0]);const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[6,7]];return{P,m:[[PHG(0,9,8,-3.2,-1.2),'ok',.1],[h.slice(0,4),'ink',.28],[q.slice(0,4),'gold',.35]],d:[...E.map(([i,j])=>[[q[i],q[j]],'act',0,4.5]),...E.map(([i,j])=>[[h[i],h[j]],'ink',0,3]),...[0,1,2,3].map(i=>[[q[i],h[i]],'gold',1,2.2]),[[[0,0,0],[0,0,1.4]],'mute',0,3],[[[2,0,0],[2,0,1.4]],'mute',0,3]],so:'<span>Bóng của hình vuông là hình bình hành</span>'}},{so:1,tam:[1.5,2,1],R:4.3,goc:[.75,.35],thanh:[{k:'a',t:'Hướng nắng',a:40,b:140,s:5,v:65,f:DO},{k:'e',t:'Cao độ nắng',a:25,b:75,s:5,v:45,f:DO}]});
 V.chieuss=()=>kg(S=>{const v=[S.x,.9],P={A:[.6,.6,2],B:[2.8,.4,2.9],C:[1.2,2.4,3.3]},f=p=>[p[0]+v[0]*p[2]*.45,p[1]+v[1]*p[2]*.45,0];P.M=gi(P.B,P.C);['A','B','C','M'].forEach(n=>P[n+"'"]=f(P[n]));return{P,m:[[PHG(0,6.2,6,-.8,-.4),'ok',.14],[['A','B','C'],'act',.25],[["A'","B'","C'"],'xanh',.3]],d:[["AA'",'gold',1,2.2],["BB'",'gold',1,2.2],["CC'",'gold',1,2.2],["MM'",'gold',1,2.2],['AM','bad',0,2.6],["A'M'",'bad',0,2.6]]}},{tam:[2.2,2.3,1.3],R:3.7,goc:[.5,.28],thanh:[{k:'x',t:'Phương chiếu',a:-.6,b:1.4,s:.1,v:.5}]});
 /* giới hạn */
 V.bongnay=()=>ve({x:[-.2,11],y:[0,10.8],truc:{vy:[2,4,6,8,10],tx:' ',ty:'m'},thanh:[{k:'t',t:'Cho bóng nảy',a:0,b:9,s:.02,v:3,f:x=>Math.max(0,Math.ceil(x-1))+' lần'}],nut:[{t:'Thả bóng',f:A=>A.chay('t',0,9,8)}],ve:(K,S,A)=>{let x=.5,t=S.t,tong=0,p=[.5,10];const q=.7;let w=1;const L=[];for(let i=0;i<9;i++){const h=10*q**i,W=i?2.2*Math.sqrt(q**i):.9;if(t<=0)break;const u=Math.min(1,t);const P=[];for(let j=0;j<=24;j++){const s=u*j/24;P.push(i?[x+W*s,h*4*s*(1-s)]:[x+W*s*.35,h*(1-s*s)])}for(let j=1;j<P.length;j++)K.doan(P[j-1],P[j],i%2?'xanh':'act',2.6,[6,5]);p=P[P.length-1];tong+=i?h*(u<.5?u*2*(2-u*2)*1:1+(2*u-1)**2):h*u*u;x+=i?W:W*.35;t-=1;if(i&&u>.5)K.ten(so(h,1),x-W/2-(1-u)*0,h,'mute',0,-8,{s:14})}K.cham(p[0],p[1]+.15,MAU.bad,11);A.so(`<span>Đã đi <b>${so(tong)} m</b></span><span class="mute">không bao giờ quá ${so(170/3)} m</span>`)}});
@@ -1707,6 +1708,910 @@ Tìm số liệu lượng mưa 12 tháng của địa phương, ghép nhóm và 
 $n=40$ || $\ov x=21{,}5$; $M_e=20+\f{20-16}{16}\cdot10=22{,}5$
 $Q_1=10+\f4{10}\cdot10=14$; $Q_3=20+\f{14}{16}\cdot10=28{,}75$ || $M_o=20+\f6{6+8}\cdot10\approx24{,}29$
 Bài thực hành || Kèm nguồn số liệu
+`);
+SOAN(String.raw`### Toán 11 · Chương IV. Quan hệ song song trong không gian
+## 11-10 | Đường thẳng và mặt phẳng trong không gian | mp (ABC)
+@bia
+Ra khỏi trang giấy: điểm, đường, mặt trong không gian ba chiều.
+@mt | Học xong bài này em làm được
+- Nhận biết quan hệ thuộc giữa điểm, đường thẳng, mặt phẳng.
+- Nắm các cách xác định một mặt phẳng.
+- Tìm giao tuyến của hai mặt phẳng, giao điểm của đường thẳng và mặt phẳng.
+- Vẽ hình biểu diễn của hình chóp, tứ diện.
+@kt | Ôn lại hình phẳng
+Qua hai điểm phân biệt có mấy đường thẳng? || Một
+Hai đường thẳng phân biệt có mấy điểm chung? || Nhiều nhất một
+Hai đường chéo hình bình hành cắt nhau ở đâu? || Trung điểm mỗi đường
+Hai cạnh bên của hình thang kéo dài thì sao? || Cắt nhau
+@kd | Vì sao bàn bốn chân hay kênh? | ban4
+Chiếc bàn bốn chân đặt trên nền phẳng mà vẫn cập kênh.
+? Vì sao ghế ba chân lại không bao giờ kênh?
++ Ba mũi chân luôn cùng nằm trên một mặt phẳng.
++ Mũi chân thứ tư có thể không nằm trên mặt phẳng đó.
++! Qua ba điểm không thẳng hàng có đúng một mặt phẳng.
+~ Kéo độ lệch chân C về 0 để bàn đứng vững.
+@1 | Mặt phẳng, điểm thuộc mặt phẳng
+Mặt bảng, mặt bàn, mặt hồ yên lặng cho hình ảnh một phần của mặt phẳng.
++- Kí hiệu: $(P)$, $(Q)$, $(\alpha)$, $(\beta)$ hoặc $mp(P)$.
++- Điểm $A$ thuộc $(P)$: $A\in(P)$. Điểm $B$ không thuộc $(P)$: $B\notin(P)$.
++# Quy tắc vẽ hình biểu diễn
++- Đường nhìn thấy vẽ nét liền, đường bị che vẽ nét đứt.
+&- Giữ nguyên quan hệ thuộc, song song, trung điểm.
+@2 | Các tính chất thừa nhận | kieng
+- Qua hai điểm phân biệt có đúng một đường thẳng.
++- Qua ba điểm không thẳng hàng có đúng một mặt phẳng, kí hiệu $(ABC)$.
++- Tồn tại bốn điểm không cùng thuộc một mặt phẳng.
++- Hai điểm của đường thẳng thuộc $(P)$ thì cả đường thẳng nằm trong $(P)$.
+~ Kéo cao thấp ba chân: mặt phẳng nghiêng theo nhưng giá máy vẫn đứng vững.
+@2 | Giao tuyến của hai mặt phẳng | chopgt
+!! Hai mặt phẳng phân biệt có điểm chung thì các điểm chung tạo thành một đường thẳng, gọi là <b>giao tuyến</b>.
++! Muốn tìm giao tuyến: tìm hai điểm chung phân biệt.
++ Hình bên: $(SAC)$ và $(SBD)$ có hai điểm chung $S$, $O$.
+@3 | Cách xác định một mặt phẳng
+!! Ba điểm không thẳng hàng.
++!! Một đường thẳng và một điểm không thuộc đường thẳng đó.
++!! Hai đường thẳng cắt nhau.
++ Sang bài 11 có thêm cách thứ tư: hai đường thẳng song song.
+@4 | Hình chóp và tứ diện | chopgt
+- Hình chóp $S.A_1A_2\dots A_n$: đỉnh $S$ không thuộc mặt phẳng đáy, nối $S$ với các đỉnh của đa giác đáy.
++- $SA$, $SB$, … là cạnh bên; $SAB$, $SBC$, … là mặt bên.
++- Tứ diện $ABCD$: bốn mặt là bốn tam giác.
++- Tứ diện đều: bốn mặt là tam giác đều.
+~ Kéo để xoay hình, hỏi học sinh cạnh nào đang bị che.
+@v1 | Tìm giao tuyến | chopgt
+Hình chóp $S.ABCD$ có đáy là hình bình hành tâm $O$. Tìm giao tuyến của $(SAC)$ và $(SBD)$.
++ $S$ là điểm chung thứ nhất.
++ $O\in AC\subset(SAC)$ và $O\in BD\subset(SBD)$.
++ Nên $O$ là điểm chung thứ hai.
++! $(SAC)\cap(SBD)=SO$
+@v2 | Giao tuyến khi phải kéo dài cạnh | chopgt2
+Hình chóp $S.ABCD$ có đáy là hình thang, $AB\parallel CD$, $AB>CD$. Tìm giao tuyến của $(SAD)$ và $(SBC)$.
++ $S$ là điểm chung thứ nhất.
++ Trong mặt phẳng đáy, $AD$ và $BC$ không song song nên cắt nhau tại $I$.
++ $I\in AD\subset(SAD)$, $I\in BC\subset(SBC)$.
++! $(SAD)\cap(SBC)=SI$
+@pp | Tìm giao điểm của đường thẳng $d$ và mặt phẳng $(P)$
+!! <b>Cách 1.</b> Trong $(P)$ có sẵn đường thẳng $a$ cắt $d$ tại $M$. Khi đó $M=d\cap(P)$.
++!! <b>Cách 2.</b> Chọn mặt phẳng $(Q)$ chứa $d$, tìm giao tuyến $a=(P)\cap(Q)$, rồi lấy $M=d\cap a$.
++% Hai đường chỉ cắt nhau khi cùng nằm trong một mặt phẳng. Nhìn hình thấy cắt chưa chắc là cắt.
+@v3 | Tìm giao điểm | giaod
+Tứ diện $ABCD$. $M$ là trung điểm $AD$; $N$ thuộc cạnh $CD$, $NC<ND$. Tìm giao điểm của $MN$ và $(ABC)$.
++ Trong mặt phẳng $(ACD)$: $\f{DM}{DA}=\f12\ne\f{DN}{DC}$ nên $MN$ không song song $AC$.
++ Gọi $E=MN\cap AC$.
++ $E\in AC\subset(ABC)$.
++! $MN\cap(ABC)=E$
+@v4 | Chứng minh ba điểm thẳng hàng
+Tứ diện $ABCD$. Mặt phẳng $(P)$ không qua đỉnh nào, cắt $DA$, $DB$, $DC$ tại $M$, $N$, $K$. Giả sử $MN$ cắt $AB$ tại $E$, $NK$ cắt $BC$ tại $F$, $MK$ cắt $AC$ tại $G$. Chứng minh $E$, $F$, $G$ thẳng hàng.
++ $E$, $F$, $G$ thuộc các đường thẳng $MN$, $NK$, $MK$ nên cùng thuộc $(P)$.
++ $E$, $F$, $G$ thuộc các đường thẳng $AB$, $BC$, $AC$ nên cùng thuộc $(ABC)$.
++ Ba điểm đều là điểm chung của hai mặt phẳng phân biệt $(P)$ và $(ABC)$.
++! $E$, $F$, $G$ cùng nằm trên giao tuyến nên thẳng hàng.
+@sl | Tìm giao điểm
+Trong hình chóp $S.ABCD$, nhìn hình thấy $SA$ cắt $CD$ nên gọi $I=SA\cap CD$.
+---
+Lỗi: $SA$ và $CD$ không cùng nằm trong mặt phẳng nào.
+& Chúng chỉ “cắt nhau” trên hình vẽ.
+&! Trước khi gọi giao điểm, phải chỉ ra hai đường thẳng đồng phẳng.
+@hn
+Hình chóp $S.ABCD$ có đáy là tứ giác lồi, $O=AC\cap BD$. Giao tuyến của $(SBD)$ và $(ABCD)$ là
+- $SO$
+- $AC$
+* $BD$
+- $SB$
+= $B$ và $D$ đều thuộc cả hai mặt phẳng.
+@ln | Trả lời nhanh
+Tứ diện có mấy cạnh, mấy mặt? || 6 cạnh, 4 mặt
+Hình chóp tứ giác có mấy cạnh? || 8
+Ba điểm thẳng hàng xác định mấy mặt phẳng? || Vô số
+Hình chóp $S.ABCD$: $(SAB)\cap(SBC)$ || $SB$
+@vd | Giá ba chân của máy ảnh | kieng
+Người chụp ảnh đứng trên nền đất gồ ghề. Vì sao nên dùng giá ba chân mà không dùng giá bốn chân?
++ Ba mũi chân là ba điểm không thẳng hàng.
++ Dù đất cao thấp khác nhau, luôn có đúng một mặt phẳng đi qua ba mũi chân.
++ Với bốn chân, mũi thứ tư có thể không thuộc mặt phẳng này nên giá bị kênh.
++! Giá ba chân luôn đứng vững trên mọi nền đất.
+@ds
+Cho hình chóp $S.ABCD$, đáy là hình bình hành tâm $O$.
++ $SO$ nằm trong $(SAC)$. || $S$ và $O$ đều thuộc $(SAC)$.
+- $SB$ và $AD$ cắt nhau. || Chúng không đồng phẳng.
++ $A\in(SAB)\cap(SAD)$ || $A$ thuộc cả hai mặt phẳng.
+- Bốn điểm $S$, $A$, $B$, $C$ đồng phẳng. || $S\notin(ABC)$.
+@tk
+## Xác định mặt phẳng
+Ba điểm không thẳng hàng.
+Hai đường cắt nhau.
+## Giao tuyến
+Tìm hai điểm chung.
+## Giao điểm
+Tìm đường trong mặt phẳng cắt $d$.
+@bt
+Hình chóp $S.ABCD$ có đáy là tứ giác lồi, $AB$ và $CD$ không song song. Tìm giao tuyến của $(SAB)$ và $(SCD)$.
+Tứ diện $ABCD$, $M$, $N$ là trung điểm $AC$, $BC$; $K\in BD$ với $KD<KB$. Tìm giao điểm của $CD$ và $(MNK)$.
+Hình chóp $S.ABCD$ đáy hình bình hành tâm $O$, $M$ là trung điểm $SC$. Tìm giao điểm của $AM$ và $(SBD)$.
+@cb
+$S$ là điểm chung thứ nhất.;;Trong mặt phẳng đáy, $AB$ và $CD$ không song song nên cắt nhau tại $E$.;;$E\in AB\subset(SAB)$ và $E\in CD\subset(SCD)$. || Giao tuyến là đường thẳng $SE$.
+Trong mặt phẳng $(BCD)$: $\f{BN}{BC}=\f12\ne\f{BK}{BD}$.;;Suy ra $NK$ không song song $CD$. Gọi $I=NK\cap CD$.;;$I\in NK\subset(MNK)$ và $I\in CD$. || Giao điểm là $I=NK\cap CD$.
+Xét mặt phẳng $(SAC)$ chứa $AM$.;;$(SAC)\cap(SBD)=SO$;;Trong $(SAC)$, gọi $G=AM\cap SO$.;;$G\in SO\subset(SBD)$ và $G\in AM$.;;$AM$, $SO$ là hai trung tuyến của tam giác $SAC$ nên $G$ là trọng tâm. || Giao điểm là $G$, trọng tâm tam giác $SAC$.
+## 11-11 | Hai đường thẳng song song | a ∥ b
+@bia
+Trong không gian, hai đường thẳng không cắt nhau chưa chắc đã song song.
+@mt | Học xong bài này em làm được
+- Phân biệt bốn vị trí tương đối của hai đường thẳng.
+- Chứng minh hai đường thẳng song song trong không gian.
+- Tìm giao tuyến của hai mặt phẳng chứa hai đường thẳng song song.
+@kt | Ôn lại
+Trong mặt phẳng, hai đường thẳng không có điểm chung thì sao? || Song song
+Đường trung bình của tam giác || Song song và bằng nửa cạnh đáy
+Định lí Thalès đảo dùng để làm gì? || Chứng minh song song từ tỉ số
+Hai điểm chung của hai mặt phẳng cho ta điều gì? || Giao tuyến
+@kd | Hai con đường không gặp nhau | cauvuot
+Cầu vượt bắc ngang qua đường bên dưới.
+? Tim cầu và tim đường có cắt nhau không? Có song song không?
++ Không cắt vì ở hai độ cao khác nhau.
++ Không song song vì hướng đi khác nhau.
++! Xuất hiện một vị trí mới: <b>chéo nhau</b>.
+~ Kéo độ cao cầu về 0 để thấy hai đường cắt nhau.
+@1 | Vị trí tương đối của hai đường thẳng | haidt
+<b>Đồng phẳng</b> (cùng nằm trong một mặt phẳng):
++- Cắt nhau: một điểm chung.
+&- Song song: không có điểm chung.
+&- Trùng nhau.
++<b>Không đồng phẳng:</b> hai đường thẳng chéo nhau.
++!! $a\parallel b$ khi $a$, $b$ đồng phẳng và không có điểm chung.
+~ Bấm lần lượt ba nút, xoay hình cho học sinh thấy AB và CC' không thể cùng nằm trên một mặt phẳng.
+@v1 | Nhận biết vị trí tương đối | haidt
+Hình hộp chữ nhật $ABCD.A'B'C'D'$. Xét vị trí tương đối của các cặp: $AB$ và $C'D'$; $AC$ và $BD$; $AB$ và $CC'$.
++- $AB$ và $C'D'$ cùng song song $CD$, không trùng nhau: song song.
++- $AC$ và $BD$ cùng nằm trong $(ABCD)$: cắt nhau tại tâm đáy.
++- $AB$ và $CC'$ không đồng phẳng: chéo nhau.
+@2 | Tính chất
+!! Qua một điểm nằm ngoài đường thẳng $a$ có đúng một đường thẳng song song với $a$.
++!! Hai đường thẳng phân biệt cùng song song với đường thẳng thứ ba thì song song với nhau.
++= \left.\begin{aligned}a\parallel c\\b\parallel c\\a\ne b\end{aligned}\right\}\Rightarrow a\parallel b
++ Hai đường thẳng song song xác định một mặt phẳng, kí hiệu $mp(a,b)$.
+@v2 | Chứng minh tứ giác là hình bình hành | dtb
+Tứ diện $ABCD$. $M$, $N$, $Q$, $R$ là trung điểm $AB$, $AC$, $DC$, $DB$. Chứng minh $MNQR$ là hình bình hành.
++ Trong tam giác $ABC$: $MN\parallel BC$, $MN=\f12BC$.
++ Trong tam giác $DBC$: $RQ\parallel BC$, $RQ=\f12BC$.
++ Suy ra $MN\parallel RQ$ và $MN=RQ$.
++! $MNQR$ là hình bình hành.
+@2 | Định lí về ba giao tuyến
+!! Nếu ba mặt phẳng đôi một cắt nhau theo ba giao tuyến phân biệt thì ba giao tuyến đó <b>đồng quy</b> hoặc <b>đôi một song song</b>.
++!! <b>Hệ quả.</b> Hai mặt phẳng phân biệt lần lượt chứa hai đường thẳng song song thì giao tuyến của chúng (nếu có) song song với hai đường thẳng đó, hoặc trùng với một trong hai.
++ Hình ảnh: ba bức tường gặp nhau ở góc phòng (đồng quy), ba mặt của thanh sô-cô-la hình lăng trụ (song song).
+@v3 | Giao tuyến khi có cặp cạnh song song | giatuyen
+Hình chóp $S.ABCD$ có đáy là hình bình hành. Tìm giao tuyến của $(SAB)$ và $(SCD)$.
++ $S$ là điểm chung của hai mặt phẳng.
++ $AB\subset(SAB)$, $CD\subset(SCD)$ và $AB\parallel CD$.
++! Giao tuyến là đường thẳng $d$ qua $S$, $d\parallel AB\parallel CD$.
+~ So với bài trước: khi hai cạnh đáy không cắt nhau thì dùng hệ quả này.
+@pp | Chứng minh hai đường thẳng song song
+!! <b>Cách 1.</b> Chỉ ra đồng phẳng, rồi dùng đường trung bình, Thalès đảo, hình bình hành.
++!! <b>Cách 2.</b> Cùng song song với đường thẳng thứ ba.
++!! <b>Cách 3.</b> Dùng hệ quả của định lí ba giao tuyến.
+@v4 | Dùng trọng tâm và tỉ số
+Tứ diện $ABCD$. $G_1$, $G_2$ là trọng tâm các tam giác $ABC$ và $ABD$. Chứng minh $G_1G_2\parallel CD$.
++ Gọi $I$ là trung điểm $AB$. Ba điểm $I$, $G_1$, $C$ thẳng hàng; $I$, $G_2$, $D$ thẳng hàng.
++= \f{IG_1}{IC}=\f13,\quad\f{IG_2}{ID}=\f13
++ Trong tam giác $ICD$: $\f{IG_1}{IC}=\f{IG_2}{ID}$.
++! Theo định lí Thalès đảo, $G_1G_2\parallel CD$.
+@sl | Kết luận vội
+Đường thẳng $a$ nằm trong $(P)$, $b$ nằm trong $(Q)$, $a$ và $b$ không có điểm chung nên $a\parallel b$.
+---
+Lỗi: không có điểm chung thì có thể chéo nhau.
+& Phải chỉ ra $a$, $b$ cùng nằm trong một mặt phẳng.
+@hn
+Trong không gian, hai đường thẳng không có điểm chung thì
+- song song
+- chéo nhau
+* song song hoặc chéo nhau
+- trùng nhau
+= Cần xét thêm chúng có đồng phẳng hay không.
+@ln | Hình hộp $ABCD.A'B'C'D'$: song song, cắt hay chéo?
+$AA'$ và $CC'$ || Song song
+$AB$ và $B'C'$ || Chéo nhau
+$AC'$ và $BD'$ || Cắt nhau tại tâm hình hộp
+$AD$ và $B'C'$ || Song song
+@vd | Cầu vượt và đường bên dưới | cauvuot
+Ở nút giao thông, tim cầu vượt là đường thẳng $a$, tim đường bên dưới là đường thẳng $b$. Chứng tỏ $a$ và $b$ chéo nhau.
++ Giả sử $a$ và $b$ cùng nằm trong một mặt phẳng $(P)$.
++ $b$ và hình chiếu $a'$ của $a$ xuống mặt đường cắt nhau. Cầu song song với mặt đường nên $a\parallel a'$.
++ $a$ không cắt $b$ vì cầu ở cao hơn, nên $a\parallel b$. Khi đó $a'\parallel b$, mâu thuẫn.
++! $a$ và $b$ chéo nhau: hai dòng xe không bao giờ gặp nhau.
+@ds
+Xét các mệnh đề trong không gian:
++ Hai đường thẳng song song thì đồng phẳng. || Theo định nghĩa.
+- Hai đường thẳng chéo nhau có thể có một điểm chung. || Có điểm chung thì đồng phẳng.
++ Nếu $a\parallel c$, $b\parallel c$ và $a\ne b$ thì $a\parallel b$. || Tính chất bắc cầu.
+- Hai đường thẳng cùng cắt đường thứ ba thì đồng phẳng. || Có thể chéo nhau.
+@tk
+## Bốn vị trí
+Cắt, song song, trùng: đồng phẳng.
+Chéo: không đồng phẳng.
+## Chứng minh song song
+Đường trung bình, Thalès đảo.
+Cùng song song đường thứ ba.
+## Giao tuyến
+Điểm chung + phương song song.
+@bt
+Hình chóp $S.ABCD$ đáy hình bình hành. Gọi $M$, $N$ là trung điểm $SA$, $SB$. Chứng minh $MN\parallel CD$.
+Với hình chóp trên, tìm giao tuyến của $(SAD)$ và $(SBC)$.
+Tứ diện $ABCD$. $M$, $N$ là trung điểm $AC$, $BC$; $K\in BD$, $KB=2KD$. Tìm giao tuyến của $(MNK)$ và $(ABD)$.
+@cb
+$MN$ là đường trung bình của tam giác $SAB$ nên $MN\parallel AB$.;;$ABCD$ là hình bình hành nên $AB\parallel CD$.;;$MN$ và $CD$ phân biệt, cùng song song $AB$. || $MN\parallel CD$, điều phải chứng minh.
+$S$ là điểm chung của $(SAD)$ và $(SBC)$.;;$AD\subset(SAD)$, $BC\subset(SBC)$ và $AD\parallel BC$. || Giao tuyến là đường thẳng qua $S$, song song $AD$ và $BC$.
+$K\in BD$ nên $K$ là điểm chung của $(MNK)$ và $(ABD)$.;;$MN$ là đường trung bình của tam giác $CAB$ nên $MN\parallel AB$.;;$MN\subset(MNK)$, $AB\subset(ABD)$. || Giao tuyến là đường thẳng qua $K$, song song $AB$.
+## 11-12 | Đường thẳng và mặt phẳng song song | d ∥ (P)
+@bia
+Chiếc đèn treo thẳng, song song với trần nhà.
+@mt | Học xong bài này em làm được
+- Nhận biết ba vị trí của đường thẳng và mặt phẳng.
+- Chứng minh đường thẳng song song với mặt phẳng.
+- Dùng tính chất để dựng giao tuyến.
+@kt | Ôn lại
+Hai đường thẳng song song thì đồng phẳng không? || Có
+Đường trung bình tam giác || Song song cạnh thứ ba
+$A\in d$, $A\in(P)$: $A$ gọi là gì? || Điểm chung của $d$ và $(P)$
+Hai điểm của $d$ thuộc $(P)$ thì sao? || $d\subset(P)$
+@kd | Treo đèn sao cho thẳng? | dentuyp
+Thợ điện treo đèn tuýp bằng hai sợi dây.
+? Hai dây phải thế nào để đèn song song với trần nhà?
++ Hai dây dài bằng nhau và cùng thẳng đứng: tứ giác tạo thành là hình chữ nhật.
++ Khi đó đèn song song với đoạn thẳng nối hai móc treo trên trần.
++! Chỉ cần song song với <b>một</b> đường thẳng trên trần là song song với trần.
+~ Kéo hai dây cho bằng nhau.
+@1 | Ba vị trí tương đối | dtmp
+- $d$ và $(\alpha)$ không có điểm chung: $d\parallel(\alpha)$.
++- Một điểm chung $M$: $d$ cắt $(\alpha)$ tại $M$.
++- Từ hai điểm chung trở lên: $d\subset(\alpha)$.
+~ Bấm ba nút để so sánh.
+@2 | Điều kiện để đường thẳng song song với mặt phẳng
+!! Nếu $d$ không nằm trong $(P)$ và $d$ song song với một đường thẳng $a$ nằm trong $(P)$ thì $d\parallel(P)$.
++= \left.\begin{aligned}d\not\subset(P)\\d\parallel a\\a\subset(P)\end{aligned}\right\}\Rightarrow d\parallel(P)
++% Bài làm phải ghi đủ ba điều kiện. Hay thiếu nhất là $d\not\subset(P)$.
+@v1 | Chứng minh bằng đường trung bình | chopM
+Hình chóp $S.ABCD$ đáy hình bình hành tâm $O$, $M$ là trung điểm $SB$. Chứng minh $OM\parallel(SAD)$.
++ $O$ là trung điểm $BD$, $M$ là trung điểm $SB$.
++ Nên $OM$ là đường trung bình của tam giác $SBD$: $OM\parallel SD$.
++ $SD\subset(SAD)$ và $OM\not\subset(SAD)$.
++! $OM\parallel(SAD)$
+@v2 | Chứng minh bằng tỉ số
+Tứ diện $ABCD$, $G$ là trọng tâm tam giác $ABD$, $M\in BC$ với $MB=2MC$. Chứng minh $MG\parallel(ACD)$.
++ Gọi $I$ là trung điểm $AD$. $G$ thuộc trung tuyến $BI$ và $\f{BG}{BI}=\f23$.
++ $MB=2MC$ nên $\f{BM}{BC}=\f23$.
++ Trong tam giác $BIC$: $\f{BG}{BI}=\f{BM}{BC}$ nên $MG\parallel CI$.
++ $CI\subset(ACD)$, $MG\not\subset(ACD)$.
++! $MG\parallel(ACD)$
+@3 | Tính chất
+!! Cho $d\parallel(P)$. Mặt phẳng $(Q)$ chứa $d$ và cắt $(P)$ theo giao tuyến $a$ thì $a\parallel d$.
++!! Hai mặt phẳng cắt nhau cùng song song với $d$ thì giao tuyến của chúng song song với $d$.
++ Dùng để tìm <b>phương</b> của giao tuyến khi chỉ biết một điểm chung.
+@v3 | Dựng giao tuyến nhờ tính chất
+Tứ diện $ABCD$, $M$ thuộc cạnh $AB$. Mặt phẳng $(P)$ qua $M$, song song với $BC$ và $AD$. Tìm giao tuyến của $(P)$ với các mặt của tứ diện.
++ $(P)\parallel BC$, $BC\subset(ABC)$: $(P)$ cắt $(ABC)$ theo $MN\parallel BC$, $N\in AC$.
++ $(P)\parallel AD$, $AD\subset(ACD)$: $(P)$ cắt $(ACD)$ theo $NK\parallel AD$, $K\in CD$.
++ Tương tự $KH\parallel BC$ với $H\in BD$, và $HM\parallel AD$.
++! Các giao tuyến tạo thành hình bình hành $MNKH$.
+@v4 | Tính độ dài
+Với ví dụ 3, cho $BC=6$, $AD=9$, $\f{AM}{AB}=\f13$. Tính chu vi $MNKH$.
++= \f{MN}{BC}=\f{AM}{AB}=\f13\Rightarrow MN=2
++= \f{MH}{AD}=\f{BM}{BA}=\f23\Rightarrow MH=6
++= C=2(2+6)=16
++! Chu vi bằng 16.
+@sl | Thiếu điều kiện
+$OM\parallel SD$ mà $SD\subset(SBD)$ nên $OM\parallel(SBD)$.
+---
+Lỗi: $O$, $M$ đều thuộc $(SBD)$ nên $OM\subset(SBD)$.
+& Thiếu kiểm tra $OM\not\subset(SBD)$.
+@hn
+Cho $d\parallel(P)$ và $a\subset(P)$. Khẳng định nào đúng?
+- $d\parallel a$
+- $d$ và $a$ chéo nhau
+* $d$ và $a$ không có điểm chung
+- $d$ cắt $a$
+= $d$ không có điểm chung với $(P)$ nên không có điểm chung với $a$: song song hoặc chéo nhau.
+@ln | Hình hộp $ABCD.A'B'C'D'$
+$AB$ và $(A'B'C'D')$ || Song song
+$AA'$ và $(ABCD)$ || Cắt nhau tại $A$
+$AC$ và $(ABCD)$ || Nằm trong
+$A'C'$ và $(ABCD)$ || Song song, vì $A'C'\parallel AC$
+@vd | Treo đèn tuýp song song với trần | dentuyp
+Hai dây treo $AA'=BB'=0{,}8$ m đều thẳng đứng, $A$, $B$ trên trần. Giải thích vì sao đèn $A'B'$ song song với trần nhà.
++ $AA'\parallel BB'$ vì cùng thẳng đứng, và $AA'=BB'$.
++ Nên $ABB'A'$ là hình bình hành, suy ra $A'B'\parallel AB$.
++ $AB$ nằm trên trần, $A'B'$ không nằm trên trần.
++! $A'B'$ song song với trần nhà.
+@ds
+Xét đường thẳng $d$ và mặt phẳng $(P)$:
++ $d\parallel(P)$ thì $d$ và $(P)$ không có điểm chung. || Theo định nghĩa.
+- $d\parallel(P)$ thì $d$ song song với mọi đường thẳng trong $(P)$. || Có thể chéo nhau.
++ $d\parallel(P)$ thì trong $(P)$ có vô số đường thẳng song song với $d$. || Các giao tuyến với mặt phẳng chứa $d$.
+- Hai đường thẳng cùng song song với $(P)$ thì song song với nhau. || Có thể cắt hoặc chéo nhau.
+@tk
+## Ba vị trí
+Song song, cắt, nằm trong.
+## Chứng minh $d\parallel(P)$
+$d\not\subset(P)$
+$d\parallel a$, $a\subset(P)$
+## Tính chất
+Mặt phẳng chứa $d$ cắt $(P)$ theo giao tuyến song song $d$.
+@bt
+Tứ diện $ABCD$, $M$, $N$ là trung điểm $AB$, $AC$. Chứng minh $MN\parallel(BCD)$.
+Hình chóp $S.ABCD$ đáy hình bình hành, $M$ là trung điểm $SC$. Chứng minh $SA\parallel(MBD)$.
+Hình chóp $S.ABCD$ đáy hình bình hành, $M$ thuộc cạnh $SA$. Tìm giao tuyến của $(MBC)$ và $(SAD)$.
+@cb
+$MN$ là đường trung bình của tam giác $ABC$ nên $MN\parallel BC$.;;$BC\subset(BCD)$.;;$M\notin(BCD)$ nên $MN\not\subset(BCD)$. || $MN\parallel(BCD)$, điều phải chứng minh.
+Gọi $O=AC\cap BD$, $O$ là trung điểm $AC$.;;$OM$ là đường trung bình của tam giác $SAC$ nên $OM\parallel SA$.;;$OM\subset(MBD)$, $SA\not\subset(MBD)$. || $SA\parallel(MBD)$, điều phải chứng minh.
+$M\in SA\subset(SAD)$ nên $M$ là điểm chung của hai mặt phẳng.;;$BC\parallel AD$, $AD\subset(SAD)$ nên $BC\parallel(SAD)$.;;$(MBC)$ chứa $BC$ nên cắt $(SAD)$ theo giao tuyến song song $BC$. || Giao tuyến là $MN\parallel AD$ với $N\in SD$.
+## 11-13 | Hai mặt phẳng song song | (P) ∥ (Q)
+@bia
+Các tầng nhà, các ngăn kệ: những mặt phẳng không bao giờ gặp nhau.
+@mt | Học xong bài này em làm được
+- Chứng minh hai mặt phẳng song song.
+- Dùng định lí Thalès trong không gian.
+- Nhận biết hình lăng trụ, hình hộp và tính chất của chúng.
+@kt | Ôn lại
+Chứng minh $d\parallel(P)$ cần mấy điều kiện? || Ba: $d\not\subset(P)$, $d\parallel a$, $a\subset(P)$
+Hai đường cắt nhau xác định gì? || Một mặt phẳng
+Thalès trong mặt phẳng || Đường song song chắn các đoạn tỉ lệ
+Trong hình chóp đáy hình bình hành, $M$, $N$ trung điểm $SA$, $SB$ || $MN\parallel AB\parallel CD$
+@kd | Tòa nhà nhiều tầng | toanha
+Sàn các tầng của tòa nhà song song với nhau.
+? Thang máy nghiêng đi qua các sàn cách đều. Nó bị chia thành các đoạn thế nào?
++! Các đoạn bằng nhau, dù thang nghiêng bao nhiêu.
+~ Kéo để tô sáng từng tầng, xoay hình nhìn ngang.
+@1 | Hai mặt phẳng song song
+!! $(P)\parallel(Q)$ khi chúng không có điểm chung.
++!! <b>Điều kiện.</b> $(P)$ chứa hai đường thẳng <b>cắt nhau</b> cùng song song với $(Q)$ thì $(P)\parallel(Q)$.
++= \left.\begin{aligned}a,b\subset(P),\ a\cap b=I\\a\parallel(Q),\ b\parallel(Q)\end{aligned}\right\}\Rightarrow(P)\parallel(Q)
++% Hai đường phải cắt nhau. Hai đường song song thì chưa đủ.
+@v1 | Chứng minh hai mặt phẳng song song | mnp
+Hình chóp $S.ABCD$ đáy hình bình hành. $M$, $N$, $P$ là trung điểm $SA$, $SB$, $SC$. Chứng minh $(MNP)\parallel(ABCD)$.
++ $MN$ là đường trung bình của tam giác $SAB$: $MN\parallel AB$ nên $MN\parallel(ABCD)$.
++ $NP$ là đường trung bình của tam giác $SBC$: $NP\parallel BC$ nên $NP\parallel(ABCD)$.
++ $MN$ và $NP$ cắt nhau tại $N$, cùng nằm trong $(MNP)$.
++! $(MNP)\parallel(ABCD)$
+@1 | Tính chất | haimp
+!! Qua một điểm ngoài $(P)$ có đúng một mặt phẳng song song với $(P)$.
++!! Hai mặt phẳng phân biệt cùng song song với mặt phẳng thứ ba thì song song với nhau.
++!! $(\alpha)\parallel(\beta)$, mặt phẳng thứ ba cắt cả hai theo hai giao tuyến <b>song song</b>.
+~ Kéo khoảng cách hai mặt phẳng: hai giao tuyến đỏ luôn song song.
+@v2 | Dùng tính chất giao tuyến
+Hai mặt phẳng song song $(P)$, $(Q)$. Hai tia chung gốc $S$ cắt $(P)$ tại $A$, $B$ và cắt $(Q)$ tại $C$, $D$. Biết $SA=4$, $AC=6$, $AB=3$. Tính $CD$.
++ $mp(SCD)$ cắt $(P)$, $(Q)$ theo $AB$, $CD$ nên $AB\parallel CD$.
++= \f{AB}{CD}=\f{SA}{SC}=\f4{10}
++= CD=3\cdot\f{10}4=7{,}5
++! $CD=7{,}5$
+@2 | Định lí Thalès trong không gian | thales
+!! Ba mặt phẳng đôi một song song chắn trên hai cát tuyến bất kì các đoạn thẳng tương ứng tỉ lệ.
++= \f{AB}{A'B'}=\f{BC}{B'C'}=\f{AC}{A'C'}
++ Suy ra $\f{AB}{BC}=\f{A'B'}{B'C'}$.
+~ Kéo mặt phẳng ở giữa: hai tỉ số luôn bằng nhau.
+@v3 | Áp dụng định lí Thalès
+Ba mặt phẳng song song cắt $a$ tại $A$, $B$, $C$ và cắt $b$ tại $A'$, $B'$, $C'$. Biết $AB=3$, $BC=5$, $A'C'=12$. Tính $A'B'$.
++= \f{A'B'}{A'C'}=\f{AB}{AC}=\f3{3+5}=\f38
++= A'B'=12\cdot\f38
++! $A'B'=4{,}5$
+@3 | Hình lăng trụ và hình hộp | hopx
+- Hai đáy nằm trên hai mặt phẳng song song, bằng nhau.
++- Các cạnh bên song song và bằng nhau.
++- Các mặt bên là hình bình hành.
++!! <b>Hình hộp</b> là lăng trụ có đáy là hình bình hành. Bốn đường chéo cắt nhau tại trung điểm mỗi đường.
+~ Kéo độ nghiêng của cạnh bên.
+@v4 | Hai mặt phẳng song song trong hình hộp
+Hình hộp $ABCD.A'B'C'D'$. Chứng minh $(AB'D')\parallel(C'BD)$.
++ $BB'D'D$ là hình bình hành nên $B'D'\parallel BD$, suy ra $B'D'\parallel(C'BD)$.
++ $ADC'B'$ là hình bình hành nên $AB'\parallel DC'$, suy ra $AB'\parallel(C'BD)$.
++ $AB'$ và $B'D'$ cắt nhau tại $B'$.
++! $(AB'D')\parallel(C'BD)$
+@sl | Hai đường song song chưa đủ
+$a\parallel b$, cả hai nằm trong $(P)$, $a\parallel(Q)$, $b\parallel(Q)$ nên $(P)\parallel(Q)$.
+---
+Lỗi: $a$ và $b$ không cắt nhau.
+& Phản ví dụ: $(P)$ cắt $(Q)$ theo giao tuyến song song với cả $a$ và $b$, như hai mái nhà.
+@hn
+Cho $(P)\parallel(Q)$, $a\subset(P)$, $b\subset(Q)$. Khẳng định nào đúng?
+- $a\parallel b$
+* $a\parallel(Q)$
+- $a$ và $b$ chéo nhau
+- $a$ cắt $b$
+= $a$ không có điểm chung với $(Q)$. Còn $a$ và $b$ có thể song song hoặc chéo nhau.
+@ln | Trả lời nhanh
+Hình lăng trụ tam giác có mấy mặt? || 5
+Hình hộp có mấy cặp mặt song song? || 3
+$(P)\parallel(Q)$, $(Q)\parallel(R)$, $(P)\ne(R)$ || $(P)\parallel(R)$
+$AB=2$, $BC=4$, $A'B'=3$: $B'C'$ || $6$
+@vd | Thang máy nghiêng trong tòa nhà | toanha
+Sáu mặt sàn song song, cách đều nhau. Thang máy nghiêng dài 30 m đi từ sàn dưới cùng lên sàn trên cùng. Tính độ dài đoạn thang giữa hai sàn liên tiếp.
++ Lấy một cột thẳng đứng làm cát tuyến thứ hai: các sàn chia cột thành 5 đoạn bằng nhau.
++ Theo định lí Thalès, các sàn cũng chia thang thành 5 đoạn bằng nhau.
++= 30:5=6
++! Mỗi đoạn dài 6 m.
+@ds
+Cho hình hộp $ABCD.A'B'C'D'$.
++ $(ABCD)\parallel(A'B'C'D')$ || Hai mặt phẳng đáy.
++ $(ABB'A')\parallel(DCC'D')$ || Hai mặt bên đối diện.
+- $(ABB'A')\parallel(ADD'A')$ || Cắt nhau theo $AA'$.
++ $AC'$ và $B'D$ cắt nhau tại trung điểm. || Tâm của hình hộp.
+@tk
+## Chứng minh
+Hai đường <b>cắt nhau</b> trong $(P)$ cùng song song $(Q)$.
+## Tính chất
+Mặt phẳng thứ ba cắt theo hai giao tuyến song song.
+Định lí Thalès.
+## Lăng trụ, hình hộp
+Mặt bên là hình bình hành.
+@bt
+Tứ diện $SABC$. $M$, $N$, $P$ là các điểm trên $SA$, $SB$, $SC$ với $\f{SM}{SA}=\f{SN}{SB}=\f{SP}{SC}=\f13$. Chứng minh $(MNP)\parallel(ABC)$.
+Lăng trụ $ABC.A'B'C'$, $I$, $K$ là trung điểm $BC$, $B'C'$. Chứng minh $(A'BK)\parallel(AC'I)$.
+Ba mặt phẳng song song chắn trên $a$ các đoạn $AB=4$, $BC=6$, chắn trên $b$ đoạn $B'C'=9$. Tính $A'C'$.
+@cb
+Trong tam giác $SAB$: $\f{SM}{SA}=\f{SN}{SB}$ nên $MN\parallel AB$, suy ra $MN\parallel(ABC)$.;;Trong tam giác $SBC$: $\f{SN}{SB}=\f{SP}{SC}$ nên $NP\parallel BC$, suy ra $NP\parallel(ABC)$.;;$MN\cap NP=N$. || $(MNP)\parallel(ABC)$, điều phải chứng minh.
+$BI=C'K$ và $BI\parallel C'K$ nên $BIC'K$ là hình bình hành: $BK\parallel IC'$.;;Suy ra $BK\parallel(AC'I)$.;;$IK\parallel BB'\parallel AA'$ và $IK=AA'$ nên $AIKA'$ là hình bình hành: $A'K\parallel AI$.;;Suy ra $A'K\parallel(AC'I)$.;;$A'K\cap BK=K$. || Điều phải chứng minh: $(A'BK)\parallel(AC'I)$.
+$\f{A'B'}{B'C'}=\f{AB}{BC}=\f46$;;$A'B'=9\cdot\f46=6$;;$A'C'=A'B'+B'C'=6+9$ || $A'C'=15$
+## 11-14 | Phép chiếu song song | bóng nắng
+@bia
+Bóng nắng trên sân giúp ta vẽ hình không gian lên trang giấy.
+@mt | Học xong bài này em làm được
+- Hiểu phép chiếu song song theo một phương.
+- Biết những tính chất nào được giữ lại, tính chất nào thay đổi.
+- Vẽ hình biểu diễn của hình không gian.
+@kt | Ôn lại
+Hai mặt phẳng song song bị cắt bởi mặt phẳng thứ ba || Hai giao tuyến song song
+Hình hộp có các mặt là hình gì? || Hình bình hành
+Đường bị che vẽ nét gì? || Nét đứt
+@kd | Bóng của khung cửa sổ | bongnang
+Nắng chiếu qua khung cửa sổ hình vuông, in bóng xuống nền nhà.
+? Bóng có còn là hình vuông không? Cạnh song song còn song song không?
++ Góc và độ dài thay đổi.
++ Các cạnh song song vẫn cho bóng song song.
++! Tia nắng gần như song song: đó là hình ảnh của phép chiếu song song.
+~ Kéo độ cao mặt trời để thấy bóng dài ra, ngắn lại.
+@1 | Định nghĩa phép chiếu song song | chieuss
+Cho mặt phẳng $(\alpha)$ và đường thẳng $\Delta$ cắt $(\alpha)$.
++!! Với mỗi điểm $M$, đường thẳng qua $M$ song song (hoặc trùng) với $\Delta$ cắt $(\alpha)$ tại $M'$. Điểm $M'$ là <b>hình chiếu song song</b> của $M$ theo phương $\Delta$.
++- $(\alpha)$: mặt phẳng chiếu. $\Delta$: phương chiếu.
++- Hình gồm các điểm $M'$ là hình chiếu của hình gồm các điểm $M$.
+@2 | Tính chất | chieuss
+- Ba điểm thẳng hàng cho ba điểm thẳng hàng, giữ nguyên thứ tự.
++- Đường thẳng thành đường thẳng, đoạn thẳng thành đoạn thẳng.
++- Hai đường thẳng song song thành hai đường thẳng song song hoặc trùng nhau.
++!! Giữ nguyên <b>tỉ số</b> của hai đoạn thẳng cùng nằm trên một đường thẳng hoặc trên hai đường thẳng song song.
++! Trung điểm biến thành trung điểm.
+~ Các tính chất này xét khi đường thẳng không song song với phương chiếu.
+@2 | Được giữ lại và bị thay đổi
+⟦Yếu tố|Qua phép chiếu song song//Thẳng hàng, thứ tự điểm|Giữ nguyên//Song song|Giữ nguyên hoặc trùng nhau//Tỉ số trên cùng phương|Giữ nguyên//Trung điểm, trọng tâm|Giữ nguyên//Độ dài|Nói chung thay đổi//Góc, vuông góc|Nói chung thay đổi⟧
+@v1 | Hình chiếu của trọng tâm
+Tam giác $ABC$ có trọng tâm $G$. Qua phép chiếu song song, $A$, $B$, $C$, $G$ thành $A'$, $B'$, $C'$, $G'$ ($A'$, $B'$, $C'$ không thẳng hàng). Chứng minh $G'$ là trọng tâm tam giác $A'B'C'$.
++ Gọi $M$ là trung điểm $BC$. Trung điểm biến thành trung điểm nên $M'$ là trung điểm $B'C'$.
++ $A$, $G$, $M$ thẳng hàng nên $A'$, $G'$, $M'$ thẳng hàng theo thứ tự đó.
++= \f{A'G'}{A'M'}=\f{AG}{AM}=\f23
++! $G'$ là trọng tâm tam giác $A'B'C'$.
+@v2 | Hình chiếu của hình vuông
+Hình chiếu song song của một hình vuông có thể là hình gì?
++ Các cặp cạnh đối song song cho các cặp cạnh song song hoặc trùng nhau.
++- Nếu mặt phẳng hình vuông không song song với phương chiếu: hình bình hành (có thể là hình thoi, hình chữ nhật, hình vuông).
++- Nếu song song với phương chiếu: một đoạn thẳng.
++! Hình chiếu không thể là hình thang có đúng một cặp cạnh song song.
+@3 | Hình biểu diễn của một hình không gian
+!! Hình biểu diễn của hình $\mathcal H$ là hình chiếu song song của $\mathcal H$ trên một mặt phẳng, hoặc hình đồng dạng với hình chiếu đó.
++ ⟦Hình thật|Hình biểu diễn//Tam giác đều, cân, vuông|Tam giác bất kì//Hình vuông, chữ nhật, thoi|Hình bình hành//Hình thang|Hình thang, giữ tỉ số hai đáy//Đường tròn|Đường elip⟧
+@v3 | Vẽ hình biểu diễn của lục giác đều
+Nêu cách vẽ hình biểu diễn của lục giác đều $ABCDEF$ tâm $O$.
++ Lục giác đều có $OABC$ là hình thoi, $D$, $E$, $F$ đối xứng với $A$, $B$, $C$ qua $O$.
++ Bước 1: vẽ hình bình hành $O'A'B'C'$ biểu diễn $OABC$.
++ Bước 2: lấy $D'$, $E'$, $F'$ đối xứng với $A'$, $B'$, $C'$ qua $O'$.
++ Bước 3: nối $A'B'C'D'E'F'$.
++! Hình vẽ được là hình biểu diễn của lục giác đều.
+@sl | Vẽ tam giác vuông
+Đáy hình chóp là tam giác vuông tại $A$ nên trên hình phải vẽ góc $A$ đúng $90^\circ$.
+---
+Lỗi: phép chiếu song song không giữ nguyên góc.
+& Vẽ tam giác bất kì rồi ghi kí hiệu góc vuông tại $A$.
+@hn
+Tính chất nào không được phép chiếu song song giữ nguyên?
+- Trung điểm của đoạn thẳng
+- Ba điểm thẳng hàng
+* Độ lớn của góc
+- Hai đường thẳng song song
+= Góc vuông có thể thành góc nhọn hoặc góc tù.
+@ln | Hình chiếu là hình gì?
+Của đường thẳng song song với phương chiếu || Một điểm
+Của hình bình hành (trường hợp thường gặp) || Hình bình hành
+$M$ là trung điểm $AB$ thì $M'$ || Trung điểm $A'B'$
+Của đường tròn || Elip, đường tròn hoặc đoạn thẳng
+@vd | Đo chiều cao cột cờ bằng bóng nắng | bongnang
+Cùng một lúc, cây thước 1 m dựng thẳng đứng có bóng dài 0,8 m, cột cờ thẳng đứng có bóng dài 7,2 m trên sân. Tính chiều cao cột cờ.
++ Tia nắng song song nên bóng là hình chiếu song song của thước và cột cờ lên sân.
++ Thước và cột cờ song song với nhau nên tỉ số độ dài được giữ nguyên.
++= \f h1=\f{7{,}2}{0{,}8}=9
++! Cột cờ cao 9 m.
+~ Cho học sinh ra sân đo thật vào giờ ra chơi.
+@tk
+## Giữ nguyên
+Thẳng hàng, song song.
+Tỉ số trên cùng phương.
+## Thay đổi
+Độ dài, góc.
+## Vẽ hình
+Tam giác tùy ý.
+Hình vuông vẽ thành hình bình hành.
+@bt
+Vẽ hình biểu diễn của tứ diện đều $ABCD$ và trọng tâm $G$ của tam giác $BCD$.
+Hình chiếu song song của hai đường thẳng chéo nhau có thể song song không? Cho ví dụ trong hình lập phương.
+Cây cao 6 m có bóng dài 4 m. Cùng lúc đó, tòa nhà có bóng dài 22 m. Tính chiều cao tòa nhà.
+@cb
+Vẽ tam giác $BCD$ bất kì, cạnh bị che vẽ nét đứt.;;Lấy $M$ là trung điểm $CD$, lấy $G$ trên $BM$ sao cho $BG=\f23BM$.;;Lấy $A$ ở phía trên $G$, nối $AB$, $AC$, $AD$.;;Nối $AG$ bằng nét đứt: đó là đường cao của tứ diện đều. || Nộp hình vẽ, có kí hiệu trung điểm.
+Xét hình lập phương $ABCD.A'B'C'D'$, chiếu lên $(ABCD)$ theo phương $AA'$.;;$A'B'$ có hình chiếu $AB$; đường thẳng $CD$ có hình chiếu $CD$.;;Lấy cặp chéo nhau $A'B$ và $CD'$: hình chiếu là $AB$ và $CD$, song song với nhau. || Có thể song song. Ví dụ: $A'B$ và $CD'$.
+Tia nắng song song, cây và tòa nhà cùng thẳng đứng nên tỉ số được giữ nguyên.;;$\f h6=\f{22}4$;;$h=6\cdot5{,}5$ || Tòa nhà cao 33 m.
+### Toán 11 · Chương V. Giới hạn. Hàm số liên tục
+## 11-15 | Giới hạn của dãy số | n → +∞
+@bia
+Tiến gần mãi, gần bao nhiêu cũng được.
+@mt | Học xong bài này em làm được
+- Hiểu giới hạn 0, giới hạn hữu hạn, giới hạn vô cực của dãy số.
+- Tính giới hạn bằng cách chia cho lũy thừa cao nhất, nhân liên hợp.
+- Tính tổng cấp số nhân lùi vô hạn.
+@kt | Ôn lại
+$\f1{10}$, $\f1{100}$, $\f1{1000}$: dãy này tiến gần số nào? || 0
+Tổng $n$ số hạng đầu cấp số nhân || $S_n=\f{u_1(1-q^n)}{1-q}$
+$(0{,}5)^{10}$ lớn hay nhỏ? || Rất nhỏ, khoảng $0{,}001$
+$\sqrt{n^2+1}$ gần bằng số nào khi $n$ lớn? || $n$
+@kd | Quả bóng nảy mãi có đi xa vô hạn? | bongnay
+Bóng rơi từ độ cao 10 m, mỗi lần nảy lên bằng $70\%$ độ cao trước đó.
+? Bóng nảy vô số lần. Tổng quãng đường có lớn vô hạn không?
++ Mỗi lần nảy thấp đi, quãng đường cộng thêm nhỏ dần.
++! Tổng quãng đường không bao giờ vượt quá một số. Cuối bài ta tính được số đó.
+~ Bấm Thả bóng, cho học sinh đoán con số trước.
+@1 | Dãy số có giới hạn 0 | ds1
+!! $\lim u_n=0$ nếu $|u_n|$ nhỏ hơn một số dương bé tùy ý, kể từ một số hạng nào đó trở đi.
++= \lim\f1n=0;\quad\lim\f1{n^k}=0\ (k\in\N^*)
++= \lim q^n=0\ \text{nếu}\ |q|<1
++ Muốn $\f1n<0{,}001$ thì chỉ cần $n>1000$.
+@1 | Giới hạn hữu hạn | ghds
+!! $\lim u_n=a$ khi $\lim(u_n-a)=0$.
++ Nghĩa là: dù chọn dải quanh $a$ hẹp thế nào, từ một lúc nào đó mọi $u_n$ đều nằm trong dải.
++ Hình bên: dãy tiến về 2, lúc trên lúc dưới.
+~ Kéo ε nhỏ dần, xem số hạng bắt đầu nằm gọn trong dải.
+@2 | Quy tắc tính giới hạn
+Nếu $\lim u_n=a$, $\lim v_n=b$:
++!! $\lim(u_n\pm v_n)=a\pm b$
++!! $\lim(u_nv_n)=ab$, $\quad\lim\f{u_n}{v_n}=\f ab\ (b\ne0)$
++!! $u_n\ge0$ với mọi $n$ thì $a\ge0$ và $\lim\sqrt{u_n}=\sqrt a$
+@v1 | Chia cho lũy thừa cao nhất
+Tính $\lim\f{3n^2+2n-1}{n^2+4}$.
++ Chia cả tử và mẫu cho $n^2$:
++= \lim\f{3n^2+2n-1}{n^2+4}=\lim\f{3+\f2n-\f1{n^2}}{1+\f4{n^2}}
++= =\f{3+0-0}{1+0}
++! Giới hạn bằng $3$.
+@v2 | Giới hạn chứa lũy thừa
+Tính $\lim\f{3^n-2^{n+1}}{2\cdot3^n+1}$.
++ Chia cả tử và mẫu cho $3^n$:
++= =\lim\f{1-2\cdot\left(\f23\right)^n}{2+\left(\f13\right)^n}
++ Vì $\lim\left(\f23\right)^n=0$ và $\lim\left(\f13\right)^n=0$.
++! Giới hạn bằng $\f12$.
+@v3 | Nhân liên hợp
+Tính $\lim\left(\sqrt{n^2+2n}-n\right)$.
++= \sqrt{n^2+2n}-n=\f{(n^2+2n)-n^2}{\sqrt{n^2+2n}+n}=\f{2n}{\sqrt{n^2+2n}+n}
++ Chia cả tử và mẫu cho $n$:
++= =\f2{\sqrt{1+\f2n}+1}
++! Giới hạn bằng $\f2{1+1}=1$.
+@3 | Tổng của cấp số nhân lùi vô hạn | giay
+Cấp số nhân vô hạn có $|q|<1$ gọi là cấp số nhân lùi vô hạn.
++= S_n=\f{u_1(1-q^n)}{1-q},\quad\lim q^n=0
++!! $S=u_1+u_2+\dots=\f{u_1}{1-q}$
++ Tờ giấy: $\f12+\f14+\f18+\dots=\f{1/2}{1-1/2}=1$.
+@v4 | Đổi số thập phân tuần hoàn thành phân số
+Viết $0{,}(27)=0{,}272727\dots$ dưới dạng phân số.
++= 0{,}(27)=\f{27}{100}+\f{27}{100^2}+\f{27}{100^3}+\dots
++ Cấp số nhân lùi vô hạn với $u_1=\f{27}{100}$, $q=\f1{100}$.
++= S=\f{\f{27}{100}}{1-\f1{100}}=\f{27}{99}
++! $0{,}(27)=\f3{11}$
+@4 | Giới hạn vô cực
+!! $\lim u_n=+\infty$ nếu $u_n$ lớn hơn một số dương bất kì, kể từ một số hạng nào đó.
++!! $\lim u_n=-\infty$ nếu $\lim(-u_n)=+\infty$.
++- $\lim n^k=+\infty$ với $k\in\N^*$; $\lim q^n=+\infty$ với $q>1$.
++- $\lim u_n=a$, $\lim v_n=\pm\infty$ thì $\lim\f{u_n}{v_n}=0$.
++- $\lim u_n=+\infty$, $\lim v_n=a>0$ thì $\lim u_nv_n=+\infty$.
+@v5 | Giới hạn vô cực
+Tính $\lim(n^3-5n^2+1)$.
++ Đặt lũy thừa cao nhất làm nhân tử chung:
++= n^3-5n^2+1=n^3\left(1-\f5n+\f1{n^3}\right)
++ $\lim n^3=+\infty$ và $\lim\left(1-\f5n+\f1{n^3}\right)=1>0$.
++! $\lim(n^3-5n^2+1)=+\infty$
+@sl | Trừ hai vô cực
+= \lim\left(\sqrt{n^2+2n}-n\right)=\infty-\infty=0
+---
+Lỗi: $\infty-\infty$ không phải phép tính.
+& Phải nhân liên hợp rồi mới tính.
+&! Kết quả đúng là $1$.
+@hn
+$\lim\f{2n+3}{n^2+1}$ bằng
+- $2$
+* $0$
+- $3$
+- $+\infty$
+= Bậc tử nhỏ hơn bậc mẫu: chia cho $n^2$, tử tiến về 0, mẫu tiến về 1.
+@ln | Tính nhanh
+$\lim\f{5n-1}{2n+3}$ || $\f52$
+$\lim\left(\f34\right)^n$ || $0$
+$\lim\f{n^2+1}{3n}$ || $+\infty$
+$1+\f13+\f19+\dots$ || $\f32$
+@vd | Tổng quãng đường quả bóng | bongnay
+Bóng rơi từ độ cao 10 m, mỗi lần nảy lên bằng $70\%$ độ cao trước đó. Tính tổng quãng đường bóng đi được đến khi dừng hẳn.
++ Lần rơi đầu: 10 m. Mỗi lần nảy sau đó gồm một đoạn lên và một đoạn xuống.
++= S=10+2(10\cdot0{,}7+10\cdot0{,}7^2+\dots)
++= S=10+2\cdot\f{7}{1-0{,}7}=10+\f{140}3
++! $S=\f{170}3\approx56{,}7$ m
+@vd | Uống thuốc đều đặn | thuoc
+Cứ 8 giờ uống một viên 100 mg. Sau 8 giờ cơ thể còn giữ $40\%$ lượng thuốc. Về lâu dài, ngay sau khi uống, trong người có khoảng bao nhiêu mg thuốc?
++= u_n=100+100\cdot0{,}4+\dots+100\cdot0{,}4^{n-1}
++= \lim u_n=\f{100}{1-0{,}4}\approx166{,}7
++! Lượng thuốc ổn định quanh 166,7 mg, không tăng mãi.
+~ Số liệu đơn giản hóa để minh họa toán học, không dùng làm hướng dẫn dùng thuốc.
+@ds
+Xét các giới hạn:
++ $\lim\frac{(-1)^n}n=0$ || $\left|\frac{(-1)^n}n\right|=\frac1n\to0$.
+- $\lim(-1)^n=0$ || Dãy nhảy giữa $-1$ và 1, không có giới hạn.
++ $\lim\frac{n+1}{n}=1$ || $1+\frac1n$.
+- $\lim(1{,}01)^n=1$ || $q>1$ nên bằng $+\infty$.
+@tk
+## Dạng phân thức
+Chia cho lũy thừa cao nhất.
+## Có căn, dạng $\infty-\infty$
+Nhân liên hợp.
+## Cấp số nhân lùi
+$S=\f{u_1}{1-q}$, $|q|<1$
+@bt
+Tính $\lim\f{4n^3-n+2}{1-2n^3}$.
+Tính $\lim\left(\sqrt{4n^2+n}-2n\right)$.
+Viết $1{,}(6)$ dưới dạng phân số.
+Hình vuông cạnh 4 cm. Nối trung điểm các cạnh được hình vuông mới, cứ thế mãi. Tính tổng diện tích các hình vuông.
+@cb
+Chia cả tử và mẫu cho $n^3$:;;$\lim\f{4n^3-n+2}{1-2n^3}=\lim\f{4-\f1{n^2}+\f2{n^3}}{\f1{n^3}-2}$;;$=\f4{-2}$ || $-2$
+$\sqrt{4n^2+n}-2n=\f{n}{\sqrt{4n^2+n}+2n}$;;Chia cả tử và mẫu cho $n$: $\f1{\sqrt{4+\f1n}+2}$.;;Giới hạn bằng $\f1{2+2}$. || $\f14$
+$1{,}(6)=1+\f6{10}+\f6{100}+\dots$;;$\f6{10}+\f6{100}+\dots=\f{\f6{10}}{1-\f1{10}}=\f69=\f23$;;$1{,}(6)=1+\f23$ || $\f53$
+Hình vuông sau có diện tích bằng một nửa hình vuông trước.;;Các diện tích lập thành cấp số nhân lùi vô hạn: $u_1=16$, $q=\f12$.;;$S=\f{16}{1-\f12}$ || $32$ cm²
+## 11-16 | Giới hạn của hàm số | x → a
+@bia
+Hàm số tiến về đâu khi $x$ tiến về $a$, kể cả khi $f(a)$ không tồn tại?
+@mt | Học xong bài này em làm được
+- Hiểu giới hạn tại một điểm, giới hạn một bên, giới hạn tại vô cực.
+- Khử dạng vô định bằng phân tích nhân tử, nhân liên hợp.
+- Nhận biết giới hạn vô cực.
+@kt | Ôn lại
+$x^2-4$ phân tích thành nhân tử || $(x-2)(x+2)$
+Liên hợp của $\sqrt{x+3}-2$ || $\sqrt{x+3}+2$
+$\f{x^2-1}{x-1}$ tại $x=1$ || Không xác định
+$\lim\f1n$ || $0$
+@kd | Chỗ trống trên đồ thị | lotrong
+$f(x)=\f{x^2-1}{x-1}$ không xác định tại $x=1$.
+? Khi $x$ tiến gần 1, $f(x)$ tiến gần số nào?
++ Với $x\ne1$: $f(x)=x+1$.
++ ⟦$x$|0,9|0,99|0,999|1,001|1,01//$f(x)$|1,9|1,99|1,999|2,001|2,01⟧
++! $f(x)$ tiến về 2, dù $f(1)$ không tồn tại.
+~ Kéo $x$ về gần 1 từ hai phía.
+@1 | Giới hạn hữu hạn tại một điểm | lotrong
+!! $\Lim{x\to x_0}f(x)=L$ nếu với mọi dãy $(x_n)$, $x_n\ne x_0$, $x_n\to x_0$ thì $f(x_n)\to L$.
++- Không quan tâm $f(x_0)$ bằng bao nhiêu, có tồn tại hay không.
++= \Lim{x\to x_0}x=x_0,\quad\Lim{x\to x_0}c=c
++ Quy tắc tổng, hiệu, tích, thương, căn giống như giới hạn dãy số.
+@nv1 | Thay số trực tiếp và khử dạng $\f00$
+# a) $\Lim{x\to3}(x^2-2x+5)$
++= =3^2-2\cdot3+5
++! $8$
+# b) $\Lim{x\to2}\f{x^2-4}{x-2}$
++ Dạng $\f00$: phân tích nhân tử.
++= =\Lim{x\to2}\f{(x-2)(x+2)}{x-2}=\Lim{x\to2}(x+2)
++! $4$
+@v2 | Khử dạng vô định bằng liên hợp
+Tính $\Lim{x\to1}\f{\sqrt{x+3}-2}{x-1}$.
++ Dạng $\f00$. Nhân cả tử và mẫu với $\sqrt{x+3}+2$:
++= \f{\sqrt{x+3}-2}{x-1}=\f{(x+3)-4}{(x-1)(\sqrt{x+3}+2)}
++= =\f1{\sqrt{x+3}+2}\quad(x\ne1)
++! Giới hạn bằng $\f1{2+2}=\f14$.
+@2 | Giới hạn một bên | nhay
+- Giới hạn phải $\Lim{x\to x_0^+}f(x)$: $x$ tiến về $x_0$, $x>x_0$.
+- Giới hạn trái $\Lim{x\to x_0^-}f(x)$: $x$ tiến về $x_0$, $x<x_0$.
++!! $\Lim{x\to x_0}f(x)=L\Leftrightarrow\Lim{x\to x_0^-}f(x)=\Lim{x\to x_0^+}f(x)=L$
++ Hình bên: bên trái tiến về $-1$, bên phải tiến về 1, không có giới hạn tại 0.
+@v3 | Hàm số cho bởi hai công thức
+Cho $f(x)=\he{x^2+1&\text{khi }x\le1\\3x-a&\text{khi }x>1}$. Tìm $a$ để $f$ có giới hạn tại $x=1$.
++= \Lim{x\to1^-}f(x)=1^2+1=2
++= \Lim{x\to1^+}f(x)=3-a
++ Có giới hạn khi hai giới hạn một bên bằng nhau: $3-a=2$.
++! $a=1$
+@3 | Giới hạn tại vô cực
+!! $\Lim{x\to+\infty}f(x)=L$: $f(x)$ tiến về $L$ khi $x$ lớn vô hạn.
++= \Lim{x\to\pm\infty}\f c{x^k}=0\quad(k\in\N^*)
++ Cách làm: chia cả tử và mẫu cho lũy thừa cao nhất của $x$.
++% Khi $x\to-\infty$: $\sqrt{x^2}=|x|=-x$.
+@nv4 | Giới hạn tại vô cực
+# a) $\Lim{x\to+\infty}\f{2x^2-x+3}{x^2+1}$
++= =\Lim{x\to+\infty}\f{2-\f1x+\f3{x^2}}{1+\f1{x^2}}
++! $2$
+# b) $\Lim{x\to-\infty}\f{\sqrt{x^2+1}}x$
++= =\Lim{x\to-\infty}\f{-x\sqrt{1+\f1{x^2}}}x
++= =\Lim{x\to-\infty}\left(-\sqrt{1+\f1{x^2}}\right)
++! $-1$
+@4 | Giới hạn vô cực | dt f=1/(x-2); x=-2..6; y=-6..6; bx=2; by=2; v=3
+!! $\Lim{x\to a^+}\f1{x-a}=+\infty,\quad\Lim{x\to a^-}\f1{x-a}=-\infty$
++ Mẫu tiến về 0, tử khác 0: kết quả là vô cực, dấu do dấu của thương quyết định.
++!! $\Lim{x\to+\infty}x^k=+\infty$
+~ Kéo $x$ về gần 2 từ bên phải, từ bên trái.
+@v5 | Xét dấu để kết luận vô cực
+Tính $\Lim{x\to2^-}\f{x+1}{x-2}$.
++ $\Lim{x\to2^-}(x+1)=3>0$.
++ $\Lim{x\to2^-}(x-2)=0$ và $x-2<0$ khi $x<2$.
++! Giới hạn bằng $-\infty$.
+@sl | Kết luận $\f00$
+= \Lim{x\to3}\f{x^2-9}{x-3}=\f00=0
+---
+Lỗi: $\f00$ là dạng vô định, chưa có kết quả.
+&= \Lim{x\to3}\f{(x-3)(x+3)}{x-3}=\Lim{x\to3}(x+3)=6
+@hn
+$\Lim{x\to1}\f{x^2-3x+2}{x-1}$ bằng
+- $0$
+- $1$
+* $-1$
+- Không tồn tại
+= $x^2-3x+2=(x-1)(x-2)$ nên giới hạn bằng $1-2=-1$.
+@ln | Tính nhanh
+$\Lim{x\to2}(3x-1)$ || $5$
+$\Lim{x\to+\infty}\f{1-x}{2x+5}$ || $-\f12$
+$\Lim{x\to0^+}\f1x$ || $+\infty$
+$\Lim{x\to5}\f{x^2-25}{x-5}$ || $10$
+$\Lim{x\to0^-}\f{|x|}x$ || $-1$
+@vd | Chi phí trung bình khi sản xuất nhiều | dt f=50+2000/x; x=8..210; y=0..260; bx=50; by=50; g=50; v=20; tx=x; ty=nghìn
+Xưởng may tốn 2 triệu đồng tiền khuôn và 50 nghìn đồng cho mỗi chiếc áo. Chi phí trung bình mỗi chiếc khi may $x$ chiếc tiến về bao nhiêu khi $x$ rất lớn?
++ Chi phí may $x$ chiếc: $2000+50x$ (nghìn đồng).
++= \ov C(x)=\f{2000+50x}x=50+\f{2000}x
++= \Lim{x\to+\infty}\ov C(x)=50
++! May càng nhiều, chi phí mỗi chiếc càng gần 50 nghìn đồng.
+@vd | Gửi xe và giới hạn một bên | giuxe
+Bãi xe thu: đến 2 giờ 10 nghìn đồng, trên 2 giờ đến 4 giờ 15 nghìn đồng. Tính giới hạn trái, giới hạn phải của giá tiền $f(t)$ tại $t=2$.
++ Khi $t<2$: $f(t)=10$ nên $\Lim{t\to2^-}f(t)=10$.
++ Khi $2<t\le4$: $f(t)=15$ nên $\Lim{t\to2^+}f(t)=15$.
++ Hai giới hạn một bên khác nhau.
++! $f(t)$ không có giới hạn tại $t=2$: chậm một phút là trả thêm 5 nghìn đồng.
+@ds
+Cho $f(x)=\frac{x^2-x}{x-1}$.
+- $f(1)=1$ || $f$ không xác định tại $x=1$.
++ $\displaystyle\lim_{x\to1}f(x)=1$ || $f(x)=x$ khi $x\ne1$.
++ $\displaystyle\lim_{x\to3}f(x)=3$ || Thay trực tiếp.
+- $\displaystyle\lim_{x\to-\infty}f(x)=+\infty$ || $f(x)=x\to-\infty$.
+@tk
+## Dạng $\f00$
+Phân tích nhân tử.
+Nhân liên hợp.
+## Một bên
+Trái bằng phải thì có giới hạn.
+## Vô cực
+Chia lũy thừa cao nhất.
+Xét dấu mẫu.
+@bt
+Tính $\Lim{x\to-1}\f{x^2+4x+3}{x+1}$.
+Tính $\Lim{x\to0}\f{\sqrt{1+x}-1}x$.
+Tính $\Lim{x\to-\infty}\f{3x-1}{\sqrt{x^2+2}}$.
+Tính $\Lim{x\to1^+}\f{2x-5}{x-1}$.
+@cb
+$x^2+4x+3=(x+1)(x+3)$;;$\Lim{x\to-1}\f{(x+1)(x+3)}{x+1}=\Lim{x\to-1}(x+3)$ || $2$
+Nhân cả tử và mẫu với $\sqrt{1+x}+1$:;;$\f{\sqrt{1+x}-1}x=\f{(1+x)-1}{x(\sqrt{1+x}+1)}=\f1{\sqrt{1+x}+1}$;;Cho $x\to0$. || $\f12$
+Khi $x<0$: $\sqrt{x^2+2}=-x\sqrt{1+\f2{x^2}}$.;;$\Lim{x\to-\infty}\f{3x-1}{-x\sqrt{1+\f2{x^2}}}=\Lim{x\to-\infty}\f{3-\f1x}{-\sqrt{1+\f2{x^2}}}$ || $-3$
+$\Lim{x\to1^+}(2x-5)=-3<0$;;$\Lim{x\to1^+}(x-1)=0$ và $x-1>0$ khi $x>1$. || $-\infty$
+## 11-17 | Hàm số liên tục | nét liền
+@bia
+Vẽ đồ thị mà không nhấc bút.
+@mt | Học xong bài này em làm được
+- Xét tính liên tục tại một điểm, trên một khoảng, một đoạn.
+- Tìm tham số để hàm số liên tục.
+- Chứng minh phương trình có nghiệm.
+@kt | Ôn lại
+Khi nào $\Lim{x\to x_0}f(x)$ tồn tại? || Giới hạn trái bằng giới hạn phải
+$\Lim{x\to2}\f{x^2-4}{x-2}$ || $4$
+Tập xác định của $\f{x}{x-1}$ || $\R\setminus\{1\}$
+$f(a)\cdot f(b)<0$ nghĩa là gì? || $f(a)$, $f(b)$ trái dấu
+@kd | Tiền gửi xe nhảy bậc | giuxe
+Nhiệt độ trong ngày thay đổi dần dần. Tiền gửi xe thì nhảy đột ngột.
+? Kéo thời gian qua mốc 2 giờ. Điều gì xảy ra với số tiền?
++ Từ 10 nghìn nhảy lên 15 nghìn, không qua 12 hay 13 nghìn.
++! Đồ thị bị đứt: hàm số <b>gián đoạn</b> tại đó.
+@1 | Hàm số liên tục tại một điểm
+!! $f$ liên tục tại $x_0$ nếu $f$ xác định trên khoảng chứa $x_0$ và $\Lim{x\to x_0}f(x)=f(x_0)$.
++# Ba điều cần kiểm tra
++- $f(x_0)$ có tồn tại.
+&- $\Lim{x\to x_0}f(x)$ có tồn tại.
+&- Hai số đó bằng nhau.
++ Không liên tục tại $x_0$ thì gọi là gián đoạn tại $x_0$.
+@v1 | Xét tính liên tục tại một điểm
+Xét tính liên tục của $f(x)=\he{\f{x^2-4}{x-2}&\text{khi }x\ne2\\5&\text{khi }x=2}$ tại $x=2$.
++= f(2)=5
++= \Lim{x\to2}f(x)=\Lim{x\to2}(x+2)=4
++ $4\ne5$.
++! Hàm số gián đoạn tại $x=2$.
++ Nếu sửa $f(2)=4$ thì hàm số liên tục.
+@v2 | Tìm tham số để liên tục
+Tìm $m$ để $f(x)=\he{x^2+m&\text{khi }x\ge1\\2x+3&\text{khi }x<1}$ liên tục tại $x=1$.
++= f(1)=\Lim{x\to1^+}f(x)=1+m
++= \Lim{x\to1^-}f(x)=2+3=5
++ Liên tục khi $1+m=5$.
++! $m=4$
+@2 | Liên tục trên khoảng, trên đoạn
+!! Liên tục trên khoảng $(a;b)$: liên tục tại mọi điểm của khoảng.
++!! Liên tục trên đoạn $[a;b]$: liên tục trên $(a;b)$ và $\Lim{x\to a^+}f(x)=f(a)$, $\Lim{x\to b^-}f(x)=f(b)$.
++ Đồ thị là một đường liền nét trên khoảng đó.
+@2 | Các hàm số quen thuộc
+!! Hàm đa thức, $y=\sin x$, $y=\cos x$ liên tục trên $\R$.
++!! Hàm phân thức, $y=\tan x$, $y=\cot x$, $y=\sqrt x$ liên tục trên từng khoảng của tập xác định.
++!! $f$, $g$ liên tục tại $x_0$ thì $f\pm g$, $f\cdot g$ liên tục tại $x_0$; $\f fg$ liên tục nếu $g(x_0)\ne0$.
+@v3 | Tìm các khoảng liên tục
+Xét tính liên tục của $y=\f{x+1}{x^2-4}$ và $y=\sqrt{x-1}+\sin x$.
++- $y=\f{x+1}{x^2-4}$: tập xác định $\R\setminus\{-2;2\}$. Liên tục trên $(-\infty;-2)$, $(-2;2)$, $(2;+\infty)$.
++- $y=\sqrt{x-1}+\sin x$: liên tục trên $[1;+\infty)$.
+@3 | Ứng dụng: chứng minh phương trình có nghiệm | ivt
+!! $f$ liên tục trên $[a;b]$ và $f(a)\cdot f(b)<0$ thì có ít nhất một $c\in(a;b)$ để $f(c)=0$.
++ Đường liền nét đi từ dưới $Ox$ lên trên $Ox$ thì phải cắt $Ox$.
++ Chia đôi liên tiếp khoảng chứa nghiệm để tìm nghiệm gần đúng.
+~ Kéo số lần chia đôi: nghiệm của $x^3-x-1=0$ xấp xỉ 1,325.
+@v4 | Chứng minh phương trình có nghiệm | ivt
+Chứng minh phương trình $x^3-x-1=0$ có nghiệm thuộc khoảng $(1;2)$.
++ Đặt $f(x)=x^3-x-1$. $f$ là hàm đa thức nên liên tục trên $[1;2]$.
++= f(1)=-1<0,\quad f(2)=5>0
++= f(1)\cdot f(2)=-5<0
++! Phương trình có ít nhất một nghiệm thuộc $(1;2)$.
+@v5 | Chứng minh có ba nghiệm
+Chứng minh $x^3-3x+1=0$ có ba nghiệm phân biệt.
++ Đặt $f(x)=x^3-3x+1$, liên tục trên $\R$.
++ ⟦$x$|$-2$|$0$|$1$|$2$//$f(x)$|$-1$|$1$|$-1$|$3$⟧
++ $f$ đổi dấu trên mỗi khoảng $(-2;0)$, $(0;1)$, $(1;2)$ nên mỗi khoảng có ít nhất một nghiệm.
++ Phương trình bậc ba có nhiều nhất ba nghiệm.
++! Phương trình có đúng ba nghiệm phân biệt.
+@sl | Quên kiểm tra liên tục
+$f(x)=\f1x$ có $f(-1)=-1$, $f(1)=1$ trái dấu nên $\f1x=0$ có nghiệm thuộc $(-1;1)$.
+---
+Lỗi: $f$ không liên tục trên $[-1;1]$ vì không xác định tại 0.
+& Phải kiểm tra tính liên tục trên cả đoạn trước khi kết luận.
+@hn
+Hàm số nào liên tục trên $\R$?
+- $y=\f1{x-1}$
+- $y=\tan x$
+* $y=\f{x}{x^2+1}$
+- $y=\sqrt x$
+= $x^2+1>0$ với mọi $x$ nên tập xác định là $\R$.
+@ln | Trả lời nhanh
+$y=\f{x}{x-3}$ gián đoạn tại đâu? || $x=3$
+$f$ liên tục tại 2, $f(2)=7$: $\Lim{x\to2}f(x)$ || $7$
+$x^5+x-1=0$ có nghiệm trong $(0;1)$? || Có, $f(0)=-1$, $f(1)=1$
+$y=\cos x+x^2$ liên tục trên đâu? || $\R$
+@vd | Người leo núi | leonui
+Người leo núi xuất phát lúc 6 giờ ở độ cao 0,2 km, đến đỉnh cao 1,5 km lúc 12 giờ. Chứng tỏ có lúc người đó ở đúng độ cao 1 km.
++ Gọi $h(t)$ là độ cao lúc $t$ giờ. Người đi bộ nên $h$ thay đổi liên tục trên $[6;12]$.
++ Xét $g(t)=h(t)-1$, liên tục trên $[6;12]$.
++= g(6)=-0{,}8<0,\quad g(12)=0{,}5>0
++! Có lúc $t_0\in(6;12)$ để $g(t_0)=0$, tức là $h(t_0)=1$ km.
+~ Kéo đường xanh: độ cao nào giữa 0,2 và 1,5 km cũng đi qua ít nhất một lần.
+@ds
+Cho $f(x)=\begin{cases}x+1&x<0\\1-x&x\ge0\end{cases}$.
++ $f(0)=1$ || Dùng công thức thứ hai.
++ $\displaystyle\lim_{x\to0^-}f(x)=1$ || $0+1$.
++ $f$ liên tục trên $\mathbb R$. || Hai giới hạn một bên bằng $f(0)$.
+- $f(x)=0$ vô nghiệm. || $x=-1$ và $x=1$.
+@tk
+## Tại một điểm
+$\Lim{x\to x_0}f(x)=f(x_0)$
+## Trên khoảng
+Đa thức, sin, cos: liên tục trên $\R$.
+Phân thức: trên từng khoảng xác định.
+## Có nghiệm
+Liên tục và $f(a)f(b)<0$.
+@bt
+Xét tính liên tục của $f(x)=\he{\f{x^2-x-2}{x+1}&\text{khi }x\ne-1\\-3&\text{khi }x=-1}$ tại $x=-1$.
+Tìm $a$ để $f(x)=\he{\f{\sqrt{x+1}-2}{x-3}&\text{khi }x\ne3\\a&\text{khi }x=3}$ liên tục tại $x=3$.
+Chứng minh $2x^3-6x+1=0$ có ít nhất hai nghiệm thuộc $(-2;1)$.
+@cb
+$f(-1)=-3$;;$x^2-x-2=(x+1)(x-2)$ nên $\Lim{x\to-1}f(x)=\Lim{x\to-1}(x-2)=-3$.;;$\Lim{x\to-1}f(x)=f(-1)$ || Hàm số liên tục tại $x=-1$.
+$\f{\sqrt{x+1}-2}{x-3}=\f{(x+1)-4}{(x-3)(\sqrt{x+1}+2)}=\f1{\sqrt{x+1}+2}$;;$\Lim{x\to3}f(x)=\f1{2+2}=\f14$;;Liên tục tại 3 khi $a=\f14$. || $a=\f14$
+Đặt $f(x)=2x^3-6x+1$, liên tục trên $\R$.;;$f(-2)=-3,\quad f(0)=1,\quad f(1)=-3$;;$f(-2)\cdot f(0)<0$: có nghiệm thuộc $(-2;0)$.;;$f(0)\cdot f(1)<0$: có nghiệm thuộc $(0;1)$. || Phương trình có ít nhất hai nghiệm thuộc $(-2;1)$.
 `);
 SOAN(String.raw`### Toán 12 · Chương I. Ứng dụng đạo hàm
 ## 12-1 | Tính đơn điệu và cực trị của hàm số | y′ > 0
@@ -4278,6 +5183,6 @@ $\f n4=10$: nhóm $[10;20)$. $Q_1=10+\f{10-6}{10}\cdot10=14$.;;$\f{3n}4=30$: nh�
 Bước 1: tra số liệu ở trang của cơ quan khí tượng, ghi rõ nguồn.;;Bước 2: ghép nhóm, lập bảng tần số.;;Bước 3: tính $\ov x$, $M_e$, $M_o$ và nhận xét mùa mưa, mùa khô. || Nộp bảng, kết quả, nguồn số liệu.
 `);
 
-const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
+const CHIA={"12-11":{"10":[{"f":0,"t":3},{"f":3,"t":6}],"12":[{"f":0,"t":5},{"f":5,"t":7}],"15":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"nh":[0,1]},{"nh":[2],"p":{}}],"25":[{"c":"chu6"}],"30":[{"f":0,"t":3},{"f":3,"t":5}]},"12-12":{"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"12-13":{"16":[{"f":0,"t":3},{"f":3,"t":6}],"20":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"doc":1}],"29":[{"f":0,"t":4},{"f":4,"t":6}]},"11-1":{"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"15":[{"nh":[0,1]}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-2":{"6":[{"nh":[0,1]},{"nh":[2],"p":{}}],"8":[{"f":0,"t":4},{"f":4,"t":6}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"11-3":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"nh":[0,1]},{"nh":[2],"p":{}}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":3},{"f":3,"t":5}]},"11-4":{"6":[{"nh":[0],"p":{}},{"nh":[1],"p":{"f":0,"t":2}},{"nh":[1],"p":{"f":2,"t":4}}],"8":[{"nh":[0,1]},{"nh":[2],"p":{}}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"18":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-5":{"6":[{"nh":[0,1]}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"11-6":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]},{"nh":[2],"p":{}}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"doc":1}]},"11-7":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"9":[{"nh":[0,1]}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"11-8":{"4":[{"c":"chu6"}],"8":[{"f":0,"t":6},{"f":6,"t":8}],"17":[{"f":0,"t":3},{"f":3,"t":5}]},"11-9":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"17":[{"f":0,"t":3},{"f":3,"t":5}],"21":[{"f":0,"t":3},{"f":3,"t":6}],"22":[{"f":0,"t":4},{"f":4,"t":6}]},"12-1":{"7":[{"f":0,"t":4},{"f":4,"t":6}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"nh":[0,1]}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"18":[{"f":0,"t":5},{"f":5,"t":7}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"26":[{"f":0,"t":5},{"f":5,"t":7}]},"12-2":{"9":[{"nh":[0,1]}],"10":[{"nh":[0,1]}],"14":[{"f":0,"t":5},{"f":5,"t":7}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-3":{"7":[{"nh":[0,1]}],"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"c":"chu6"}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"23":[{"f":0,"t":4},{"f":4,"t":6}]},"12-4":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"15":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":6},{"f":6,"t":8}],"24":[{"f":0,"t":5},{"f":5,"t":7}],"25":[{"f":0,"t":5},{"f":5,"t":8}],"26":[{"f":0,"t":4},{"f":4,"t":6}]},"12-5":{"6":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":4},{"f":4,"t":6}],"19":[{"f":0,"t":5},{"f":5,"t":7}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":5},{"f":5,"t":7}]},"12-6":{"5":[{"f":0,"t":4},{"f":4,"t":7}],"15":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-7":{"7":[{"f":0,"t":4},{"f":4,"t":7}],"10":[{"nh":[0,1]},{"nh":[2],"p":{}}],"19":[{"doc":1}],"22":[{"f":0,"t":4},{"f":4,"t":6}],"24":[{"f":0,"t":4},{"f":4,"t":6}]},"12-8":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"16":[{"doc":1}],"24":[{"f":0,"t":4},{"f":4,"t":6}],"26":[{"f":0,"t":6},{"f":6,"t":8}]},"12-9":{"8":[{"f":0,"t":2,"c":"chu6"},{"f":2,"t":6}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":3},{"f":3,"t":8}]},"12-10":{"6":[{"f":0,"t":3},{"f":3,"t":6,"c":"chu6"}],"7":[{"f":0,"t":4},{"f":4,"t":6}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"18":[{"f":0,"t":3},{"f":3,"t":6}],"19":[{"f":0,"t":4},{"f":4,"t":6}]},"12-14":{"8":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"nh":[0,1]}],"16":[{"nh":[0,1]}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-15":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"7":[{"nh":[0,1]}],"9":[{"nh":[0],"p":{}},{"nh":[1],"p":{}}],"14":[{"f":0,"t":4},{"f":4,"t":6}],"25":[{"f":0,"t":4},{"f":4,"t":6}]},"12-16":{"11":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}]},"12-17":{"5":[{"nh":[0,1]},{"nh":[2],"p":{}}],"7":[{"nh":[0,1]},{"nh":[2],"p":{}}],"17":[{"f":0,"t":4},{"f":4,"t":6}]},"12-18":{"6":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":4},{"f":4,"t":6}]},"12-19":{"4":[{"c":"chu6"}],"10":[{"f":0,"t":4},{"f":4,"t":6}],"20":[{"f":0,"t":4},{"f":4,"t":6}],"22":[{"f":0,"t":3},{"f":3,"t":5}]},"11-10":{"17":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":5},{"f":5,"t":7}]},"11-11":{"15":[{"f":0,"t":3},{"f":3,"t":5}]},"11-12":{"7":[{"f":0,"t":4},{"f":4,"t":6}]},"11-13":{"5":[{"f":0,"t":3},{"f":3,"t":5}],"15":[{"f":0,"t":3},{"f":3,"t":5}],"20":[{"f":0,"t":5},{"f":5,"t":7}]},"11-14":{"17":[{"f":0,"t":4},{"f":4,"t":6}]},"11-15":{"7":[{"f":0,"t":3},{"f":3,"t":5}],"8":[{"f":0,"t":3},{"f":3,"t":5}],"9":[{"f":0,"t":3},{"f":3,"t":5}],"11":[{"f":0,"t":3},{"f":3,"t":5}],"22":[{"f":0,"t":3},{"f":3,"t":5}],"23":[{"f":0,"t":3},{"f":3,"t":5}],"24":[{"f":0,"t":3},{"f":3,"t":5}]},"11-16":{"5":[{"nh":[0,1]}],"6":[{"f":0,"t":3},{"f":3,"t":5}],"10":[{"nh":[0,1]}],"16":[{"f":0,"t":3},{"f":3,"t":5}]},"11-17":{"5":[{"f":0,"t":4},{"f":4,"t":6}],"12":[{"f":0,"t":4},{"f":4,"t":6}],"21":[{"f":0,"t":3},{"f":3,"t":5}]}};if(!/[?&]tho=1/.test(location.search))ktBai();else window.CB5={ds:()=>Object.keys(BAI).map(k=>[k,JSON.stringify(BAI[k].s)]),chia:k=>{moBai(k);const S=D.bai.s,o={};S.forEach((s,i)=>{const c=tach5(s);if(c&&!(c.length===1&&!Object.keys(c[0]).some(q=>c[0][q]!=null)))o[i]=c});D.bai={...D.bai,s:S};D.i=0;dongBai();return o}};
 $('hd').innerHTML=logo('')+'<div><b>Bài giảng Toán</b><small>Thầy Trần Gia Bảo</small></div>';batDau();}
 </script></body></html>
